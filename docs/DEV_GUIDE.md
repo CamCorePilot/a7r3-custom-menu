@@ -84,10 +84,7 @@ static unsigned my_menu_set(unsigned opt){
 
 - **严禁直接把未经过离线测试/仿真验证的 `.so` 刷入真机。**
 - 在 WSL QEMU 中跑菜单 UI / 按键 / 状态机回归（参考 `build/vmR3/run_ext_verify.py`）；
-- 部署真机前确认机身仍有完好的 `.good` 回滚备份，并使用原子替换脚本：
-  ```powershell
-  .\.venv\Scripts\python.exe tools\deploy_so.py build\vmR3\check\liba7r_menu_product_v21.so --direct
-  ```
+- v1.0.1 只接受指定发布文件，自编译版本不支持直接部署。详见[安装安全说明](INSTALL_101.md)。
 
 ---
 

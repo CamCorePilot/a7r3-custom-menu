@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square" alt="License: GPL-3.0" /></a>
 </p>
 
-[⚠️ 免责声明](#️-免责声明必读) · [🟢 小白傻瓜安装](#-给小白只想直接用看这里) · [🤖 让 AI 帮你装](#-看不懂直接复制这段发给-ai-帮你装) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
+[⚠️ 免责声明](#️-免责声明必读) · [安装安全说明](docs/INSTALL_101.md) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
 
 </div>
 
@@ -50,59 +50,17 @@
 
 ---
 
-## 🟢 给小白：只想直接用，看这里
+## v1.0.1 安装安全预发布
 
-> 下面只用 **Windows 电脑**，不用会写代码，照着 3 步复制粘贴就行。
+菜单二进制沿用 v1.0.0。仅支持核验已有引导环境，原厂机不可直接安装。升级逻辑已做模拟故障测试，尚未完成真机验收。请勿使用旧版刷写命令。
 
-### 第 1 步：把相机连上电脑
-- 相机开机，在相机里确认 **USB 连接 = 大容量存储（Mass Storage）**，插上数据线。
-- 在电脑上按 `Win` 键，搜 **PowerShell** 并打开。
+下载本版源码，将发布附件 `liba7r_menu_product_v21.so` 放在仓库根目录，然后在该目录打开 PowerShell。以下命令只检查文件，不接触设备。
 
-### 第 2 步：下载项目和必需小工具（整段复制粘贴回车）
 ```powershell
-git clone --depth 1 https://github.com/CamCorePilot/a7r3-custom-menu.git
-cd a7r3-custom-menu
-git clone --depth 1 https://github.com/ma1co/Sony-PMCA-RE.git tools/Sony-PMCA-RE
-python -m pip install pycryptodome
-New-Item -ItemType Directory -Force -Path tools\pmca-reloaded | Out-Null
-Invoke-WebRequest -Uri "https://github.com/masterflai/pmca-re-reloaded/releases/download/v1.21.0/pmca-console-x86_64-windows.zip" -OutFile tools\pmca-reloaded\pmca-console.zip
-Expand-Archive -Path tools\pmca-reloaded\pmca-console.zip -DestinationPath tools\pmca-reloaded -Force
-Invoke-WebRequest -Uri "https://github.com/CamCorePilot/a7r3-custom-menu/releases/download/v1.0.0/liba7r_menu_product_v21.so" -OutFile .\liba7r_menu_product_v21.so
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
 
-### 第 3 步：一键安装（复制粘贴回车）
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1 `
-  -SoPath .\liba7r_menu_product_v21.so `
-  -ExpectedSha256 d7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc
-```
-- 按提示输入 **`yes`** 回车；
-- 电脑弹窗问你要管理员权限（UAC）时点 **「是」**；
-- 等 20～30 秒看到 `DEPLOYED ...` 且相机自动重启，就**装好了**！拔掉线按相机 **`MENU`** 键即可使用。
-
-> [!TIP]
-> **装完怎么导照片？** 因为安装时给相机临时绑了 `WinUSB` 驱动，以后想插线像普通 U 盘一样导照片，可以直接用读卡器，或者解除一次驱动绑定即可。
-
----
-
-## 🤖 看不懂？直接复制这段发给 AI 帮你装
-
-> 如果你用的是 Cursor / Claude Code / Codex 等带终端的 AI 工具，直接把下面整段话复制发给它，它就会一步步盯着帮你搞定。
-
-```text
-请帮我在 Windows 上把开源项目 https://github.com/CamCorePilot/a7r3-custom-menu （Release v1.0.0）安装到我的 Sony A7R III（ILCE-7RM3，固件版本必须是 3.10）上。
-
-我完全了解并自行承担所有风险：刷写相机底层文件属于高风险操作，如因版本不符、断电或误操作导致死机、数据丢失、失保或变砖，均由我自己负责，与项目作者无关。
-
-请你严格按以下安全要求帮我操作：
-1. 先向我确认相机型号是 ILCE-7RM3 且固件版本确实是 3.10、电量 >= 50%、已插好数据线；没确认之前不要执行刷写命令。
-2. 帮我按仓库 README.md 的步骤完成克隆、准备 tools/Sony-PMCA-RE、安装 pycryptodome、从 masterflai/pmca-re-reloaded v1.21.0 下载解压 pmca-console.exe 到 tools\pmca-reloaded\、下载 Release v1.0.0 的 liba7r_menu_product_v21.so。
-3. 刷写前先运行 scripts\install.ps1 -CheckOnly 帮我做只读检查，并核对 SHA-256 必须是 d7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc。
-4. 确认无误后再提醒我（若弹出 UAC 点「是」），执行 scripts\install.ps1 进行原子安装并等待相机重启。
-5. 全程用大白话告诉我当前在干嘛、是否成功，出错立刻停下来不要硬重试。
-```
-
----
+详见[安装器支持范围、退出码与故障恢复](docs/INSTALL_101.md)。
 
 ## 装完有什么功能？（界面预览）
 
@@ -201,7 +159,7 @@ flowchart LR
 
 ```text
 ├── scripts/
-│   └── install.ps1              # Windows 一键校验与原子安装脚本
+│   └── install.ps1              # Windows 离线校验与受限升级入口
 ├── docs/
 │   ├── images/                  # README 展示截图（QEMU 原生渲染）
 │   ├── USER_GUIDE.md            # 完整功能使用手册

@@ -1,18 +1,11 @@
-﻿<#
-.SYNOPSIS
-    Sony A7R III (ILCE-7RM3, FW 3.10) 自定义菜单一键安装 / 校验脚本。
-.EXAMPLE
-    powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-    powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -CheckOnly
-    powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -SoPath path\to\liba7r_menu_product_v21.so -ExpectedSha256 <sha256>
-#>
+﻿# v1.0.1. Default is offline. No bypass switch.
 param(
-    [string]$SoPath = "build\vmR3\check\liba7r_menu_product_v21.so",
+    [string]$SoPath = "liba7r_menu_product_v21.so",
     [string]$ExpectedSha256 = "",
     [switch]$CheckOnly,
-    [switch]$Yes
+    [switch]$Health,
+    [switch]$Upgrade
 )
-
 $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $RepoRoot
@@ -30,6 +23,9 @@ if ($ExpectedSha256 -and ($Hash -ne $ExpectedSha256.ToLowerInvariant())) {
     throw "SHA-256 校验失败！期望 $ExpectedSha256，实际 $Hash 。已中止，未触碰相机。"
 }
 
+if ($Hash -ne 'd7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc') { throw 'Wrong release binary' }
+if (([int][bool]$CheckOnly + [int][bool]$Upgrade + [int][bool]$Health) -gt 1) { throw 'Choose one mode' }
+if (-not ($CheckOnly -or $Health -or $Upgrade)) { Write-Host 'Offline integrity OK. No device access.'; exit 0 }
 $Python = if (Test-Path ".venv\Scripts\python.exe") { ".venv\Scripts\python.exe" } else { "python" }
 Write-Host "Python   : $Python"
 
@@ -51,25 +47,13 @@ if ($Missing.Count -gt 0) {
     exit 1
 }
 
-if ($CheckOnly) {
-    & $Python "tools\deploy_so.py" $FullSo --direct --check
-    exit $LASTEXITCODE
+
+$Mode = '--check'
+if ($Health) { $Mode = '--health' }
+if ($Upgrade) {
+    Write-Warning 'Preview upgrade only. Existing loader required. No automatic reboot.'
+    if ((Read-Host 'Verify camera, firmware and charge >=50%. Type ILCE-7RM3 3.10 to continue') -cne 'ILCE-7RM3 3.10') { exit 2 }
+    $Mode = '--upgrade'
 }
-
-Write-Host ""
-Write-Host "[安全提示] 仅限本人合法拥有的 Sony ILCE-7RM3 (A7R III) FW 3.10！" -ForegroundColor Yellow
-Write-Host "  - 请确保相机电量充足、已通过 USB 连接并处于开机状态；" -ForegroundColor Yellow
-Write-Host "  - 首次使用若弹出 Windows UAC 授权窗口，请点击「是」；" -ForegroundColor Yellow
-Write-Host "  - 部署走 .new -> SHA1 校验 -> sync -> 原子 mv -> 重启。" -ForegroundColor Yellow
-Write-Host ""
-
-if (-not $Yes) {
-    $ans = Read-Host "确认继续刷入上述模块到相机吗？(输入 yes 继续)"
-    if ($ans -ne "yes") {
-        Write-Host "已取消操作。"
-        exit 0
-    }
-}
-
-& $Python "tools\deploy_so.py" $FullSo --direct
+& $Python 'tools/deploy_so.py' $FullSo --direct $Mode
 exit $LASTEXITCODE
