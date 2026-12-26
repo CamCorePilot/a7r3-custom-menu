@@ -1,0 +1,1 @@
+USB\VID_054C&PID_0994 is now using WinUSB (driver package oem65.inf).

@@ -1,0 +1,2689 @@
+[
+  {
+    "index": 0,
+    "path": [],
+    "en": "Using MENU items",
+    "zh": "使用MENU项目",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 1,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "File Format (still image)",
+    "zh": "文件格式（静止影像）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "MovieFileFormat",
+      "StlImageRecordFormat"
+    ]
+  },
+  {
+    "index": 2,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "RAW File Type (still image)",
+    "zh": "RAW文件类型（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "RawFileType"
+    ]
+  },
+  {
+    "index": 3,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "JPEG Quality (still image)",
+    "zh": "JPEG影像质量（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StlImageJPEGQuality"
+    ]
+  },
+  {
+    "index": 4,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "JPEG Image Size (still image)",
+    "zh": "JPEG影像尺寸（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StillImageSize"
+    ]
+  },
+  {
+    "index": 5,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Aspect Ratio (still image)",
+    "zh": "纵横比（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StlImageAspectRatio"
+    ]
+  },
+  {
+    "index": 6,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "APS-C/Super 35mm",
+    "zh": "APS-C/Super 35mm",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "APSCSuper35mm"
+    ]
+  },
+  {
+    "index": 7,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Long Exposure NR (still image)",
+    "zh": "长时曝光降噪（静止影像）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "StillLongExposureNR",
+      "StillLongExposureNRforDM"
+    ]
+  },
+  {
+    "index": 8,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "High ISO NR (still image)",
+    "zh": "高ISO降噪（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StillHighISONR"
+    ]
+  },
+  {
+    "index": 9,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Color Space (still image)",
+    "zh": "色彩空间（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StillColorSpace"
+    ]
+  },
+  {
+    "index": 10,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Lens Comp.",
+    "zh": "镜头补偿",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomLensComp"
+    ]
+  },
+  {
+    "index": 11,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Drive Mode",
+    "zh": "拍摄模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "DriveMode"
+    ]
+  },
+  {
+    "index": 12,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Bracket Settings",
+    "zh": "阶段曝光设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "BracketSetting"
+    ]
+  },
+  {
+    "index": 13,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Shooting still images with a higher resolution (Px. Shift Multi Shoot.)",
+    "zh": "拍摄更高分辨率的静止影像（像素转换多重拍摄）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "TrinityShot"
+    ]
+  },
+  {
+    "index": 14,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Recall (Camera Settings1/Camera Settings2)",
+    "zh": "调出（拍摄设置1/拍摄设置2）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "MemoryRecall",
+      "MemoryRecallFn"
+    ]
+  },
+  {
+    "index": 15,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Memory (Camera Settings1/Camera Settings2)",
+    "zh": "存储（拍摄设置1/拍摄设置2）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "StillMemory",
+      "MemoryExternalFlash"
+    ]
+  },
+  {
+    "index": 16,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Select Media (Memory recall)",
+    "zh": "选择媒体（调出存储）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ExpandedMRMedia"
+    ]
+  },
+  {
+    "index": 17,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Registering shooting settings to a custom key (Reg Cust Shoot Set)",
+    "zh": "将拍摄设置注册到自定义键（注册自定义拍摄设置）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "ShootSetRegistration"
+    ]
+  },
+  {
+    "index": 18,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Intvl. Shoot. Func.",
+    "zh": "间隔拍摄功能",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "IntervalRECSettings"
+    ]
+  },
+  {
+    "index": 19,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Focus Mode",
+    "zh": "对焦模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FocusMode"
+    ]
+  },
+  {
+    "index": 20,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Priority Set in AF-S",
+    "zh": "AF-S优先级设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StillPrioritySetupAFS"
+    ]
+  },
+  {
+    "index": 21,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Priority Set in AF-C",
+    "zh": "AF-C优先级设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "StillPrioritySetupAFC"
+    ]
+  },
+  {
+    "index": 22,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Focus Area",
+    "zh": "对焦区域",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FocusArea"
+    ]
+  },
+  {
+    "index": 23,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Focus Settings",
+    "zh": "对焦设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FocusSet"
+    ]
+  },
+  {
+    "index": 24,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Adjusting the focus area settings to the camera’s orientation (horizontal/vertical) (Swt. V/H AF Area)",
+    "zh": "根据相机朝向（水平/垂直）调整对焦区域设置（换垂直和水平AF区）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "OrientationLinkedAfPoint"
+    ]
+  },
+  {
+    "index": 25,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF Illuminator (still image)",
+    "zh": "AF辅助照明（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AfIlluminator"
+    ]
+  },
+  {
+    "index": 26,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Center Lock-on AF",
+    "zh": "中央锁定AF",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "LockOnAfwCenter"
+    ]
+  },
+  {
+    "index": 27,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Face/Eye AF Set.",
+    "zh": "人脸/眼部AF设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FaceAFSettings"
+    ]
+  },
+  {
+    "index": 28,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF Track Sens (still image)",
+    "zh": "AF跟踪灵敏度（静止影像）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "AfTrackingSpeed",
+      "AfTrackingDuration"
+    ]
+  },
+  {
+    "index": 29,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF System (still image)",
+    "zh": "AF系统（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AFSystem"
+    ]
+  },
+  {
+    "index": 30,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Aperture Drive in AF (still image)",
+    "zh": "AF光圈驱动（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "LensApertureDrive"
+    ]
+  },
+  {
+    "index": 31,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF w/ shutter (still image)",
+    "zh": "半按快门AF（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AfWShutter"
+    ]
+  },
+  {
+    "index": 32,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Pre-AF (still image)",
+    "zh": "预先AF（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "IntelligentAF"
+    ]
+  },
+  {
+    "index": 33,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Eye-Start AF (still image)",
+    "zh": "Eye-Start AF（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomEyeStartAF"
+    ]
+  },
+  {
+    "index": 34,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Registering the current focus area (AF Area Regist.) (still image)",
+    "zh": "注册当前的对焦区域（AF区域注册功能）（静止影像）",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 35,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Deleting a registered AF Area (Del. Reg. AF Area)",
+    "zh": "删除所注册的自动对焦区域（删除注册的AF区域）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "ResetRegisteredAfFrame"
+    ]
+  },
+  {
+    "index": 36,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF Area Auto Clear",
+    "zh": "AF区域自动清除",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AfAreaAutoClear"
+    ]
+  },
+  {
+    "index": 37,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Disp. cont. AF area",
+    "zh": "显示连续AF区域",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "DispContAFArea"
+    ]
+  },
+  {
+    "index": 38,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Phase Detect. Area",
+    "zh": "相位检测区域",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PhaseDetectionAFArea"
+    ]
+  },
+  {
+    "index": 39,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF Micro Adj.",
+    "zh": "AF 微调",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "DualAfMicroAdj",
+      "SetupAFMicroAdjustment"
+    ]
+  },
+  {
+    "index": 40,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Exposure Comp.",
+    "zh": "曝光补偿",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ExposureCompensation"
+    ]
+  },
+  {
+    "index": 41,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Reset EV Comp.",
+    "zh": "重置EV补偿",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ExposureCompSaveReset"
+    ]
+  },
+  {
+    "index": 42,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "ISO",
+    "zh": "ISO",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ISOSensitivity"
+    ]
+  },
+  {
+    "index": 43,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "ISO AUTO Min. SS",
+    "zh": "ISO AUTO最小速度",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "ISO_Auto_Min_Shutter_Speed",
+      "ISO_Auto_Min_Shutter_Speed_Menu"
+    ]
+  },
+  {
+    "index": 44,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Metering Mode",
+    "zh": "测光模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MeteringMode"
+    ]
+  },
+  {
+    "index": 45,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Face Prty in Mlti Mtr",
+    "zh": "多重测光时人脸优先",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FaceDetectionInMulti"
+    ]
+  },
+  {
+    "index": 46,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Spot Metering Point",
+    "zh": "点测光点",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SpotMeteringLink"
+    ]
+  },
+  {
+    "index": 47,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Exposure step",
+    "zh": "曝光步级",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomExposureStep"
+    ]
+  },
+  {
+    "index": 48,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AEL w/ shutter (still image)",
+    "zh": "快门AEL（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AelWShutter"
+    ]
+  },
+  {
+    "index": 49,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Exposure Std. Adjust",
+    "zh": "曝光标准调整",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ExposureStandard"
+    ]
+  },
+  {
+    "index": 50,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Flash Mode",
+    "zh": "闪光模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FlashMode"
+    ]
+  },
+  {
+    "index": 51,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Flash Comp.",
+    "zh": "闪光补偿",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FlashComp"
+    ]
+  },
+  {
+    "index": 52,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Exp.comp.set",
+    "zh": "曝光补偿设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomExpCompSet"
+    ]
+  },
+  {
+    "index": 53,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Wireless Flash",
+    "zh": "无线闪光灯",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "WirelessFlash"
+    ]
+  },
+  {
+    "index": 54,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Red Eye Reduction",
+    "zh": "减轻红眼闪光",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "RedEyeReduction"
+    ]
+  },
+  {
+    "index": 55,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "External Flash Set.",
+    "zh": "外置闪光灯设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ExtFlashSetting"
+    ]
+  },
+  {
+    "index": 56,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "White Balance",
+    "zh": "白平衡模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "WhiteBalance"
+    ]
+  },
+  {
+    "index": 57,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Priority Set in AWB",
+    "zh": "AWB优先级设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PriorAWB"
+    ]
+  },
+  {
+    "index": 58,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "D-Range Opt. (DRO)",
+    "zh": "动态范围优化 (DRO)",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 59,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Auto HDR",
+    "zh": "自动HDR",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 60,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Creative Style",
+    "zh": "创意风格",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CreativeStyle"
+    ]
+  },
+  {
+    "index": 61,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Picture Effect",
+    "zh": "照片效果",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PictureEffect"
+    ]
+  },
+  {
+    "index": 62,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Picture Profile",
+    "zh": "图片配置文件",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PictureProfile"
+    ]
+  },
+  {
+    "index": 63,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Focus Magnifier",
+    "zh": "放大对焦",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FocusMagnifier"
+    ]
+  },
+  {
+    "index": 64,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Focus Magnif. Time",
+    "zh": "对焦放大时间",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FocusMagnificationTime"
+    ]
+  },
+  {
+    "index": 65,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Initial Focus Mag. (still image)",
+    "zh": "初始对焦放大倍率（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "InitRatioFocusMagnif"
+    ]
+  },
+  {
+    "index": 66,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "AF in Focus Mag. (still image)",
+    "zh": "放大对焦中AF（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FocusMagnifAF"
+    ]
+  },
+  {
+    "index": 67,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "MF Assist (still image)",
+    "zh": "MF帮助（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MFAssist"
+    ]
+  },
+  {
+    "index": 68,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Peaking Setting",
+    "zh": "峰值设定",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PeakingSettings"
+    ]
+  },
+  {
+    "index": 69,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Anti-flicker Shoot. (still image)",
+    "zh": "防闪烁拍摄（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AntiFlickerShoot"
+    ]
+  },
+  {
+    "index": 70,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Face Registration (New Registration)",
+    "zh": "人脸登记（新登记）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomFaceRecognition"
+    ]
+  },
+  {
+    "index": 71,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Face Registration (Order Exchanging)",
+    "zh": "人脸登记 （交换顺序）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomFaceRecognition"
+    ]
+  },
+  {
+    "index": 72,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Face Registration (Delete)",
+    "zh": "人脸登记 （删除）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomFaceRecognition"
+    ]
+  },
+  {
+    "index": 73,
+    "path": [
+      "Camera Settings1"
+    ],
+    "en": "Regist. Faces Priority",
+    "zh": "登记的人脸优先",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PriorityOnRegisteredFace"
+    ]
+  },
+  {
+    "index": 74,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Movie: Exposure Mode",
+    "zh": "动态影像：曝光模式",
+    "variant": "c",
+    "status": "ambiguous",
+    "matches": [
+      "HFRExpoMode",
+      "SQHFRExpoMode",
+      "MovieExpoMode"
+    ]
+  },
+  {
+    "index": 75,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "S&Q Motion: Exposure Mode",
+    "zh": "慢和快动作: 曝光模式",
+    "variant": "c",
+    "status": "ambiguous",
+    "matches": [
+      "HFRExpoMode",
+      "SQHFRExpoMode",
+      "MovieExpoMode"
+    ]
+  },
+  {
+    "index": 76,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "File Format (movie)",
+    "zh": "文件格式（动态影像）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "MovieFileFormat",
+      "StlImageRecordFormat"
+    ]
+  },
+  {
+    "index": 77,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Record Setting (movie)",
+    "zh": "记录设置（动态影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieRecordingSetting"
+    ]
+  },
+  {
+    "index": 78,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "S&Q Settings",
+    "zh": "慢和快设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SQSettings"
+    ]
+  },
+  {
+    "index": 79,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Proxy Recording",
+    "zh": "Proxy录制",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ProxyRecording"
+    ]
+  },
+  {
+    "index": 80,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "AF drive speed (movie)",
+    "zh": "AF驱动速度（动态影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AFDriveSpeed"
+    ]
+  },
+  {
+    "index": 81,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "AF Track Sens (movie)",
+    "zh": "AF跟踪灵敏度（动态影像）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "AfTrackingSpeed",
+      "AfTrackingDuration"
+    ]
+  },
+  {
+    "index": 82,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Auto Slow Shut. (movie)",
+    "zh": "自动低速快门（动态影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieAutoSlowShutter"
+    ]
+  },
+  {
+    "index": 83,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Audio Recording",
+    "zh": "录音",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieAudioRecord"
+    ]
+  },
+  {
+    "index": 84,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Audio Rec Level",
+    "zh": "录音音量",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieAudioRecordingLevel"
+    ]
+  },
+  {
+    "index": 85,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Audio Level Display",
+    "zh": "音频等级显示",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieAudioRecordingLevelDisplay"
+    ]
+  },
+  {
+    "index": 86,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Audio Out Timing",
+    "zh": "音频输出时刻",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieAudioOutputTiming"
+    ]
+  },
+  {
+    "index": 87,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Wind Noise Reduct.",
+    "zh": "减少风噪声",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieWindNoiseReduction"
+    ]
+  },
+  {
+    "index": 88,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Marker Display (movie)",
+    "zh": "标记显示（动态影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MarkerDisplay"
+    ]
+  },
+  {
+    "index": 89,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Marker Settings (movie)",
+    "zh": "标记设置（动态影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MarkerSettings"
+    ]
+  },
+  {
+    "index": 90,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Video Light Mode",
+    "zh": "视频灯模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "VideoLightSet"
+    ]
+  },
+  {
+    "index": 91,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Movie w/ shutter",
+    "zh": "快门录制动态影像",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MovieRecByShutterButton"
+    ]
+  },
+  {
+    "index": 92,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Silent Shooting (still image)",
+    "zh": "静音拍摄（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SilentShutter"
+    ]
+  },
+  {
+    "index": 93,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "e-Front Curtain Shut.",
+    "zh": "电子前帘快门",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomFrontCurtainShutter"
+    ]
+  },
+  {
+    "index": 94,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Release w/o Lens",
+    "zh": "无镜头时释放快门",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomReleaseWOLens"
+    ]
+  },
+  {
+    "index": 95,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Release w/o Card",
+    "zh": "无存储卡时释放快门",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomReleaseWOCard"
+    ]
+  },
+  {
+    "index": 96,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "SteadyShot",
+    "zh": "SteadyShot",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SteadyShot"
+    ]
+  },
+  {
+    "index": 97,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "SteadyShot Settings",
+    "zh": "SteadyShot设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SteadyShotSettings"
+    ]
+  },
+  {
+    "index": 98,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Clear Image Zoom/Digital Zoom (Zoom)",
+    "zh": "清晰影像缩放/数字变焦（变焦）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "Zoom"
+    ]
+  },
+  {
+    "index": 99,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Zoom Setting",
+    "zh": "变焦设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ZoomSetting"
+    ]
+  },
+  {
+    "index": 100,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Zoom Ring Rotate",
+    "zh": "变焦环旋转",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ZoomRingRotate"
+    ]
+  },
+  {
+    "index": 101,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "DISP Button (Monitor/Finder)",
+    "zh": "DISP按钮 （显示屏/取景器）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "DispButton"
+    ]
+  },
+  {
+    "index": 102,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "FINDER/MONITOR",
+    "zh": "FINDER/MONITOR",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomFinderLCD"
+    ]
+  },
+  {
+    "index": 103,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Finder Frame Rate (still image)",
+    "zh": "取景器帧速率（静止影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomFinderFrameRate"
+    ]
+  },
+  {
+    "index": 104,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Zebra Setting",
+    "zh": "斑马线设定",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ZebraSettings"
+    ]
+  },
+  {
+    "index": 105,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Grid Line",
+    "zh": "网格线",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomGridLine"
+    ]
+  },
+  {
+    "index": 106,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Exposure Set. Guide",
+    "zh": "曝光设置指南",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SupportDisplay"
+    ]
+  },
+  {
+    "index": 107,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Live View Display",
+    "zh": "实时取景显示",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomLiveViewDisplay"
+    ]
+  },
+  {
+    "index": 108,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Displaying continuous shooting remaining time indicator (Cont. Shoot. Length)",
+    "zh": "显示连拍剩余时间指示（连拍长度）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "ContShootRemain"
+    ]
+  },
+  {
+    "index": 109,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Auto Review",
+    "zh": "自动检视",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomAutoReview"
+    ]
+  },
+  {
+    "index": 110,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Custom Key (still image/movie/playback)",
+    "zh": "自定义键（静止影像/动态影像/播放）",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "CustomFunctionMovie",
+      "CustomFunctionPlayback",
+      "CustomFunctionShooting"
+    ]
+  },
+  {
+    "index": 111,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Function Menu Set.",
+    "zh": "功能菜单设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FnFunction"
+    ]
+  },
+  {
+    "index": 112,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Dial Setup",
+    "zh": "转盘设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomCtrlDialSetup"
+    ]
+  },
+  {
+    "index": 113,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Av/Tv Rotate",
+    "zh": "Av/Tv旋转",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "TvAvDialRotate"
+    ]
+  },
+  {
+    "index": 114,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Dial Ev Comp",
+    "zh": "转盘Ev补偿",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomDialExpComp"
+    ]
+  },
+  {
+    "index": 115,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "MOVIE Button",
+    "zh": "MOVIE按钮",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CustomMovieButton"
+    ]
+  },
+  {
+    "index": 116,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Lock Operation Parts",
+    "zh": "锁定操作的部件",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "DeviceLock"
+    ]
+  },
+  {
+    "index": 117,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Audio signals",
+    "zh": "音频信号",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupAudioSignals"
+    ]
+  },
+  {
+    "index": 118,
+    "path": [
+      "Camera Settings2"
+    ],
+    "en": "Function Ring(Lens)",
+    "zh": "功能环(镜头)",
+    "variant": "b",
+    "status": "exact",
+    "matches": [
+      "FunctionRing"
+    ]
+  },
+  {
+    "index": 119,
+    "path": [
+      "Network"
+    ],
+    "en": "Snd to Smrtphn Func: Send to Smartphone",
+    "zh": "发送到智能手机功能：发送到智能手机",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "SettingSendToSmartPhone"
+    ]
+  },
+  {
+    "index": 120,
+    "path": [
+      "Network"
+    ],
+    "en": "Snd to Smrtphn Func: Sending Target (proxy movies)",
+    "zh": "发送到智能手机功能：发送目标（proxy动态影像）",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 121,
+    "path": [
+      "Network"
+    ],
+    "en": "Send to Computer",
+    "zh": "发送至电脑",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SettingSendToComputer"
+    ]
+  },
+  {
+    "index": 122,
+    "path": [
+      "Network"
+    ],
+    "en": "FTP Transfer Func.",
+    "zh": "FTP传输功能",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FtpTransfer"
+    ]
+  },
+  {
+    "index": 123,
+    "path": [
+      "Network"
+    ],
+    "en": "View on TV",
+    "zh": "在电视上观看",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ViewOnTv"
+    ]
+  },
+  {
+    "index": 124,
+    "path": [
+      "Network"
+    ],
+    "en": "Ctrl w/ Smartphone",
+    "zh": "使用智能手机控制",
+    "variant": "a",
+    "status": "ambiguous",
+    "matches": [
+      "CtrlsmartphSetting",
+      "ControlWithSmartPhone"
+    ]
+  },
+  {
+    "index": 125,
+    "path": [
+      "Network"
+    ],
+    "en": "Airplane Mode",
+    "zh": "飞行模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AirplaneMode"
+    ]
+  },
+  {
+    "index": 126,
+    "path": [
+      "Network"
+    ],
+    "en": "Wi-Fi Settings: WPS Push",
+    "zh": "Wi-Fi设置：WPS按压",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "WpsPush"
+    ]
+  },
+  {
+    "index": 127,
+    "path": [
+      "Network"
+    ],
+    "en": "Wi-Fi Settings: Access Point Set.",
+    "zh": "Wi-Fi设置：访问点手动设置",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "AccessPoint"
+    ]
+  },
+  {
+    "index": 128,
+    "path": [
+      "Network"
+    ],
+    "en": "Wi-Fi Settings: Disp MAC Address",
+    "zh": "Wi-Fi设置：显示MAC地址",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "DisplayMACAddress"
+    ]
+  },
+  {
+    "index": 129,
+    "path": [
+      "Network"
+    ],
+    "en": "Wi-Fi Settings: SSID/PW Reset",
+    "zh": "Wi-Fi设置: SSID/密码复位",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "SSIDPWReset"
+    ]
+  },
+  {
+    "index": 130,
+    "path": [
+      "Network"
+    ],
+    "en": "Bluetooth Settings",
+    "zh": "Bluetooth设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "BluetoothSetting"
+    ]
+  },
+  {
+    "index": 131,
+    "path": [
+      "Network"
+    ],
+    "en": "Loc. Info. Link Set.",
+    "zh": "位置信息链接设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "LocationInfoLink"
+    ]
+  },
+  {
+    "index": 132,
+    "path": [
+      "Network"
+    ],
+    "en": "Bluetooth Rmt Ctrl",
+    "zh": "Bluetooth遥控",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "BluetoothRemoteCtrl"
+    ]
+  },
+  {
+    "index": 133,
+    "path": [
+      "Network"
+    ],
+    "en": "Edit Device Name",
+    "zh": "编辑装置名称",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "EditDeviceName"
+    ]
+  },
+  {
+    "index": 134,
+    "path": [
+      "Network"
+    ],
+    "en": "Importing root certification to the camera (Imp Root Certificate)",
+    "zh": "将根证书导入相机（导入根证书）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "UpdateRootCertificate"
+    ]
+  },
+  {
+    "index": 135,
+    "path": [
+      "Network"
+    ],
+    "en": "Reset Network Set.",
+    "zh": "复位网络设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "NetworkSettingsReset"
+    ]
+  },
+  {
+    "index": 136,
+    "path": [
+      "Playback"
+    ],
+    "en": "Protecting images (Protect)",
+    "zh": "保护影像（保护）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackProtect"
+    ]
+  },
+  {
+    "index": 137,
+    "path": [
+      "Playback"
+    ],
+    "en": "Rotating an image (Rotate)",
+    "zh": "旋转影像（旋转）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "Rotate"
+    ]
+  },
+  {
+    "index": 138,
+    "path": [
+      "Playback"
+    ],
+    "en": "Deleting multiple selected images (Delete)",
+    "zh": "删除多张所选影像（删除）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackDelete"
+    ]
+  },
+  {
+    "index": 139,
+    "path": [
+      "Playback"
+    ],
+    "en": "Rating",
+    "zh": "分级",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "Rating"
+    ]
+  },
+  {
+    "index": 140,
+    "path": [
+      "Playback"
+    ],
+    "en": "Rating Set(Cust Key)",
+    "zh": "分级设置(自定义键)",
+    "variant": "b",
+    "status": "exact",
+    "matches": [
+      "RatingLimitSetting"
+    ]
+  },
+  {
+    "index": 141,
+    "path": [
+      "Playback"
+    ],
+    "en": "Specifying images to be printed (Specify Printing)",
+    "zh": "指定要打印的影像（指定打印）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackSpecifyPrinting"
+    ]
+  },
+  {
+    "index": 142,
+    "path": [
+      "Playback"
+    ],
+    "en": "Copying images from one memory card to another (Copy)",
+    "zh": "将影像从一张存储卡复制到另一张（复制）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "Copy"
+    ]
+  },
+  {
+    "index": 143,
+    "path": [
+      "Playback"
+    ],
+    "en": "Photo Capture",
+    "zh": "照片捕获",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "4kPhotoCapture"
+    ]
+  },
+  {
+    "index": 144,
+    "path": [
+      "Playback"
+    ],
+    "en": "Enlarging an image being played back (Enlarge Image)",
+    "zh": "放大正在播放的影像（放大）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "EnlargeImage"
+    ]
+  },
+  {
+    "index": 145,
+    "path": [
+      "Playback"
+    ],
+    "en": "Enlarge Init. Mag.",
+    "zh": "放大初始放大倍率",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MagnifSetInEnlarge"
+    ]
+  },
+  {
+    "index": 146,
+    "path": [
+      "Playback"
+    ],
+    "en": "Enlarge Initial Pos.",
+    "zh": "放大初始位置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "PositionSetInEnlarge"
+    ]
+  },
+  {
+    "index": 147,
+    "path": [
+      "Playback"
+    ],
+    "en": "Playing back images using slideshow (Slide Show)",
+    "zh": "使用幻灯片播放播放影像（幻灯片播放）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackSlideShow"
+    ]
+  },
+  {
+    "index": 148,
+    "path": [
+      "Playback"
+    ],
+    "en": "Selecting which memory card to play back (Select PB Media)",
+    "zh": "选择要播放的存储卡（选择播放媒体）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlayingMedia"
+    ]
+  },
+  {
+    "index": 149,
+    "path": [
+      "Playback"
+    ],
+    "en": "Switching between still images and movies (View Mode)",
+    "zh": "在静止影像和动态影像之间切换（观看模式）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackViewModeSelect"
+    ]
+  },
+  {
+    "index": 150,
+    "path": [
+      "Playback"
+    ],
+    "en": "Playing back images on the image index screen (Image Index)",
+    "zh": "在影像索引画面上播放影像（影像索引）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackImageIndex"
+    ]
+  },
+  {
+    "index": 151,
+    "path": [
+      "Playback"
+    ],
+    "en": "Display as Group",
+    "zh": "以组显示",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "GroupingDisplay"
+    ]
+  },
+  {
+    "index": 152,
+    "path": [
+      "Playback"
+    ],
+    "en": "Rotating recorded images automatically (Display Rotation)",
+    "zh": "自动旋转所记录的影像（显示旋转）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "PlaybackDisplay"
+    ]
+  },
+  {
+    "index": 153,
+    "path": [
+      "Playback"
+    ],
+    "en": "Setting the method for jumping between images (Image Jump Setting)",
+    "zh": "设定在影像之间跳转的方式（影像跳转设置）",
+    "variant": "d",
+    "status": "exact",
+    "matches": [
+      "JumpImageSetting"
+    ]
+  },
+  {
+    "index": 154,
+    "path": [
+      "Playback"
+    ],
+    "en": "Cont. PB for Intvl.",
+    "zh": "间隔连续播放",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "GroupImagePlayBack"
+    ]
+  },
+  {
+    "index": 155,
+    "path": [
+      "Playback"
+    ],
+    "en": "PB Speed for Intvl",
+    "zh": "间隔播放速度",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "GroupImagePlayBackSpeed"
+    ]
+  },
+  {
+    "index": 156,
+    "path": [
+      "Setup"
+    ],
+    "en": "Monitor Brightness",
+    "zh": "显示屏亮度",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupLCDBrightness"
+    ]
+  },
+  {
+    "index": 157,
+    "path": [
+      "Setup"
+    ],
+    "en": "Viewfinder Bright.",
+    "zh": "取景器亮度",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupViewFinderBright"
+    ]
+  },
+  {
+    "index": 158,
+    "path": [
+      "Setup"
+    ],
+    "en": "Finder Color Temp.",
+    "zh": "取景器色温",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupEvfAdjustment"
+    ]
+  },
+  {
+    "index": 159,
+    "path": [
+      "Setup"
+    ],
+    "en": "Gamma Disp. Assist",
+    "zh": "伽玛显示辅助",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SLogDispAssist"
+    ]
+  },
+  {
+    "index": 160,
+    "path": [
+      "Setup"
+    ],
+    "en": "Volume Settings",
+    "zh": "音量设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupVolumeSettings"
+    ]
+  },
+  {
+    "index": 161,
+    "path": [
+      "Setup"
+    ],
+    "en": "Delete confirm.",
+    "zh": "删除确认画面",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupDeleteConfirm"
+    ]
+  },
+  {
+    "index": 162,
+    "path": [
+      "Setup"
+    ],
+    "en": "Display Quality",
+    "zh": "显示质量",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "LCDQuality"
+    ]
+  },
+  {
+    "index": 163,
+    "path": [
+      "Setup"
+    ],
+    "en": "Pwr Save Start Time",
+    "zh": "自动关机开始时间",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupStartPowerSave"
+    ]
+  },
+  {
+    "index": 164,
+    "path": [
+      "Setup"
+    ],
+    "en": "Auto Pwr OFF Temp.",
+    "zh": "自动关机温度",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AutoPowerOffTemp"
+    ]
+  },
+  {
+    "index": 165,
+    "path": [
+      "Setup"
+    ],
+    "en": "NTSC/PAL Selector",
+    "zh": "NTSC/PAL选择器",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SettingSetupNtsctoPal"
+    ]
+  },
+  {
+    "index": 166,
+    "path": [
+      "Setup"
+    ],
+    "en": "Cleaning Mode",
+    "zh": "清洁模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupCleaningMode"
+    ]
+  },
+  {
+    "index": 167,
+    "path": [
+      "Setup"
+    ],
+    "en": "Touch Operation",
+    "zh": "触摸操作",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "TouchOperation"
+    ]
+  },
+  {
+    "index": 168,
+    "path": [
+      "Setup"
+    ],
+    "en": "Touch Panel/Pad",
+    "zh": "触摸屏/触摸板",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "TouchOperationRange"
+    ]
+  },
+  {
+    "index": 169,
+    "path": [
+      "Setup"
+    ],
+    "en": "Touch Pad Settings",
+    "zh": "触摸板设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "TouchPadSettings"
+    ]
+  },
+  {
+    "index": 170,
+    "path": [
+      "Setup"
+    ],
+    "en": "Demo Mode",
+    "zh": "演示模式",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupDemoMode"
+    ]
+  },
+  {
+    "index": 171,
+    "path": [
+      "Setup"
+    ],
+    "en": "TC/UB Settings",
+    "zh": "TC/UB设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "TCUBSettings"
+    ]
+  },
+  {
+    "index": 172,
+    "path": [
+      "Setup"
+    ],
+    "en": "IR Remote Ctrl",
+    "zh": "IR遥控",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "RemoteCtrl"
+    ]
+  },
+  {
+    "index": 173,
+    "path": [
+      "Setup"
+    ],
+    "en": "HDMI Settings: HDMI Resolution",
+    "zh": "HDMI设置： HDMI分辨率",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "SetupHDMIResolution"
+    ]
+  },
+  {
+    "index": 174,
+    "path": [
+      "Setup"
+    ],
+    "en": "HDMI Settings: 24p/60p Output (movie) (Only for 1080 60i compatible models)",
+    "zh": "HDMI设置：24p/60p输出切换（动态影像）（仅限于兼容1080 60i的型号）",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 175,
+    "path": [
+      "Setup"
+    ],
+    "en": "HDMI Settings: HDMI Info. Display",
+    "zh": "HDMI设置：HDMI信息显示",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "NoOsdOutputThroughHdmi"
+    ]
+  },
+  {
+    "index": 176,
+    "path": [
+      "Setup"
+    ],
+    "en": "HDMI Settings: TC Output (movie)",
+    "zh": "HDMI设置：TC输出（动态影像）",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 177,
+    "path": [
+      "Setup"
+    ],
+    "en": "HDMI Settings: REC Control (movie)",
+    "zh": "HDMI设置：REC控制（动态影像）",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 178,
+    "path": [
+      "Setup"
+    ],
+    "en": "HDMI Settings: CTRL FOR HDMI",
+    "zh": "HDMI设置： HDMI控制",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "SetupCtrlForHDMI"
+    ]
+  },
+  {
+    "index": 179,
+    "path": [
+      "Setup"
+    ],
+    "en": "4K Output Sel. (movie)",
+    "zh": "4K输出选择（动态影像）",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupHDMI4kOutputSelect"
+    ]
+  },
+  {
+    "index": 180,
+    "path": [
+      "Setup"
+    ],
+    "en": "USB Connection",
+    "zh": "USB连接",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupUSBConnection"
+    ]
+  },
+  {
+    "index": 181,
+    "path": [
+      "Setup"
+    ],
+    "en": "USB LUN Setting",
+    "zh": "USB LUN设定",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupUSBLunSetting"
+    ]
+  },
+  {
+    "index": 182,
+    "path": [
+      "Setup"
+    ],
+    "en": "USB Power Supply",
+    "zh": "USB电源供给",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "USBSupply"
+    ]
+  },
+  {
+    "index": 183,
+    "path": [
+      "Setup"
+    ],
+    "en": "PC Remote Settings: Still Img. Save Dest.",
+    "zh": "电脑遥控设置: 静态影像保存目的地",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "SetupSaveInPCRemote"
+    ]
+  },
+  {
+    "index": 184,
+    "path": [
+      "Setup"
+    ],
+    "en": "PC Remote Settings: RAW+J PC Save Img",
+    "zh": "电脑遥控设置: RAW+J电脑保存影像",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "SetupRAWJPEGInPCRemote"
+    ]
+  },
+  {
+    "index": 185,
+    "path": [
+      "Setup"
+    ],
+    "en": "Language",
+    "zh": "语言",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SetupLanguage"
+    ]
+  },
+  {
+    "index": 186,
+    "path": [
+      "Setup"
+    ],
+    "en": "Date/Time Setup",
+    "zh": "日期时间设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ClockDateTimeSetup"
+    ]
+  },
+  {
+    "index": 187,
+    "path": [
+      "Setup"
+    ],
+    "en": "Area Setting",
+    "zh": "区域设置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "ClockAreaSetting"
+    ]
+  },
+  {
+    "index": 188,
+    "path": [
+      "Setup"
+    ],
+    "en": "Copyright Info",
+    "zh": "版权信息",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "CopyrightInformation"
+    ]
+  },
+  {
+    "index": 189,
+    "path": [
+      "Setup"
+    ],
+    "en": "Format",
+    "zh": "格式化",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardFormat"
+    ]
+  },
+  {
+    "index": 190,
+    "path": [
+      "Setup"
+    ],
+    "en": "File Number",
+    "zh": "文件序号",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardFileNumber"
+    ]
+  },
+  {
+    "index": 191,
+    "path": [
+      "Setup"
+    ],
+    "en": "Set File Name",
+    "zh": "设置文件名",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "FileNameSetting"
+    ]
+  },
+  {
+    "index": 192,
+    "path": [
+      "Setup"
+    ],
+    "en": "Rec. Media Settings: Prioritize Rec. Media",
+    "zh": "摄像媒体设置: 优先摄像媒体",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "MemoryCardRecordingMedia"
+    ]
+  },
+  {
+    "index": 193,
+    "path": [
+      "Setup"
+    ],
+    "en": "Rec. Media Settings: Recording Mode",
+    "zh": "摄像媒体设置：记录模式",
+    "variant": "c",
+    "status": "exact",
+    "matches": [
+      "MemoryCardRecordingMode"
+    ]
+  },
+  {
+    "index": 194,
+    "path": [
+      "Setup"
+    ],
+    "en": "Rec. Media Settings: Auto Switch Media",
+    "zh": "摄像媒体设置：自动切换摄像媒体",
+    "variant": null,
+    "status": "none",
+    "matches": []
+  },
+  {
+    "index": 195,
+    "path": [
+      "Setup"
+    ],
+    "en": "Select REC Folder",
+    "zh": "选择REC文件夹",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardSelectRecFolder"
+    ]
+  },
+  {
+    "index": 196,
+    "path": [
+      "Setup"
+    ],
+    "en": "New Folder",
+    "zh": "新文件夹",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardNewFolder"
+    ]
+  },
+  {
+    "index": 197,
+    "path": [
+      "Setup"
+    ],
+    "en": "Folder Name",
+    "zh": "文件夹名",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardFolderName"
+    ]
+  },
+  {
+    "index": 198,
+    "path": [
+      "Setup"
+    ],
+    "en": "Recover Image DB",
+    "zh": "修复影像数据库",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardRecoverImageDB"
+    ]
+  },
+  {
+    "index": 199,
+    "path": [
+      "Setup"
+    ],
+    "en": "Display Media Info.",
+    "zh": "显示媒体信息",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MemoryCardDisplayCardSpace"
+    ]
+  },
+  {
+    "index": 200,
+    "path": [
+      "Setup"
+    ],
+    "en": "Version",
+    "zh": "版本",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "Version"
+    ]
+  },
+  {
+    "index": 201,
+    "path": [
+      "Setup"
+    ],
+    "en": "Setting Reset",
+    "zh": "出厂重置",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "Initialize"
+    ]
+  },
+  {
+    "index": 202,
+    "path": [
+      "My Menu"
+    ],
+    "en": "Add Item",
+    "zh": "添加项目",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "AddItem"
+    ]
+  },
+  {
+    "index": 203,
+    "path": [
+      "My Menu"
+    ],
+    "en": "Sort Item",
+    "zh": "排序项目",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "SortItems"
+    ]
+  },
+  {
+    "index": 204,
+    "path": [
+      "My Menu"
+    ],
+    "en": "Delete Item",
+    "zh": "删除项目",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "DeleteItem"
+    ]
+  },
+  {
+    "index": 205,
+    "path": [
+      "My Menu"
+    ],
+    "en": "Delete Page",
+    "zh": "删除页面",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "DeleteItemsInPage"
+    ]
+  },
+  {
+    "index": 206,
+    "path": [
+      "My Menu"
+    ],
+    "en": "Delete All",
+    "zh": "全部删除",
+    "variant": "a",
+    "status": "exact",
+    "matches": [
+      "MyMenuSettingReset"
+    ]
+  }
+]

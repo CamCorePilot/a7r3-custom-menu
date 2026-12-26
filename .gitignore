@@ -1,0 +1,67 @@
+# === Sony 官方固件 / 逆向二进制 / 个人实拍照片（严禁上传） ===
+Update_ILCE7RM3V310.exe
+wireshark.exe
+libObj_copy.so
+unpacked/
+extracted_pkg/
+dumps/
+backups/
+build/
+review_20261216/
+tmp_tools/
+10061222/
+10361225/
+photos/
+photos8/
+night227/
+night_v81/
+景深合成/
+
+# === 本地环境 / 缓存 / 大型第三方工具链 ===
+.venv/
+.claude/
+__pycache__/
+*.py[cod]
+.raw14_tmp/
+tools/sony_crsdk_v2.02.00/
+tools/sdkwork/
+tools/zig/
+tools/pmca-reloaded/
+tools/zadig-2.9.exe
+*.zip
+*.img
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.o
+*.obj
+*.elf
+*.apk
+*.ARW
+*.arw
+
+# === 嵌套外部 Git 仓库（请通过各自 upstream 克隆） ===
+tools/Sony-PMCA-RE/
+tools/fwtool/
+src/a7r3-boot-runtime/
+src/a7r3-creative-look-lut/
+src/a7r3-custom-shutter/
+src/a7r3-experiment-diary/
+src/a7r3-full-touch/
+src/a7r3-native-ui/
+
+# === 专有 LUT / 固件元数据导出（避免版权风险，仅保留生成脚本与本地副本） ===
+3D LUT/kodak_2383_d65_rec709.cube
+tools/menu/*.json
+ui_prototype/catalog/settings_schema.json
+
+# === 异常临时文件 / 构建缓存 ===
+.gradle/
+src/v82/-
+src/v7-bulb14/-
+archive/root_cleanup_2026-12-20/misc/-
+archive/root_cleanup_2026-12-20/misc/=460
+archive/root_cleanup_2026-12-20/misc/=475
+

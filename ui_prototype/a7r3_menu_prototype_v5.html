@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>α7R III 菜单原型 v5 · 真实设置表 · 640×480</title>
+<style>
+:root{
+  --k0:#000; --ln:rgba(255,255,255,.15); --ln2:rgba(255,255,255,.34);
+  --t1:#F3F2EF; --t2:#ABAAA6; --t3:#7E7D79; --ac:#FF6A1F;
+  --ui:"Noto Sans SC","Microsoft YaHei UI","Yu Gothic UI",system-ui,sans-serif;
+  --num:"Bahnschrift","Segoe UI Variable Display","Noto Sans SC",system-ui,sans-serif;
+}
+.screen.red{ --t1:#FF7A6C; --t2:#E8645A; --t3:#CC5046; --ac:#FF3B2A; --ln:rgba(255,80,60,.20); --ln2:rgba(255,80,60,.44); }
+
+/* ===== 页面外壳 ===== */
+*{box-sizing:border-box}
+html,body{margin:0;background:#070707;color:#cfcfcc;font-family:var(--ui)}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 16px 56px}
+.chrome{width:min(100%,900px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.chrome .ttl b{color:#fff;font-weight:500;font-size:16px}
+.chrome .ttl span{color:#8f8f8b;font-size:13px;margin-left:10px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+.cg{display:flex;border:1px solid #333}
+.cg button{all:unset;cursor:pointer;padding:5px 11px;font-size:13px;color:#9a9a96;border-left:1px solid #2a2a2a}
+.cg button:first-child{border-left:0}
+.cg button.on{background:#e9e8e4;color:#000}
+.stage{display:flex;flex-direction:column;align-items:center}
+.device{zoom:var(--z,1)}
+.device .bezel{padding:14px;background:#0d0d0e;border:1px solid #1d1d1f}
+.legend,.spec{width:min(100%,900px);font-size:13px;line-height:1.65;color:#9d9d99}
+.legend h3,.spec h3{margin:0 0 8px;font-size:13px;font-weight:500;color:#e9e8e4;letter-spacing:.04em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.legend p,.spec p{margin:0 0 4px}
+.k{display:inline-block;padding:0 5px;border:1px solid #3a3a3a;font-family:var(--num);font-size:12px;color:#e9e8e4}
+.spec{border-top:1px solid #222;padding-top:18px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.sw div{width:104px}
+.sw i{display:block;height:30px;border:1px solid #333}
+.sw span{display:block;font-size:12px;color:#8f8f8b;margin-top:3px}
+table.sp{border-collapse:collapse;width:100%;margin:4px 0 14px}
+table.sp td,table.sp th{border-bottom:1px solid #222;padding:4px 8px 4px 0;text-align:left;font-weight:400;font-size:12.5px;vertical-align:top}
+table.sp th{color:#e9e8e4;white-space:nowrap}
+body.shot{padding:0;gap:0;background:#000}
+body.shot .chrome,body.shot .legend,body.shot .spec{display:none}
+body.shot .device{zoom:1!important}
+body.shot .device .bezel{padding:0;border:0;background:none}
+
+/* ===== 相机屏幕 640×480 ===== */
+.screen{position:relative;width:640px;height:480px;overflow:hidden;background:var(--k0);color:var(--t1);
+  font:400 18px/1.2 var(--ui);user-select:none;-webkit-user-select:none;cursor:default}
+.screen *{box-sizing:border-box;margin:0;padding:0}
+.screen svg{display:block}
+.mi{font-family:var(--num);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+.fx{position:absolute;inset:-1px;pointer-events:none;--c:var(--ac);--l:14px;--w:2px;background-repeat:no-repeat;
+  background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+   linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));
+  background-position:left top,left top,right top,right top,left bottom,left bottom,right bottom,right bottom;
+  background-size:var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l)}
+.led{display:inline-block;width:10px;height:10px;border:1px solid var(--t3);flex:none}
+.led.on{background:var(--t1);border-color:var(--t1)}
+
+.top{position:absolute;left:0;top:0;width:640px;height:40px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top .g{display:flex;align-items:center;gap:14px;font-family:var(--num);font-size:17px;color:var(--t2);white-space:nowrap}
+.top b{font-weight:500;color:var(--t1);letter-spacing:.04em}
+.top .mod{display:flex;align-items:center;gap:6px}
+.bat{display:inline-flex;gap:2px}.bat i{width:6px;height:13px;border:1px solid var(--t2)}.bat i.on{background:var(--t1);border-color:var(--t1)}
+
+.head{height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--ln)}
+.head h2{font-weight:300;font-size:30px;line-height:1;letter-spacing:.03em}
+.head .pg{display:flex;align-items:center;gap:12px;padding-bottom:3px}
+.head.hq{position:absolute;left:24px;top:40px;width:592px}
+.head.hq .mi{margin:0 240px 3px 0}
+.eb{position:absolute;right:24px;top:44px;width:104px;height:46px;border:1px solid var(--ln2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.eb.on{background:var(--t1);color:#000;font-weight:500}
+.eb.mb{right:136px}
+
+/* 快捷设置：4×3 发丝格 */
+.qg{position:absolute;left:24px;top:92px;width:592px;height:240px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,80px)}
+.qt{position:relative;padding:11px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);cursor:pointer;min-width:0}
+.qt:nth-child(4n){border-right:0}.qt:nth-child(n+9){border-bottom:0}
+.qt .t{font-size:17px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt .v{font-size:23px;line-height:1.1;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt .no{position:absolute;right:8px;top:6px;font-family:var(--num);font-size:16px;color:var(--t3)}
+.qt.empty .v{color:var(--t3)}
+.qt.sel::after{content:"";position:absolute;inset:0;border:1px solid var(--ac);pointer-events:none}
+.qt.act{background:var(--ac);color:#000}.qt.act .t,.qt.act .v,.qt.act .no{color:#000}
+
+/* 底部调节坞 */
+.dock{position:absolute;left:24px;top:332px;width:592px;height:112px;border-top:1px solid var(--ln2);padding-top:10px}
+.dock .dd{height:22px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--t2)}
+.dock .dsc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:480px}
+.dock .ins{position:relative;margin-top:8px;height:52px}
+.seg{display:flex;height:52px;border:1px solid var(--ln2)}
+.sg{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;color:var(--t2);border-left:1px solid var(--ln);cursor:pointer;white-space:nowrap}
+.sg:first-child{border-left:0}
+.sg.on{color:var(--t1);font-weight:500;box-shadow:inset 0 0 0 2px var(--t1)}
+.dock.act .sg.on{background:var(--ac);color:#000;box-shadow:none}
+.sg.off{color:var(--t3);cursor:default}
+.seg.one{width:200px}
+.fr{display:inline-block;border:1.5px solid currentColor;flex:none}
+.strip{display:flex;height:52px;border:1px solid var(--ln2)}
+.sx{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--t2);cursor:pointer;white-space:nowrap;border-left:1px solid var(--ln)}
+.sx:first-child{border-left:0}
+.sx.cur{flex:1.3;color:var(--t1);font-weight:500;box-shadow:inset 0 0 0 2px var(--t1);cursor:default}
+.dock.act .sx.cur{background:var(--ac);color:#000;box-shadow:none}
+.note{height:52px;display:flex;align-items:center;gap:10px;font-size:20px;color:var(--t1)}
+.rul{display:flex;gap:8px;height:52px}
+.rul .b{width:52px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);font-family:var(--num);font-size:28px;color:var(--t1);cursor:pointer}
+.rul .scl{flex:1;min-width:0;cursor:ew-resize;touch-action:none}
+.rul svg{width:100%;height:52px}
+.rul line{stroke:var(--ln2);stroke-width:1}.rul line.mj{stroke:var(--t2)}
+.rul text{fill:var(--t3);font:16px var(--num)}
+.rul .pt{fill:var(--t1)}.rul .pl{stroke:var(--t1);stroke-width:2}
+.dock.act .rul .pt{fill:var(--ac)}.dock.act .rul .pl{stroke:var(--ac)}
+
+/* 主菜单：图标网格 */
+.mm{position:absolute;left:24px;top:40px;width:592px;height:404px}
+.mg{display:grid;grid-template-columns:repeat(4,148px);grid-template-rows:repeat(2,162px);margin-top:12px}
+.mt{margin:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--t1);cursor:pointer}
+.mt svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.mt .n{font-size:22px;line-height:1.15}
+.mt .c{font-family:var(--num);font-size:16px;letter-spacing:.06em;color:var(--t3)}
+.mt.act{background:var(--ac);color:#000}.mt.act .c{color:#000}
+
+/* 分页列表（分类 / 选择设置） */
+.main.lv{position:absolute;left:0;top:40px;width:640px;height:352px;padding:0 24px}
+.list.five{height:300px}
+.row{position:relative;height:60px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ln);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .l{min-width:0}
+.row .lab{font-size:24px;line-height:1.15;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:430px}
+.row .desc{display:none;font-size:18px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:430px;margin-top:1px}
+.row .val{display:flex;align-items:center;gap:10px;height:100%;min-width:64px;justify-content:flex-end;padding-left:16px;font-family:var(--num);font-size:22px;color:var(--t1);white-space:nowrap}
+.bd{font-family:var(--num);font-size:16px;letter-spacing:.08em;border:1px solid var(--ln2);padding:0 5px;color:var(--t2)}
+.row.act{background:var(--ac);color:#000}.row.act .lab,.row.act .val,.row.act .desc{color:#000}.row.act .bd{border-color:#000;color:#000}
+.sbar{position:absolute;left:24px;top:392px;width:592px;height:52px;display:flex;align-items:center;gap:16px}
+.trk{flex:1;position:relative;height:48px;cursor:pointer}
+.trk::before{content:"";position:absolute;left:0;right:0;top:23px;height:2px;background:var(--ln2)}
+.trk i{position:absolute;top:20px;height:8px;background:var(--t1)}
+
+/* 原厂页示意 / 扩展页 */
+.stp{position:absolute;left:24px;top:52px;width:592px}
+.stp h2{font-weight:300;font-size:30px;line-height:1.1;margin-top:6px}
+.stp .en{font-size:18px;color:var(--t2);margin-top:4px;font-family:var(--num)}
+.stp .big{font:300 56px/1.1 var(--num);margin-top:22px;color:var(--t1)}
+.wf{margin-top:14px;border-top:1px solid var(--ln)}
+.wb{height:44px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.wb b{display:block;height:8px;background:var(--ln2)}
+.wb i{display:block;width:12px;height:12px;border:1px solid var(--t3)}
+.wb.on{box-shadow:inset 0 0 0 2px var(--t1)}.wb.on i{background:var(--t1);border-color:var(--t1)}
+.stp .nt{margin-top:12px;font-size:18px;color:var(--t2)}
+.bts{display:flex;gap:16px;margin-top:18px}
+.bt{width:200px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);font-size:22px;cursor:pointer}
+.bt.act{background:var(--ac);color:#000;border-color:var(--ac)}
+
+/* 底栏 */
+.foot{position:absolute;left:0;top:444px;width:640px;height:36px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:17px;color:var(--t2)}
+.hints{display:flex;gap:14px;align-items:center}
+.hint{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.key{display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:22px;padding:0 5px;border:1px solid var(--ln2);font-family:var(--num);font-size:16px;color:var(--t1)}
+.msg{font-family:var(--num);color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+
+/* 信息密度 */
+.screen[data-d="calm"] .micro,.screen[data-d="calm"] .top .x,.screen[data-d="calm"] .mt .c,.screen[data-d="calm"] .bd,.screen[data-d="calm"] .qt .no{display:none}
+.screen[data-d="inst"] .row .desc{display:block}
+.screen[data-d="inst"] .row .lab{max-width:430px}
+
+/* ===== 取景 HUD（概念预览） ===== */
+.hv{position:absolute;inset:0}
+.hv .scene{position:absolute;inset:0;width:640px;height:480px}
+.screen.red .scene{filter:grayscale(1) sepia(1) hue-rotate(-45deg) saturate(5) brightness(.75)}
+.mk{position:absolute;background:rgba(0,0,0,.78)}
+.mk.h{left:0;right:0}.mk.t{top:0;border-bottom:1px solid var(--ln2)}.mk.b{bottom:0;border-top:1px solid var(--ln2)}
+.mk.v{top:0;bottom:0}.mk.l{left:0;border-right:1px solid var(--ln2)}.mk.r{right:0;border-left:1px solid var(--ln2)}
+.mk .mi{position:absolute;left:12px;bottom:6px;color:var(--t2)}
+.mk.v .mi{left:auto;right:8px;top:8px;bottom:auto}
+.chips{position:absolute;left:16px;top:12px;display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 10px;border:1px solid var(--ln2);background:rgba(0,0,0,.55);font-family:var(--num);font-size:17px;color:var(--t1);white-space:nowrap}
+.chip b{font-weight:500;background:var(--t1);color:#000;margin:0 -10px;padding:0 10px;height:100%;display:inline-flex;align-items:center}
+.menubtn{position:absolute;right:16px;top:8px;width:52px;height:52px;border:1px solid var(--ln2);background:rgba(0,0,0,.55);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menubtn i{display:block;width:22px;height:2px;background:var(--t1)}
+.xp{position:absolute;left:24px;bottom:20px;display:flex;gap:30px;align-items:flex-end}
+.xv .u{display:block;margin-bottom:2px}
+.xv .n{font:300 44px/1 var(--num);color:var(--t1);letter-spacing:.01em}
+.xv .n small{font-size:26px;font-weight:400;color:var(--t2)}
+.ev{position:absolute;left:24px;bottom:84px;width:372px;height:34px}
+.ev svg{width:372px;height:34px}.ev line{stroke:var(--ln2);stroke-width:1}.ev line.mj{stroke:var(--t1)}
+.ev text{fill:var(--t2);font:16px var(--num)}.ev .pt{fill:var(--t1)}
+.hg{position:absolute;right:20px;bottom:22px;width:136px;height:64px;border:1px solid var(--ln2);background:rgba(0,0,0,.55)}
+.hg svg{width:134px;height:62px}.hg rect{fill:var(--t2)}
+.tr{position:absolute;right:20px;bottom:96px;text-align:right;font-family:var(--num);font-size:17px;color:var(--t2);line-height:1.35}
+.lvl{position:absolute;left:260px;top:228px;width:120px;height:24px}
+.lvl svg{width:120px;height:24px}.lvl line{stroke:var(--t1);stroke-width:1.5}.lvl .z{stroke:var(--t1);stroke-width:3}
+.rg{position:absolute;width:14px;height:14px}
+.rg::before,.rg::after{content:"";position:absolute;background:var(--t2)}
+.rg::before{left:6px;top:0;width:1px;height:14px}.rg::after{top:6px;left:0;height:1px;width:14px}
+.screen[data-d="calm"] .hv .x,.screen:not([data-d="inst"]) .hv .xi{display:none}
+.screen[data-d="calm"] .ev,.screen[data-d="calm"] .hg{display:none}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="ttl"><b>α7R III 菜单原型 v5</b><span>真实设置表（相机固件） · 新功能融入原菜单 · 12 格可自定义快捷设置 · 严格 640×480 · <a href="a7r3_menu_prototype_v4.html" style="color:#8f8f8b">v4</a></span></div>
+  <div class="ctl">
+    <div class="cg" id="cgMode"><button data-m="quick">快捷设置</button><button data-m="main">主菜单</button><button data-m="hud">取景 HUD</button></div>
+    <div class="cg" id="cgDen"><button data-d="calm">静谧</button><button data-d="mix">均衡</button><button data-d="inst">仪表</button></div>
+    <div class="cg" id="cgRed"><button data-r="0">常规</button><button data-r="1">暗红</button></div>
+    <div class="cg" id="cgZoom"><button data-z="1">1×</button><button data-z="1.5">1.5×</button><button data-z="2">2×</button></div>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="device" id="device"><div class="bezel"><div class="screen" id="screen" data-d="mix"></div></div></div>
+</div>
+
+<section class="legend">
+  <h3>操作映射（提案，可改）· 键盘模拟：方向键 / Enter＝● / Esc＝MENU / F＝Fn / 滚轮＝后拨轮 / Shift＋滚轮＝前拨轮</h3>
+  <div class="cols">
+    <div><p><b style="color:#e9e8e4">结构</b></p>
+      <p>取景 → <span class="k">MENU</span> 快捷设置（12 格，常用摄影设置，可自定义）→ 主菜单（图标网格）：<span class="k">MENU</span>，或最左一列按 <span class="k">◀</span>，或点右上“主菜单”，或向左滑；主菜单里最左一列按 <span class="k">◀</span> / 向右滑回到快捷设置→ 分类列表 → 设置页。新功能带 <span class="k">EXT</span> 标记，按功能位置融入原有分类，没有单独的“魔改区”。</p></div>
+    <div><p><b style="color:#e9e8e4">快捷设置</b></p>
+      <p><span class="k">↑↓←→</span> 移动；<span class="k">●</span> 切换（开关/循环）；在最后一行按 <span class="k">↓</span> 进入底部调节条（<span class="k">←→</span> 调节）。<span class="k">Fn</span> 或右上“编辑”进入自定义：<span class="k">●</span> 选格 → 更换设置 / 移动 / 清空；更换时从全部设置里选。</p></div>
+    <div><p><b style="color:#e9e8e4">触控 / 拨轮</b></p>
+      <p>触控：点磁贴聚焦（开关直接切换），点底部选项直接设值，拖动标尺。拨轮：后拨轮移动焦点（列表翻页用前拨轮），前拨轮调节当前项。</p></div>
+  </div>
+</section>
+
+<section class="spec">
+  <h3>设计规范 · 数据说明</h3>
+  <div class="sw" id="sw"></div>
+  <table class="sp">
+    <tr><th>快捷设置</th><td>12 格（4×3），格 148×80，标题 17 / 数值 23；默认放常用摄影设置（驱动、对焦模式/区域、白平衡、ISO、测光、文件格式、静音拍摄、防抖、创意风格）加 2 项新功能（硬件 LUT、景深合成），可自定义；候选池 = 全部可调设置。</td></tr>
+    <tr><th>融合方式</th><td>16 个新功能按功能位置插入原分类：长曝 14-bit RAW（长时曝光降噪后）、景深合成（包围设置后）、硬件 LUT（创意风格后）、取景遮幅线（网格线后）、电子快门音（音频信号后）、Wi-Fi 频段/信道（Wi-Fi 设置后）、回放缩放（放大设置后）、暗红/防降亮/全触控（设置页对应位置）、SD 资产/守护/回原厂（设置页末尾）。</td></tr>
+    <tr><th>字号 / 热区</th><td>任何文字 ≥ 16 px，功能文字 ≥ 17；热区一律 ≥ 46 px（行 60、格 80、按钮 46–52）。</td></tr>
+    <tr><th>数据来源</th><td>设置的名称、编号和全部选项来自相机固件里解码出来的真实设置表（中文名取自机内语言文件）；原厂菜单条目（206 项）来自官方说明书目录，其中约 180 项已对应到真实设置，点开显示真实选项列表。标「真机实测」的当前值是 2026-12-08 从本机菜单读出的真实值（拍摄模式=单张、对焦=AF-C、区域=广域、测光=多重、ISO=AUTO、WB=AWB、创意风格=Std、DRO=AUTO、文件格式=RAW & JPEG、JPEG=超精细、尺寸=42M）；静音拍摄、防抖等未读到的项仍为示意值。EXT 项的值是我们自己的功能。</td></tr>
+    <tr><th>状态</th><td>聚焦＝整块橙色；记忆焦点＝橙色细框；调节中＝调节条当前项整块橙色；当前值＝白色描边；开＝白色实心方块；橙色只表示光标与选中。</td></tr>
+    <tr><th>绘制原语</th><td>矩形填充 · 1 px 线 · 文字（机内字体）· 单色字形蒙版 · 大号数字用自制位图字库；圆角 0、无阴影、无渐变、无模糊、无动画。</td></tr>
+  </table>
+</section>
+
+<script id="cat" type="application/json">[{"e":"Camera Settings1","z":"拍摄设置1","items":[{"e":"File Format (still image)","z":"文件格式（静止影像）","t":"TP0001667676"},{"e":"RAW File Type (still image)","z":"RAW文件类型（静止影像）","t":"TP0001661967"},{"e":"JPEG Quality (still image)","z":"JPEG影像质量（静止影像）","t":"TP0001667677"},{"e":"JPEG Image Size (still image)","z":"JPEG影像尺寸（静止影像）","t":"TP0001667675"},{"e":"Aspect Ratio (still image)","z":"纵横比（静止影像）","t":"TP0001653121"},{"e":"APS-C/Super 35mm","z":"APS-C/Super 35mm","t":"TP0001629736"},{"e":"Long Exposure NR (still image)","z":"长时曝光降噪（静止影像）","t":"TP0001629724"},{"e":"High ISO NR (still image)","z":"高ISO降噪（静止影像）","t":"TP0001653164"},{"e":"Color Space (still image)","z":"色彩空间（静止影像）","t":"TP0001629727"},{"e":"Lens Comp.","z":"镜头补偿","t":"TP0001667697"},{"e":"Drive Mode","z":"拍摄模式","t":"TP0001653138"},{"e":"Bracket Settings","z":"阶段曝光设置","t":"TP0001653143"},{"e":"Shooting still images with a higher resolution (Px. Shift Multi Shoot.)","z":"拍摄更高分辨率的静止影像（像素转换多重拍摄）","t":"TP0001667682"},{"e":"Recall (Camera Settings1/Camera Settings2)","z":"调出（拍摄设置1/拍摄设置2）","t":"TP0001629634"},{"e":"Memory (Camera Settings1/Camera Settings2)","z":"存储（拍摄设置1/拍摄设置2）","t":"TP0001629705"},{"e":"Select Media (Memory recall)","z":"选择媒体（调出存储）","t":"TP0001667686"},{"e":"Registering shooting settings to a custom key (Reg Cust Shoot Set)","z":"将拍摄设置注册到自定义键（注册自定义拍摄设置）","t":"TP0001666494"},{"e":"Intvl. Shoot. Func.","z":"间隔拍摄功能","t":"TP0002287116"},{"e":"Focus Mode","z":"对焦模式","t":"TP0001661940"},{"e":"Priority Set in AF-S","z":"AF-S优先级设置","t":"TP0001653133"},{"e":"Priority Set in AF-C","z":"AF-C优先级设置","t":"TP0001653134"},{"e":"Focus Area","z":"对焦区域","t":"TP0001653124"},{"e":"Focus Settings","z":"对焦设置","t":"TP0001629664"},{"e":"Adjusting the focus area settings to the camera’s orientation (horizontal/vertical) (Swt. V/H AF Area)","z":"根据相机朝向（水平/垂直）调整对焦区域设置（换垂直和水平AF区）","t":"TP0001666483"},{"e":"AF Illuminator (still image)","z":"AF辅助照明（静止影像）","t":"TP0001653129"},{"e":"Center Lock-on AF","z":"中央锁定AF","t":"TP0001653126"},{"e":"Face/Eye AF Set.","z":"人脸/眼部AF设置","t":"TP0001667680"},{"e":"AF Track Sens (still image)","z":"AF跟踪灵敏度（静止影像）","t":"TP0001661956"},{"e":"AF System (still image)","z":"AF系统（静止影像）","t":"TP0001662005"},{"e":"Aperture Drive in AF (still image)","z":"AF光圈驱动（静止影像）","t":"TP0001979556"},{"e":"AF w/ shutter (still image)","z":"半按快门AF（静止影像）","t":"TP0001629667"},{"e":"Pre-AF (still image)","z":"预先AF（静止影像）","t":"TP0001653128"},{"e":"Eye-Start AF (still image)","z":"Eye-Start AF（静止影像）","t":"TP0001629731"},{"e":"Registering the current focus area (AF Area Regist.) (still image)","z":"注册当前的对焦区域（AF区域注册功能）（静止影像）","t":"TP0001666484"},{"e":"Deleting a registered AF Area (Del. Reg. AF Area)","z":"删除所注册的自动对焦区域（删除注册的AF区域）","t":"TP0001666485"},{"e":"AF Area Auto Clear","z":"AF区域自动清除","t":"TP0001661974"},{"e":"Disp. cont. AF area","z":"显示连续AF区域","t":"TP0001653130"},{"e":"Phase Detect. Area","z":"相位检测区域","t":"TP0001630439"},{"e":"AF Micro Adj.","z":"AF 微调","t":"TP0001629663"},{"e":"Exposure Comp.","z":"曝光补偿","t":"TP0001653135"},{"e":"Reset EV Comp.","z":"重置EV补偿","t":"TP0001653137"},{"e":"ISO","z":"ISO","t":"TP0001653145"},{"e":"ISO AUTO Min. SS","z":"ISO AUTO最小速度","t":"TP0001653146"},{"e":"Metering Mode","z":"测光模式","t":"TP0001629671"},{"e":"Face Prty in Mlti Mtr","z":"多重测光时人脸优先","t":"TP0001667678"},{"e":"Spot Metering Point","z":"点测光点","t":"TP0001661957"},{"e":"Exposure step","z":"曝光步级","t":"TP0001629677"},{"e":"AEL w/ shutter (still image)","z":"快门AEL（静止影像）","t":"TP0001629673"},{"e":"Exposure Std. Adjust","z":"曝光标准调整","t":"TP0001661958"},{"e":"Flash Mode","z":"闪光模式","t":"TP0001653114"},{"e":"Flash Comp.","z":"闪光补偿","t":"TP0001653115"},{"e":"Exp.comp.set","z":"曝光补偿设置","t":"TP0001629674"},{"e":"Wireless Flash","z":"无线闪光灯","t":"TP0001661930"},{"e":"Red Eye Reduction","z":"减轻红眼闪光","t":"TP0001629721"},{"e":"External Flash Set.","z":"外置闪光灯设置","t":"TP0002287117"},{"e":"White Balance","z":"白平衡模式","t":"TP0001653149"},{"e":"Priority Set in AWB","z":"AWB优先级设置","t":"TP0001661950"},{"e":"D-Range Opt. (DRO)","z":"动态范围优化 (DRO)","t":"TP0001653147"},{"e":"Auto HDR","z":"自动HDR","t":"TP0001653148"},{"e":"Creative Style","z":"创意风格","t":"TP0001653152"},{"e":"Picture Effect","z":"照片效果","t":"TP0001653151"},{"e":"Picture Profile","z":"图片配置文件","t":"TP0001661955"},{"e":"Focus Magnifier","z":"放大对焦","t":"TP0001629665"},{"e":"Focus Magnif. Time","z":"对焦放大时间","t":"TP0001629656"},{"e":"Initial Focus Mag. (still image)","z":"初始对焦放大倍率（静止影像）","t":"TP0001661937"},{"e":"AF in Focus Mag. (still image)","z":"放大对焦中AF（静止影像）","t":"TP0001662004"},{"e":"MF Assist (still image)","z":"MF帮助（静止影像）","t":"TP0001653127"},{"e":"Peaking Setting","z":"峰值设定","t":"TP0001667673"},{"e":"Anti-flicker Shoot. (still image)","z":"防闪烁拍摄（静止影像）","t":"TP0001661945"},{"e":"Face Registration (New Registration)","z":"人脸登记（新登记）","t":"TP0001629718"},{"e":"Face Registration (Order Exchanging)","z":"人脸登记 （交换顺序）","t":"TP0001629719"},{"e":"Face Registration (Delete)","z":"人脸登记 （删除）","t":"TP0001653163"},{"e":"Regist. Faces Priority","z":"登记的人脸优先","t":"TP0001667681"}]},{"e":"Camera Settings2","z":"拍摄设置2","items":[{"e":"Movie: Exposure Mode","z":"动态影像：曝光模式","t":"TP0001653107"},{"e":"S&Q Motion: Exposure Mode","z":"慢和快动作: 曝光模式","t":"TP0001666488"},{"e":"File Format (movie)","z":"文件格式（动态影像）","t":"TP0001653154"},{"e":"Record Setting (movie)","z":"记录设置（动态影像）","t":"TP0001653155"},{"e":"S&Q Settings","z":"慢和快设置","t":"TP0001661952"},{"e":"Proxy Recording","z":"Proxy录制","t":"TP0001667428"},{"e":"AF drive speed (movie)","z":"AF驱动速度（动态影像）","t":"TP0001662014"},{"e":"AF Track Sens (movie)","z":"AF跟踪灵敏度（动态影像）","t":"TP0001661964"},{"e":"Auto Slow Shut. (movie)","z":"自动低速快门（动态影像）","t":"TP0001629702"},{"e":"Audio Recording","z":"录音","t":"TP0001629698"},{"e":"Audio Rec Level","z":"录音音量","t":"TP0001629699"},{"e":"Audio Level Display","z":"音频等级显示","t":"TP0001653160"},{"e":"Audio Out Timing","z":"音频输出时刻","t":"TP0001629700"},{"e":"Wind Noise Reduct.","z":"减少风噪声","t":"TP0001629701"},{"e":"Marker Display (movie)","z":"标记显示（动态影像）","t":"TP0001653157"},{"e":"Marker Settings (movie)","z":"标记设置（动态影像）","t":"TP0001653158"},{"e":"Video Light Mode","z":"视频灯模式","t":"TP0001661978"},{"e":"Movie w/ shutter","z":"快门录制动态影像","t":"TP0001666492"},{"e":"Silent Shooting (still image)","z":"静音拍摄（静止影像）","t":"TP0001661969"},{"e":"e-Front Curtain Shut.","z":"电子前帘快门","t":"TP0001629734"},{"e":"Release w/o Lens","z":"无镜头时释放快门","t":"TP0001629733"},{"e":"Release w/o Card","z":"无存储卡时释放快门","t":"TP0001653167"},{"e":"SteadyShot","z":"SteadyShot","t":"TP0001661981"},{"e":"SteadyShot Settings","z":"SteadyShot设置","t":"TP0001661980"},{"e":"Clear Image Zoom/Digital Zoom (Zoom)","z":"清晰影像缩放/数字变焦（变焦）","t":"TP0001661985"},{"e":"Zoom Setting","z":"变焦设置","t":"TP0001629637"},{"e":"Zoom Ring Rotate","z":"变焦环旋转","t":"TP0001662013"},{"e":"DISP Button (Monitor/Finder)","z":"DISP按钮 （显示屏/取景器）","t":"TP0001653118"},{"e":"FINDER/MONITOR","z":"FINDER/MONITOR","t":"TP0001629732"},{"e":"Finder Frame Rate (still image)","z":"取景器帧速率（静止影像）","t":"TP0001662017"},{"e":"Zebra Setting","z":"斑马线设定","t":"TP0001667679"},{"e":"Grid Line","z":"网格线","t":"TP0001653165"},{"e":"Exposure Set. Guide","z":"曝光设置指南","t":"TP0001653136"},{"e":"Live View Display","z":"实时取景显示","t":"TP0001629730"},{"e":"Displaying continuous shooting remaining time indicator (Cont. Shoot. Length)","z":"显示连拍剩余时间指示（连拍长度）","t":"TP0001666486"},{"e":"Auto Review","z":"自动检视","t":"TP0001629729"},{"e":"Custom Key (still image/movie/playback)","z":"自定义键（静止影像/动态影像/播放）","t":"TP0001667687"},{"e":"Function Menu Set.","z":"功能菜单设置","t":"TP0001629706"},{"e":"Dial Setup","z":"转盘设置","t":"TP0001629711"},{"e":"Av/Tv Rotate","z":"Av/Tv旋转","t":"TP0001667688"},{"e":"Dial Ev Comp","z":"转盘Ev补偿","t":"TP0001629678"},{"e":"MOVIE Button","z":"MOVIE按钮","t":"TP0001629703"},{"e":"Lock Operation Parts","z":"锁定操作的部件","t":"TP0001666495"},{"e":"Audio signals","z":"音频信号","t":"TP0001662018"},{"e":"Function Ring(Lens)","z":"功能环(镜头)","t":"TP0001979557"}]},{"e":"Network","z":"网络","items":[{"e":"Snd to Smrtphn Func: Send to Smartphone","z":"发送到智能手机功能：发送到智能手机","t":"TP0001653186"},{"e":"Snd to Smrtphn Func: Sending Target (proxy movies)","z":"发送到智能手机功能：发送目标（proxy动态影像）","t":"TP0001667431"},{"e":"Send to Computer","z":"发送至电脑","t":"TP0001653188"},{"e":"FTP Transfer Func.","z":"FTP传输功能","t":"TP0001666502"},{"e":"View on TV","z":"在电视上观看","t":"TP0001653189"},{"e":"Ctrl w/ Smartphone","z":"使用智能手机控制","t":"TP0001661963"},{"e":"Airplane Mode","z":"飞行模式","t":"TP0001629799"},{"e":"Wi-Fi Settings: WPS Push","z":"Wi-Fi设置：WPS按压","t":"TP0001629800"},{"e":"Wi-Fi Settings: Access Point Set.","z":"Wi-Fi设置：访问点手动设置","t":"TP0001629801"},{"e":"Wi-Fi Settings: Disp MAC Address","z":"Wi-Fi设置：显示MAC地址","t":"TP0001629803"},{"e":"Wi-Fi Settings: SSID/PW Reset","z":"Wi-Fi设置: SSID/密码复位","t":"TP0001629804"},{"e":"Bluetooth Settings","z":"Bluetooth设置","t":"TP0001661982"},{"e":"Loc. Info. Link Set.","z":"位置信息链接设置","t":"TP0001662032"},{"e":"Bluetooth Rmt Ctrl","z":"Bluetooth遥控","t":"TP0002287120"},{"e":"Edit Device Name","z":"编辑装置名称","t":"TP0001629802"},{"e":"Importing root certification to the camera (Imp Root Certificate)","z":"将根证书导入相机（导入根证书）","t":"TP0001666505"},{"e":"Reset Network Set.","z":"复位网络设置","t":"TP0001662019"}]},{"e":"Playback","z":"播放","items":[{"e":"Protecting images (Protect)","z":"保护影像（保护）","t":"TP0001629757"},{"e":"Rotating an image (Rotate)","z":"旋转影像（旋转）","t":"TP0001629756"},{"e":"Deleting multiple selected images (Delete)","z":"删除多张所选影像（删除）","t":"TP0001629749"},{"e":"Rating","z":"分级","t":"TP0001667684"},{"e":"Rating Set(Cust Key)","z":"分级设置(自定义键)","t":"TP0001667685"},{"e":"Specifying images to be printed (Specify Printing)","z":"指定要打印的影像（指定打印）","t":"TP0001629752"},{"e":"Copying images from one memory card to another (Copy)","z":"将影像从一张存储卡复制到另一张（复制）","t":"TP0001661947"},{"e":"Photo Capture","z":"照片捕获","t":"TP0001661932"},{"e":"Enlarging an image being played back (Enlarge Image)","z":"放大正在播放的影像（放大）","t":"TP0001653169"},{"e":"Enlarge Init. Mag.","z":"放大初始放大倍率","t":"TP0001661936"},{"e":"Enlarge Initial Pos.","z":"放大初始位置","t":"TP0001661939"},{"e":"Playing back images using slideshow (Slide Show)","z":"使用幻灯片播放播放影像（幻灯片播放）","t":"TP0001629755"},{"e":"Selecting which memory card to play back (Select PB Media)","z":"选择要播放的存储卡（选择播放媒体）","t":"TP0001661949"},{"e":"Switching between still images and movies (View Mode)","z":"在静止影像和动态影像之间切换（观看模式）","t":"TP0001629753"},{"e":"Playing back images on the image index screen (Image Index)","z":"在影像索引画面上播放影像（影像索引）","t":"TP0001629746"},{"e":"Display as Group","z":"以组显示","t":"TP0001667430"},{"e":"Rotating recorded images automatically (Display Rotation)","z":"自动旋转所记录的影像（显示旋转）","t":"TP0001629754"},{"e":"Setting the method for jumping between images (Image Jump Setting)","z":"设定在影像之间跳转的方式（影像跳转设置）","t":"TP0001667683"},{"e":"Cont. PB for Intvl.","z":"间隔连续播放","t":"TP0002287118"},{"e":"PB Speed for Intvl","z":"间隔播放速度","t":"TP0002287119"}]},{"e":"Setup","z":"设置","items":[{"e":"Monitor Brightness","z":"显示屏亮度","t":"TP0001653173"},{"e":"Viewfinder Bright.","z":"取景器亮度","t":"TP0001653174"},{"e":"Finder Color Temp.","z":"取景器色温","t":"TP0001662016"},{"e":"Gamma Disp. Assist","z":"伽玛显示辅助","t":"TP0001661991"},{"e":"Volume Settings","z":"音量设置","t":"TP0001629763"},{"e":"Delete confirm.","z":"删除确认画面","t":"TP0001629768"},{"e":"Display Quality","z":"显示质量","t":"TP0001629769"},{"e":"Pwr Save Start Time","z":"自动关机开始时间","t":"TP0001653176"},{"e":"Auto Pwr OFF Temp.","z":"自动关机温度","t":"TP0001666501"},{"e":"NTSC/PAL Selector","z":"NTSC/PAL选择器","t":"TP0001630222"},{"e":"Cleaning Mode","z":"清洁模式","t":"TP0001629771"},{"e":"Touch Operation","z":"触摸操作","t":"TP0001662006"},{"e":"Touch Panel/Pad","z":"触摸屏/触摸板","t":"TP0001667674"},{"e":"Touch Pad Settings","z":"触摸板设置","t":"TP0001667426"},{"e":"Demo Mode","z":"演示模式","t":"TP0001629772"},{"e":"TC/UB Settings","z":"TC/UB设置","t":"TP0001661960"},{"e":"IR Remote Ctrl","z":"IR遥控","t":"TP0001661931"},{"e":"HDMI Settings: HDMI Resolution","z":"HDMI设置： HDMI分辨率","t":"TP0001629773"},{"e":"HDMI Settings: 24p/60p Output (movie) (Only for 1080 60i compatible models)","z":"HDMI设置：24p/60p输出切换（动态影像）（仅限于兼容1080 60i的型号）","t":"TP0001653177"},{"e":"HDMI Settings: HDMI Info. Display","z":"HDMI设置：HDMI信息显示","t":"TP0001629777"},{"e":"HDMI Settings: TC Output (movie)","z":"HDMI设置：TC输出（动态影像）","t":"TP0001661959"},{"e":"HDMI Settings: REC Control (movie)","z":"HDMI设置：REC控制（动态影像）","t":"TP0001661934"},{"e":"HDMI Settings: CTRL FOR HDMI","z":"HDMI设置： HDMI控制","t":"TP0001629774"},{"e":"4K Output Sel. (movie)","z":"4K输出选择（动态影像）","t":"TP0001661928"},{"e":"USB Connection","z":"USB连接","t":"TP0001629775"},{"e":"USB LUN Setting","z":"USB LUN设定","t":"TP0001629776"},{"e":"USB Power Supply","z":"USB电源供给","t":"TP0001653178"},{"e":"PC Remote Settings: Still Img. Save Dest.","z":"电脑遥控设置: 静态影像保存目的地","t":"TP0001661953"},{"e":"PC Remote Settings: RAW+J PC Save Img","z":"电脑遥控设置: RAW+J电脑保存影像","t":"TP0001661944"},{"e":"Language","z":"语言","t":"TP0001630221"},{"e":"Date/Time Setup","z":"日期时间设置","t":"TP0001629778"},{"e":"Area Setting","z":"区域设置","t":"TP0001629779"},{"e":"Copyright Info","z":"版权信息","t":"TP0001653179"},{"e":"Format","z":"格式化","t":"TP0001629780"},{"e":"File Number","z":"文件序号","t":"TP0001661961"},{"e":"Set File Name","z":"设置文件名","t":"TP0001661970"},{"e":"Rec. Media Settings: Prioritize Rec. Media","z":"摄像媒体设置: 优先摄像媒体","t":"TP0001667689"},{"e":"Rec. Media Settings: Recording Mode","z":"摄像媒体设置：记录模式","t":"TP0001667690"},{"e":"Rec. Media Settings: Auto Switch Media","z":"摄像媒体设置：自动切换摄像媒体","t":"TP0001667691"},{"e":"Select REC Folder","z":"选择REC文件夹","t":"TP0001629782"},{"e":"New Folder","z":"新文件夹","t":"TP0001629783"},{"e":"Folder Name","z":"文件夹名","t":"TP0001629784"},{"e":"Recover Image DB","z":"修复影像数据库","t":"TP0001629785"},{"e":"Display Media Info.","z":"显示媒体信息","t":"TP0001629786"},{"e":"Version","z":"版本","t":"TP0001629787"},{"e":"Setting Reset","z":"出厂重置","t":"TP0001629789"}]},{"e":"My Menu","z":"我的菜单","items":[{"e":"Add Item","z":"添加项目","t":"TP0001666496"},{"e":"Sort Item","z":"排序项目","t":"TP0001666497"},{"e":"Delete Item","z":"删除项目","t":"TP0001666498"},{"e":"Delete Page","z":"删除页面","t":"TP0001666499"},{"e":"Delete All","z":"全部删除","t":"TP0001666500"}]}]</script>
+<script id="v5" type="application/json">{"S":{"StlImageRecordFormat":{"i":359,"z":"文件格式","e":"File Format","s":"文件格式","g":0,"o":[[1,"RAW","RAW"],[2,"RAW&JPEG","RAW & JPEG"],[3,"JPEG","JPEG"]]},"RawFileType":{"i":329,"z":"RAW文件类型","e":"RAW File Type","s":"RAW类型","g":0,"o":[[1,"已压缩","Compressed"],[2,"未压缩","Uncompressed"]]},"StlImageJPEGQuality":{"i":360,"z":"JPEG影像质量","e":"JPEG Quality","s":"JPEG质量","g":0,"o":[[1,"超精细","Extra fine"],[2,"精细","Fine"],[3,"标准","Standard"]]},"StillImageSize":{"i":2,"z":"JPEG影像尺寸","e":"JPEG Image Size","s":"JPEG尺寸","g":0,"o":[[1,"L: 42M","L: 42M"],[2,"L: 36M","L: 36M"],[3,"L: 18M","L: 18M"],[4,"L: 15M","L: 15M"],[5,"M: 18M","M: 18M"],[6,"M: 11M","M: 11M"],[7,"M: 15M","M: 15M"],[8,"M: 8.9M","M: 8.9M"],[9,"S: 11M","S: 11M"],[10,"S: 8.9M","S: 8.9M"],[11,"S: 4.5M","S: 4.5M"],[12,"S: 3.8M","S: 3.8M"]]},"StlImageAspectRatio":{"i":157,"z":"纵横比","e":"Aspect Ratio","s":"纵横比","g":0,"o":[[1,"3:2","3:2"],[2,"16:9","16:9"]]},"StillLongExposureNR":{"i":150,"z":"长时曝光降噪","e":"Long Exposure NR","s":"长时曝光降噪","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"StillHighISONR":{"i":149,"z":"高ISO降噪","e":"High ISO NR","s":"高ISO降噪","g":0,"o":[[1,"标准","Normal"],[2,"低","Low"],[3,"关","Off"]]},"StillColorSpace":{"i":145,"z":"色彩空间","e":"Color Space","s":"色彩空间","g":0,"o":[[1,"sRGB","sRGB"],[2,"AdobeRGB","AdobeRGB"]]},"DriveMode":{"i":39,"z":"拍摄模式","e":"Drive Mode","s":"驱动","g":0,"o":[[1,"单张拍摄","Single Shooting"],[2,"连拍","Cont. Shooting"],[3,"自拍定时","Self-timer"],[4,"自拍定时(连拍)","Self-timer(Cont)"],[5,"连续阶段曝光","Cont. Bracket"],[6,"单拍阶段曝光","Single Bracket"],[7,"白平衡阶段曝光","WB bracket"],[8,"DRO阶段曝光","DRO Bracket"]]},"TrinityShot":{"i":377,"z":"像素转换多重拍摄","e":"Px. Shift Multi Shoot.","s":"像素转换多重拍摄","g":0,"o":[[1,"关","Off"],[2,"开","On"]]},"ExpandedMRMedia":{"i":361,"z":"选择媒体","e":"Select Media","s":"选择媒体","g":0,"o":[[1,"插槽1","Slot 1"],[2,"插槽2","Slot 2"]]},"FocusMode":{"i":49,"z":"对焦模式","e":"Focus Mode","s":"对焦模式","g":0,"o":[[1,"单次AF","Single-shot AF"],[2,"自动AF","Automatic AF"],[3,"连续AF","Continuous AF"],[4,"DMF","DMF"],[5,"手动对焦","Manual Focus"]]},"StillPrioritySetupAFS":{"i":295,"z":"AF-S优先级设置","e":"Priority Set in AF-S","s":"AF-S优先级设","g":0,"o":[[1,"AF","AF"],[2,"快门释放优先","Release"],[3,"均衡","Balanced Emphasis"]]},"StillPrioritySetupAFC":{"i":296,"z":"AF-C优先级设置","e":"Priority Set in AF-C","s":"AF-C优先级设","g":0,"o":[[1,"AF","AF"],[2,"快门释放优先","Release"],[3,"均衡","Balanced Emphasis"]]},"FocusArea":{"i":48,"z":"对焦区域","e":"Focus Area","s":"对焦区域","g":0,"o":[[1,"广域","Wide"],[2,"区","Zone"],[3,"中间","Center"],[4,"自由点","Flexible Spot"],[5,"局域扩展","Expanded Area Local"]]},"OrientationLinkedAfPoint":{"i":341,"z":"换垂直和水平AF区","e":"Swt. V/H AF Area","s":"换垂直和水平AF","g":0,"o":[[1,"关","Off"],[2,"仅AF点","AF Point Only"],[3,"AF点 + AF区域","AF Point + AF Area"]]},"AfIlluminator":{"i":8,"z":"AF辅助照明","e":"AF Illuminator","s":"AF辅助照明","g":0,"o":[[1,"自动","Auto"],[2,"关","Off"]]},"LockOnAfwCenter":{"i":276,"z":"中央锁定AF","e":"Center Lock-on AF","s":"中央锁定AF","g":0,"o":[[1,"关","Off"],[2,"开","On"]]},"AfTrackingSpeed":{"i":10,"z":"AF跟踪灵敏度","e":"AF Track Sens","s":"AF跟踪灵敏度","g":0,"o":[[1,"5(响应)","5(Responsive)"],[2,"4","4"],[3,"3(标准)","3(Standard)"],[4,"2","2"],[5,"1(锁定)","1(Locked on)"]]},"AFSystem":{"i":267,"z":"AF系统","e":"AF System","s":"AF系统","g":0,"o":[[1,"相位检测AF","Phase Detection AF"],[2,"对比度AF","Contrast AF"]]},"LensApertureDrive":{"i":386,"z":"AF光圈驱动","e":"Aperture Drive in AF","s":"AF光圈驱动","g":0,"o":[[1,"标准","Standard"],[2,"静音优先级","Silent Priority"]]},"AfWShutter":{"i":11,"z":"半按快门AF","e":"AF w/ shutter","s":"半按快门AF","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"IntelligentAF":{"i":219,"z":"预先AF","e":"Pre-AF","s":"预先AF","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"CustomEyeStartAF":{"i":27,"z":"Eye-Start AF","e":"Eye-Start AF","s":"Eye-Star","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"AfAreaAutoClear":{"i":250,"z":"AF区域自动清除","e":"AF Area Auto Clear","s":"AF区域自动清除","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"DispContAFArea":{"i":248,"z":"显示连续AF区域","e":"Disp. cont. AF area","s":"显示连续AF区域","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"PhaseDetectionAFArea":{"i":218,"z":"相位检测区域","e":"Phase Detect. Area","s":"相位检测区域","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"ExposureCompensation":{"i":42,"z":"曝光补偿","e":"Exposure Comp.","s":"曝光补偿","g":0,"o":[[1,"＋5.0","＋5.0"],[2,"＋4.7","＋4.7"],[3,"＋4.3","＋4.3"],[4,"＋4.0","＋4.0"],[5,"＋3.7","＋3.7"],[6,"＋3.3","＋3.3"],[7,"＋3.0","＋3.0"],[8,"＋2.7","＋2.7"],[9,"＋2.3","＋2.3"],[10,"＋2.0","＋2.0"],[11,"＋1.7","＋1.7"],[12,"＋1.3","＋1.3"],[13,"＋1.0","＋1.0"],[14,"＋0.7","＋0.7"],[15,"＋0.3","＋0.3"],[16,"±0.0","±0.0"],[17,"－0.3","－0.3"],[18,"－0.7","－0.7"],[19,"－1.0","－1.0"],[20,"－1.3","－1.3"],[21,"－1.7","－1.7"],[22,"－2.0","－2.0"],[23,"－2.3","－2.3"],[24,"－2.7","－2.7"],[25,"－3.0","－3.0"],[26,"－3.3","－3.3"],[27,"－3.7","－3.7"],[28,"－4.0","－4.0"],[29,"－4.3","－4.3"],[30,"－4.7","－4.7"],[31,"－5.0","－5.0"],[32,"＋5.0","＋5.0"],[33,"＋4.5","＋4.5"],[34,"＋4.0","＋4.0"],[35,"＋3.5","＋3.5"],[36,"＋3.0","＋3.0"],[37,"＋2.5","＋2.5"],[38,"＋2.0","＋2.0"],[39,"＋1.5","＋1.5"],[40,"＋1.0","＋1.0"],[41,"＋0.5","＋0.5"],[42,"±0.0","±0.0"],[43,"－0.5","－0.5"],[44,"－1.0","－1.0"],[45,"－1.5","－1.5"],[46,"－2.0","－2.0"],[47,"－2.5","－2.5"],[48,"－3.0","－3.0"],[49,"－3.5","－3.5"],[50,"－4.0","－4.0"],[51,"－4.5","－4.5"],[52,"－5.0","－5.0"]]},"ExposureCompSaveReset":{"i":236,"z":"重置EV补偿","e":"Reset EV Comp.","s":"重置EV补偿","g":0,"o":[[1,"保持","Maintain"],[2,"重置","Reset"]]},"ISOSensitivity":{"i":52,"z":"ISO","e":"ISO","s":"ISO","g":0,"o":[[1,"ISO AUTO","ISO AUTO"],[2,"ISO 50","ISO 50"],[3,"ISO 64","ISO 64"],[4,"ISO 80","ISO 80"],[5,"ISO 100","ISO 100"],[6,"ISO 125","ISO 125"],[7,"ISO 160","ISO 160"],[8,"ISO 200","ISO 200"],[9,"ISO 250","ISO 250"],[10,"ISO 320","ISO 320"],[11,"ISO 400","ISO 400"],[12,"ISO 500","ISO 500"],[13,"ISO 640","ISO 640"],[14,"ISO 800","ISO 800"],[15,"ISO 1000","ISO 1000"],[16,"ISO 1250","ISO 1250"],[17,"ISO 1600","ISO 1600"],[18,"ISO 2000","ISO 2000"],[19,"ISO 2500","ISO 2500"],[20,"ISO 3200","ISO 3200"],[21,"ISO 4000","ISO 4000"],[22,"ISO 5000","ISO 5000"],[23,"ISO 6400","ISO 6400"],[24,"ISO 8000","ISO 8000"],[25,"ISO 10000","ISO 10000"],[26,"ISO 12800","ISO 12800"],[27,"ISO 16000","ISO 16000"],[28,"ISO 20000","ISO 20000"],[29,"ISO 25600","ISO 25600"],[30,"ISO 32000","ISO 32000"],[31,"ISO 40000","ISO 40000"],[32,"ISO 51200","ISO 51200"],[33,"ISO 64000","ISO 64000"],[34,"ISO 80000","ISO 80000"],[35,"ISO 102400","ISO 102400"]]},"ISO_Auto_Min_Shutter_Speed":{"i":284,"z":"ISO AUTO最小速度","e":"ISO AUTO Min. SS","s":"ISO AUTO","g":0,"o":[[1,"标准","Standard"],[2,"1/8000","1/8000"],[3,"1/4000","1/4000"],[4,"1/2000","1/2000"],[5,"1/1000","1/1000"],[6,"1/500","1/500"],[7,"1/250","1/250"],[8,"1/125","1/125"],[9,"1/60","1/60"],[10,"1/30","1/30"],[11,"1/15","1/15"],[12,"1/8","1/8"],[13,"1/4","1/4"],[14,"0.5\"","0.5\""],[15,"1\"","1\""],[16,"2\"","2\""],[17,"4\"","4\""],[18,"8\"","8\""],[19,"15\"","15\""],[20,"30\"","30\""]]},"MeteringMode":{"i":63,"z":"测光模式","e":"Metering Mode","s":"测光","g":0,"o":[[1,"多重","Multi"],[2,"中心","Center"],[3,"点测光","Spot"],[4,"整个屏幕平均","Entire Screen Avg."],[5,"强光","Highlight"]]},"FaceDetectionInMulti":{"i":368,"z":"多重测光时人脸优先","e":"Face Prty in Mlti Mtr","s":"多重测光时人脸优","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"SpotMeteringLink":{"i":64,"z":"点测光点","e":"Spot Metering Point","s":"点测光点","g":0,"o":[[1,"中间","Center"],[2,"对焦点联动","Focus Point Link"]]},"CustomExposureStep":{"i":26,"z":"曝光步级","e":"Exposure step","s":"曝光步级","g":0,"o":[[1,"0.5段","0.5EV"],[2,"0.3段","0.3EV"]]},"AelWShutter":{"i":3,"z":"快门AEL","e":"AEL w/ shutter","s":"快门AEL","g":0,"o":[[1,"自动","Auto"],[2,"开","On"],[3,"关","Off"]]},"FlashMode":{"i":47,"z":"闪光模式","e":"Flash Mode","s":"闪光模式","g":0,"o":[[1,"禁止闪光","Flash Off"],[2,"自动闪光","Autoflash"],[3,"强制闪光","Fill-flash"],[4,"低速同步","Slow Sync."],[5,"后帘同步闪光","Rear Sync."]]},"FlashComp":{"i":46,"z":"闪光补偿","e":"Flash Comp.","s":"闪光补偿","g":0,"o":[[1,"＋3.0","＋3.0"],[2,"＋2.7","＋2.7"],[3,"＋2.3","＋2.3"],[4,"＋2.0","＋2.0"],[5,"＋1.7","＋1.7"],[6,"＋1.3","＋1.3"],[7,"＋1.0","＋1.0"],[8,"＋0.7","＋0.7"],[9,"＋0.3","＋0.3"],[10,"±0.0","±0.0"],[11,"－0.3","－0.3"],[12,"－0.7","－0.7"],[13,"－1.0","－1.0"],[14,"－1.3","－1.3"],[15,"－1.7","－1.7"],[16,"－2.0","－2.0"],[17,"－2.3","－2.3"],[18,"－2.7","－2.7"],[19,"－3.0","－3.0"],[20,"＋3.0","＋3.0"],[21,"＋2.5","＋2.5"],[22,"＋2.0","＋2.0"],[23,"＋1.5","＋1.5"],[24,"＋1.0","＋1.0"],[25,"＋0.5","＋0.5"],[26,"±0.0","±0.0"],[27,"－0.5","－0.5"],[28,"－1.0","－1.0"],[29,"－1.5","－1.5"],[30,"－2.0","－2.0"],[31,"－2.5","－2.5"],[32,"－3.0","－3.0"]]},"CustomExpCompSet":{"i":25,"z":"曝光补偿设置","e":"Exp.comp.set","s":"曝光补偿设置","g":0,"o":[[1,"环境光+闪光","Ambient&flash"],[2,"仅环境光","Ambient only"]]},"WirelessFlash":{"i":148,"z":"无线闪光灯","e":"Wireless Flash","s":"无线闪光灯","g":0,"o":[[1,"关","Off"],[2,"开","On"]]},"RedEyeReduction":{"i":91,"z":"减轻红眼闪光","e":"Red Eye Reduction","s":"减轻红眼闪光","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"WhiteBalance":{"i":162,"z":"白平衡模式","e":"White Balance","s":"白平衡","g":0,"o":[[1,"自动","Auto"],[2,"自动: 环境","Auto: Ambience"],[3,"自动: 白","Auto: White"],[4,"日光","Daylight"],[5,"阴影","Shade"],[6,"阴天","Cloudy"],[7,"白炽灯","Incandescent"],[8,"荧光灯: 暖白色","Fluor.: Warm White"],[9,"荧光灯: 冷白色","Fluor.: Cool White"],[10,"荧光灯: 日光白色","Fluor.: Day White"],[11,"荧光灯: 日光","Fluor.: Daylight"],[12,"闪光灯","Flash"],[13,"水中自动","Underwater Auto"],[14,"色温/滤光片","C.Temp./Filter"],[15,"自定义 1","Custom 1"],[16,"自定义 2","Custom 2"],[17,"自定义 3","Custom 3"]]},"PriorAWB":{"i":317,"z":"AWB优先级设置","e":"Priority Set in AWB","s":"AWB优先级设置","g":0,"o":[[1,"标准","Standard"],[2,"环境","Ambience"],[3,"白","White"]]},"CreativeStyle":{"i":16,"z":"创意风格","e":"Creative Style","s":"创意风格","g":0,"o":[[1,"标准","Standard"],[2,"生动","Vivid"],[3,"中性","Neutral"],[4,"清澈","Clear"],[5,"深色","Deep"],[6,"轻淡","Light"],[7,"肖像","Portrait"],[8,"风景","Landscape"],[9,"黄昏","Sunset"],[10,"夜景","Night Scene"],[11,"红叶","Autumn leaves"],[12,"黑白","Black & White"],[13,"棕褐色","Sepia"],[14,"标准","Standard"],[15,"生动","Vivid"],[16,"中性","Neutral"],[17,"清澈","Clear"],[18,"深色","Deep"],[19,"轻淡","Light"],[20,"肖像","Portrait"],[21,"风景","Landscape"],[22,"黄昏","Sunset"],[23,"夜景","Night Scene"],[24,"红叶","Autumn leaves"],[25,"黑白","Black & White"],[26,"棕褐色","Sepia"],[27,"标准","Standard"],[28,"生动","Vivid"],[29,"中性","Neutral"],[30,"清澈","Clear"],[31,"深色","Deep"],[32,"轻淡","Light"],[33,"肖像","Portrait"],[34,"风景","Landscape"],[35,"黄昏","Sunset"],[36,"夜景","Night Scene"],[37,"红叶","Autumn leaves"],[38,"黑白","Black & White"],[39,"棕褐色","Sepia"],[40,"标准","Standard"],[41,"生动","Vivid"],[42,"中性","Neutral"],[43,"清澈","Clear"],[44,"深色","Deep"],[45,"轻淡","Light"],[46,"肖像","Portrait"],[47,"风景","Landscape"],[48,"黄昏","Sunset"],[49,"夜景","Night Scene"],[50,"红叶","Autumn leaves"],[51,"黑白","Black & White"],[52,"棕褐色","Sepia"],[53,"标准","Standard"],[54,"生动","Vivid"],[55,"中性","Neutral"],[56,"清澈","Clear"],[57,"深色","Deep"],[58,"轻淡","Light"],[59,"肖像","Portrait"],[60,"风景","Landscape"],[61,"黄昏","Sunset"],[62,"夜景","Night Scene"],[63,"红叶","Autumn leaves"],[64,"黑白","Black & White"],[65,"棕褐色","Sepia"],[66,"标准","Standard"],[67,"生动","Vivid"],[68,"中性","Neutral"],[69,"清澈","Clear"],[70,"深色","Deep"],[71,"轻淡","Light"],[72,"肖像","Portrait"],[73,"风景","Landscape"],[74,"黄昏","Sunset"],[75,"夜景","Night Scene"],[76,"红叶","Autumn leaves"],[77,"黑白","Black & White"],[78,"棕褐色","Sepia"],[79,"标准","Standard"],[80,"生动","Vivid"],[81,"中性","Neutral"],[82,"清澈","Clear"],[83,"深色","Deep"],[84,"轻淡","Light"],[85,"肖像","Portrait"],[86,"风景","Landscape"],[87,"黄昏","Sunset"],[88,"夜景","Night Scene"],[89,"红叶","Autumn leaves"],[90,"黑白","Black & White"],[91,"棕褐色","Sepia"]]},"PictureEffect":{"i":78,"z":"照片效果","e":"Picture Effect","s":"照片效果","g":0,"o":[[1,"关","Off"],[2,"玩具相机","Toy Camera"],[3,"流行色彩","Pop Color"],[4,"色调分离","Posterization"],[5,"复古照片","Retro Photo"],[6,"柔光亮调","Soft High-key"],[7,"局部彩色","Partial Color"],[8,"强反差单色","High Contrast Mono."],[9,"丰富色调黑白","Rich-tone Mono."]]},"PictureProfile":{"i":249,"z":"图片配置文件","e":"Picture Profile","s":"图片配置文件","g":0,"o":[[1,"关","Off"],[2,"PP1","PP1"],[3,"PP2","PP2"],[4,"PP3","PP3"],[5,"PP4","PP4"],[6,"PP5","PP5"],[7,"PP6","PP6"],[8,"PP7","PP7"],[9,"PP8","PP8"],[10,"PP9","PP9"],[11,"PP10","PP10"]]},"FocusMagnificationTime":{"i":206,"z":"对焦放大时间","e":"Focus Magnif. Time","s":"对焦放大时间","g":0,"o":[[1,"2秒","2 Sec"],[2,"5秒","5 Sec"],[3,"无限制","No Limit"]]},"InitRatioFocusMagnif":{"i":319,"z":"初始对焦放大倍率","e":"Initial Focus Mag.","s":"初始对焦放大倍率","g":0,"o":[[1,"x1.0","x1.0"],[2,"x4.0","x4.0"],[3,"x6.2","x6.2"]]},"FocusMagnifAF":{"i":309,"z":"放大对焦中AF","e":"AF in Focus Mag.","s":"放大对焦中AF","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"MFAssist":{"i":214,"z":"MF帮助","e":"MF Assist","s":"MF帮助","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"AntiFlickerShoot":{"i":320,"z":"防闪烁拍摄","e":"Anti-flicker Shoot.","s":"防闪烁拍摄","g":0,"o":[[1,"关","Off"],[2,"开","On"]]},"PriorityOnRegisteredFace":{"i":369,"z":"登记的人脸优先","e":"Regist. Faces Priority","s":"登记的人脸优先","g":0,"o":[[1,"开","On"],[2,"关","Off"]]},"MovieExpoMode":{"i":70,"z":"曝光模式","e":"Exposure Mode","s":"曝光模式","g":1,"o":[[1,"程序自动","Program Auto"],[2,"光圈优先","Aperture Priority"],[3,"快门优先","Shutter Priority"],[4,"手动曝光","Manual Exposure"]]},"MovieFileFormat":{"i":71,"z":"文件格式","e":"File Format","s":"文件格式","g":1,"o":[[1,"XAVC S 4K","XAVC S 4K"],[2,"XAVC S HD","XAVC S HD"],[3,"AVCHD","AVCHD"],[4,"AVCHD","AVCHD"]]},"MovieRecordingSetting":{"i":73,"z":"记录设置","e":"Record Setting","s":"记录设置","g":1,"o":[[1,"60i 24M(FX)","60i 24M(FX)"],[2,"50i 24M(FX)","50i 24M(FX)"],[3,"60i 17M(FH)","60i 17M(FH)"],[4,"50i 17M(FH)","50i 17M(FH)"],[5,"60p 50M","60p 50M"],[6,"50p 50M","50p 50M"],[7,"60p 25M","60p 25M"],[8,"50p 25M","50p 25M"],[9,"30p 50M","30p 50M"],[10,"25p 50M","25p 50M"],[11,"30p 16M","30p 16M"],[12,"25p 16M","25p 16M"],[13,"24p 50M","24p 50M"],[14,"120p 100M","120p 100M"],[15,"100p 100M","100p 100M"],[16,"120p 60M","120p 60M"],[17,"100p 60M","100p 60M"],[18,"30p 100M","30p 100M"],[19,"25p 100M","25p 100M"],[20,"30p 60M","30p 60M"],[21,"25p 60M","25p 60M"],[22,"24p 100M","24p 100M"],[23,"24p 60M","24p 60M"]]},"ProxyRecording":{"i":356,"z":"Proxy录制","e":"Proxy Recording","s":"Proxy录制","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"AFDriveSpeed":{"i":7,"z":"AF驱动速度","e":"AF drive speed","s":"AF驱动速度","g":1,"o":[[1,"高速","Fast"],[2,"低速","Slow"]]},"MovieAutoSlowShutter":{"i":69,"z":"自动低速快门","e":"Auto Slow Shut.","s":"自动低速快门","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"MovieAudioRecord":{"i":66,"z":"录音","e":"Audio Recording","s":"录音","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"MovieAudioRecordingLevelDisplay":{"i":68,"z":"音频等级显示","e":"Audio Level Display","s":"音频等级显示","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"MovieAudioOutputTiming":{"i":65,"z":"音频输出时刻","e":"Audio Out Timing","s":"音频输出时刻","g":1,"o":[[1,"实况转播","Live"],[2,"唇音同步","Lip Sync"]]},"MovieWindNoiseReduction":{"i":75,"z":"减少风噪声","e":"Wind Noise Reduct.","s":"减少风噪声","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"MarkerDisplay":{"i":270,"z":"标记显示","e":"Marker Display","s":"标记显示","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"VideoLightSet":{"i":265,"z":"视频灯模式","e":"Video Light Mode","s":"视频灯模式","g":1,"o":[[1,"电源联动","Power Link"],[2,"拍摄联动","REC Link"],[3,"拍摄联动+STBY","REC Link&STBY"],[4,"自动","Auto"]]},"MovieRecByShutterButton":{"i":337,"z":"快门录制动态影像","e":"Movie w/ shutter","s":"快门录制动态影像","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"SilentShutter":{"i":136,"z":"静音拍摄","e":"Silent Shooting","s":"静音拍摄","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"CustomFrontCurtainShutter":{"i":30,"z":"电子前帘快门","e":"e-Front Curtain Shut.","s":"电子前帘","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"CustomReleaseWOLens":{"i":37,"z":"无镜头时释放快门","e":"Release w/o Lens","s":"无镜头时释放快门","g":1,"o":[[1,"允许","Enable"],[2,"禁止","Disable"]]},"CustomReleaseWOCard":{"i":286,"z":"无存储卡时释放快门","e":"Release w/o Card","s":"无存储卡时释放快","g":1,"o":[[1,"允许","Enable"],[2,"禁止","Disable"]]},"SteadyShot":{"i":139,"z":"SteadyShot","e":"SteadyShot","s":"SteadySh","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"ZoomSetting":{"i":235,"z":"变焦设置","e":"Zoom Setting","s":"变焦设置","g":1,"o":[[1,"仅光学变焦","Optical zoom only"],[2,"开：清晰影像缩放","On:ClearImage Zoom"],[3,"开：数字变焦","On:Digital Zoom"]]},"ZoomRingRotate":{"i":272,"z":"变焦环旋转","e":"Zoom Ring Rotate","s":"变焦环旋转","g":1,"o":[[1,"左(W)/右(T)","Left(W)/Right(T)"],[2,"右(W)/左(T)","Right(W)/Left(T)"]]},"CustomFinderLCD":{"i":29,"z":"FINDER/MONITOR","e":"FINDER/MONITOR","s":"取景/屏幕","g":1,"o":[[1,"自动","Auto"],[2,"取景器（手动）","Viewfinder(Manual)"],[3,"显示屏（手动）","Monitor(Manual)"]]},"CustomFinderFrameRate":{"i":308,"z":"取景器帧速率","e":"Finder Frame Rate","s":"取景器帧速率","g":1,"o":[[1,"标准","Standard"],[2,"高","High"]]},"CustomGridLine":{"i":31,"z":"网格线","e":"Grid Line","s":"网格线","g":1,"o":[[1,"三等分线网格","Rule of 3rds Grid"],[2,"方形网格","Square Grid"],[3,"对角 + 方形网格","Diag. + Square Grid"],[4,"关","Off"]]},"SupportDisplay":{"i":220,"z":"曝光设置指南","e":"Exposure Set. Guide","s":"曝光设置指南","g":1,"o":[[1,"关","Off"],[2,"开","On"]]},"CustomLiveViewDisplay":{"i":33,"z":"实时取景显示","e":"Live View Display","s":"实时取景显示","g":1,"o":[[1,"设置效果开","Setting Effect ON"],[2,"设置效果关","Setting Effect OFF"]]},"ContShootRemain":{"i":353,"z":"连拍长度","e":"Cont. Shoot. Length","s":"连拍长度","g":1,"o":[[1,"总是显示","Always Display"],[2,"仅在拍摄时显示","Shoot.-Only Display"],[3,"不显示","Not Displayed"]]},"CustomAutoReview":{"i":19,"z":"自动检视","e":"Auto Review","s":"自动查看","g":1,"o":[[1,"10秒","10 Sec"],[2,"5秒","5 Sec"],[3,"2秒","2 Sec"],[4,"关","Off"]]},"CustomCtrlDialSetup":{"i":21,"z":"转盘设置","e":"Dial Setup","s":"转盘设置","g":1,"o":[[1,"Tv Av","Tv Av"],[2,"Av Tv","Av Tv"]]},"TvAvDialRotate":{"i":106,"z":"Av/Tv旋转","e":"Av/Tv Rotate","s":"Av/Tv旋转","g":1,"o":[[1,"标准","Normal"],[2,"翻转","Reverse"]]},"CustomDialExpComp":{"i":22,"z":"转盘Ev补偿","e":"Dial Ev Comp","s":"转盘Ev补偿","g":1,"o":[[1,"关","Off"],[2,"前转盘","Front dial"],[3,"后转盘","Rear dial"]]},"CustomMovieButton":{"i":34,"z":"MOVIE按钮","e":"MOVIE Button","s":"MOVIE按钮","g":1,"o":[[1,"总是","Always"],[2,"仅动态影像模式","Movie Mode Only"]]},"DeviceLock":{"i":185,"z":"锁定操作的部件","e":"Lock Operation Parts","s":"锁定操作的部件","g":1,"o":[[1,"关","Off"],[2,"仅多功能选择器","Multi-Selector Only"],[3,"转盘 + 拨轮","Dial + Wheel"],[4,"全部","All"]]},"SetupAudioSignals":{"i":105,"z":"音频信号","e":"Audio signals","s":"提示音","g":1,"o":[[1,"开","On"],[2,"关","Off"]]},"FunctionRing":{"i":385,"z":"功能环(镜头)","e":"Function Ring(Lens)","s":"功能环(镜头)","g":1,"o":[[1,"电动对焦","Power Focus"],[2,"/全画幅选择","/Full Frm Sel."]]},"AirplaneMode":{"i":183,"z":"飞行模式","e":"Airplane Mode","s":"飞行模式","g":2,"o":[[1,"开","On"],[2,"关","Off"]]},"BluetoothRemoteCtrl":{"i":391,"z":"Bluetooth遥控","e":"Bluetooth Rmt Ctrl","s":"Bluetoot","g":2,"o":[[1,"开","On"],[2,"关","Off"]]},"MagnifSetInEnlarge":{"i":315,"z":"放大初始放大倍率","e":"Enlarge Init. Mag.","s":"放大初始放大倍率","g":3,"o":[[1,"标准放大倍率","Standard. Mag."],[2,"上一次放大倍率","Previous Mag."]]},"PositionSetInEnlarge":{"i":316,"z":"放大初始位置","e":"Enlarge Initial Pos.","s":"放大初始位置","g":3,"o":[[1,"对焦位置","Focused Position"],[2,"中央","Center"]]},"PlayingMedia":{"i":87,"z":"选择播放媒体","e":"Select PB Media","s":"选择播放媒体","g":3,"o":[[1,"插槽1","Slot 1"],[2,"插槽2","Slot 2"]]},"GroupingDisplay":{"i":355,"z":"以组显示","e":"Display as Group","s":"以组显示","g":3,"o":[[1,"开","On"],[2,"关","Off"]]},"PlaybackDisplay":{"i":80,"z":"显示旋转","e":"Display Rotation","s":"显示旋转","g":3,"o":[[1,"自动","Auto"],[2,"手动","Manual"],[3,"关","Off"]]},"GroupImagePlayBackSpeed":{"i":388,"z":"间隔播放速度","e":"PB Speed for Intvl","s":"间隔播放速度","g":3,"o":[[1,"9 (高速)","9 (Fast)"],[2,"8","8"],[3,"7","7"],[4,"6","6"],[5,"5","5"],[6,"4","4"],[7,"3","3"],[8,"2","2"],[9,"1 (低速)","1 (Slow)"]]},"SetupLCDBrightness":{"i":115,"z":"显示屏亮度","e":"Monitor Brightness","s":"屏幕亮度","g":4,"o":[[1,"手动","Manual"],[2,"晴朗天气","Sunny Weather"]]},"SetupViewFinderBright":{"i":130,"z":"取景器亮度","e":"Viewfinder Bright.","s":"取景器亮度","g":4,"o":[[1,"自动","Auto"],[2,"手动","Manual"]]},"SetupEvfAdjustment":{"i":111,"z":"取景器色温","e":"Finder Color Temp.","s":"取景器色温","g":4,"o":[[1,"＋2","＋2"],[2,"＋1","＋1"],[3,"±0","±0"],[4,"－1","－1"],[5,"－2","－2"]]},"SLogDispAssist":{"i":306,"z":"伽玛显示辅助","e":"Gamma Disp. Assist","s":"伽玛显示辅助","g":4,"o":[[1,"关","Off"],[2,"自动","Auto"],[3,"S-Log2→709(800%)","S-Log2→709(800%)"],[4,"S-Log3→709(800%)","S-Log3→709(800%)"],[5,"HLG(BT.2020)","HLG(BT.2020)"],[6,"HLG(709)","HLG(709)"]]},"SetupVolumeSettings":{"i":131,"z":"音量设置","e":"Volume Settings","s":"音量设置","g":4,"o":[[1,"15","15"],[2,"14","14"],[3,"13","13"],[4,"12","12"],[5,"11","11"],[6,"10","10"],[7,"9","9"],[8,"8","8"],[9,"7","7"],[10,"6","6"],[11,"5","5"],[12,"4","4"],[13,"3","3"],[14,"2","2"],[15,"1","1"],[16,"0","0"]]},"SetupDeleteConfirm":{"i":109,"z":"删除确认画面","e":"Delete confirm.","s":"删除确认画面","g":4,"o":[[1,"默认为\"删除\"","\"Delete\" first"],[2,"默认为\"取消\"","\"Cancel\" first"]]},"LCDQuality":{"i":211,"z":"显示质量","e":"Display Quality","s":"显示质量","g":4,"o":[[1,"高","High"],[2,"标准","Standard"]]},"SetupStartPowerSave":{"i":119,"z":"自动关机开始时间","e":"Pwr Save Start Time","s":"自动关机开始时间","g":4,"o":[[1,"30分钟","30 Min"],[2,"5分钟","5 Min"],[3,"2分钟","2 Min"],[4,"1分钟","1 Min"],[5,"10秒","10 Sec"]]},"AutoPowerOffTemp":{"i":352,"z":"自动关机温度","e":"Auto Pwr OFF Temp.","s":"自动关机温度","g":4,"o":[[1,"标准","Standard"],[2,"高","High"]]},"TouchOperation":{"i":158,"z":"触摸操作","e":"Touch Operation","s":"触摸操作","g":4,"o":[[1,"开","On"],[2,"关","Off"]]},"TouchOperationRange":{"i":371,"z":"触摸屏/触摸板","e":"Touch Panel/Pad","s":"触摸屏/触摸板","g":4,"o":[[1,"触摸屏+触摸板","Touch Panel+Pad"],[2,"仅触摸屏","Touch Panel Only"],[3,"仅触摸板","Touch Pad Only"]]},"SetupDemoMode":{"i":110,"z":"演示模式","e":"Demo Mode","s":"演示模式","g":4,"o":[[1,"开","On"],[2,"关","Off"]]},"RemoteCtrl":{"i":93,"z":"IR遥控","e":"IR Remote Ctrl","s":"IR遥控","g":4,"o":[[1,"开","On"],[2,"关","Off"]]},"SetupHDMIResolution":{"i":113,"z":"HDMI分辨率","e":"HDMI Resolution","s":"HDMI分辨率","g":4,"o":[[1,"自动","Auto"],[2,"2160p/1080p","2160p/1080p"],[3,"1080p","1080p"],[4,"1080i","1080i"],[5,"720p/480p","720p/480p"],[6,"480p","480p"],[7,"576p","576p"],[8,"480i","480i"],[9,"576i","576i"]]},"NoOsdOutputThroughHdmi":{"i":76,"z":"HDMI信息显示","e":"HDMI Info. Display","s":"HDMI信息显示","g":4,"o":[[1,"开","On"],[2,"关","Off"]]},"SetupCtrlForHDMI":{"i":108,"z":"HDMI控制","e":"CTRL FOR HDMI","s":"HDMI控制","g":4,"o":[[1,"开","On"],[2,"关","Off"]]},"SetupHDMI4kOutputSelect":{"i":269,"z":"4K输出选择","e":"4K Output Sel.","s":"4K输出选择","g":4,"o":[[1,"存储卡+HDMI","Memory Card+HDMI"],[2,"仅HDMI(30p)","HDMI Only(30p)"],[3,"仅HDMI(24p)","HDMI Only(24p)"],[4,"仅HDMI(25p)","HDMI Only(25p)"]]},"SetupUSBConnection":{"i":121,"z":"USB连接","e":"USB Connection","s":"USB连接","g":4,"o":[[1,"自动","Auto"],[2,"海量存储器","Mass Storage"],[3,"MTP","MTP"],[4,"电脑遥控","PC Remote"]]},"SetupUSBLunSetting":{"i":122,"z":"USB LUN设定","e":"USB LUN Setting","s":"USB LUN设","g":4,"o":[[1,"多个","Multi"],[2,"单个","Single"]]},"USBSupply":{"i":160,"z":"USB电源供给","e":"USB Power Supply","s":"USB电源供给","g":4,"o":[[1,"开","On"],[2,"关","Off"]]},"SetupSaveInPCRemote":{"i":323,"z":"静态影像保存目的地","e":"Still Img. Save Dest.","s":"静态影像保存目的","g":4,"o":[[1,"仅电脑","PC Only"],[2,"电脑+拍摄装置","PC+Camera"]]},"SetupRAWJPEGInPCRemote":{"i":324,"z":"RAW+J电脑保存影像","e":"RAW+J PC Save Img","s":"RAW+J电脑保","g":4,"o":[[1,"RAW&JPEG","RAW & JPEG"],[2,"仅JPEG","JPEG Only"],[3,"仅RAW","RAW Only"]]},"SetupLanguage":{"i":114,"z":"语言","e":"Language","s":"语言","g":4,"o":[[1,"English","English"],[2,"日本語","日本語"],[3,"Français","Français"],[4,"Deutsch","Deutsch"],[5,"Italiano","Italiano"],[6,"Español","Español"],[7,"Português","Português"],[8,"Nederlands","Nederlands"],[9,"Svenska","Svenska"],[10,"Dansk","Dansk"],[11,"Norsk","Norsk"],[12,"Suomi","Suomi"],[13,"Русский","Русский"],[14,"Українська","Українська"],[15,"Polski","Polski"],[16,"Česky","Česky"],[17,"Magyar","Magyar"],[18,"Română","Română"],[19,"Български","Български"],[20,"hrvatski","hrvatski"],[21,"Ελληνικά","Ελληνικά"],[22,"Türkçe","Türkçe"],[23,"فارسی","فارسی"],[24,"العربية","العربية"],[25,"繁體中文","繁體中文"],[26,"简体中文","简体中文"],[27,"Indonesia","Indonesia"],[28,"Tiếng Việt","Tiếng Việt"],[29,"한국어","한국어"],[30,"ภาษาไทย","ภาษาไทย"],[31,"Bahasa Melayu","Bahasa Melayu"],[32,"हिंदी","हिंदी"],[33,"Português (Brasil)","Português (Brasil)"]]},"MemoryCardFileNumber":{"i":55,"z":"文件序号","e":"File Number","s":"文件序号","g":4,"o":[[1,"系列","Series"],[2,"复位","Reset"]]},"MemoryCardRecordingMedia":{"i":59,"z":"优先摄像媒体","e":"Prioritize Rec. Media","s":"优先摄像媒体","g":4,"o":[[1,"插槽1","Slot 1"],[2,"插槽2","Slot 2"]]},"MemoryCardRecordingMode":{"i":60,"z":"记录模式","e":"Recording Mode","s":"记录模式","g":4,"o":[[1,"标准","Standard"],[2,"同时记录()","Simult. ()"],[3,"同时记录()","Simult. ()"],[4,"同时记录(/)","Simult. (/)"],[5,"分类(JPEG/RAW)","Sort(JPEG/RAW)"],[6,"分类(/)","Sort(/)"]]},"MemoryCardFolderName":{"i":56,"z":"文件夹名","e":"Folder Name","s":"文件夹名","g":4,"o":[[1,"标准型","Standard Form"],[2,"日期型","Date Form"]]},"DRO_Auto_HDR":{"i":40,"z":"DRO/自动HDR","e":"DRO/Auto HDR","s":"DRO/HDR","g":-1,"o":[[1,"关","Off"],[2,"动态范围优化","D-Range Opt."],[3,"自动HDR","Auto HDR"]]},"StillSteadyShot":{"i":156,"z":"SteadyShot","e":"SteadyShot","s":"防抖","g":-1,"o":[[1,"开","On"],[2,"关","Off"]]},"CustomPeakingLevel":{"i":36,"z":"峰值水平","e":"Peaking Level","s":"峰值","g":-1,"o":[[1,"高","High"],[2,"中","Mid"],[3,"低","Low"]]},"CustomPeakingColor":{"i":35,"z":"峰值色彩","e":"Peaking Color","s":"峰值颜色","g":-1,"o":[[1,"红","Red"],[2,"黄","Yellow"],[3,"白","White"]]},"Zebra":{"i":164,"z":"斑马线","e":"Zebra","s":"斑马纹","g":-1,"o":[[1,"关","Off"],[2,"70","70"],[3,"75","75"],[4,"80","80"],[5,"85","85"],[6,"90","90"],[7,"95","95"],[8,"100","100"],[9,"100+","100+"]]},"CustomStillShutterType":{"i":281,"z":"快门类型","e":"Shutter Type","s":"快门类型","g":-1,"o":[[1,"自动","Auto"],[2,"机械快门","Mechanical Shut."],[3,"电子快门","Electronic Shut."]]},"StillAFIlluminator":{"i":143,"z":"AF辅助照明","e":"AF Illuminator","s":"AF照明","g":-1,"o":[[1,"自动","Auto"],[2,"关","Off"]]}},"L":{"0.0":"StlImageRecordFormat","0.1":"RawFileType","0.2":"StlImageJPEGQuality","0.3":"StillImageSize","0.4":"StlImageAspectRatio","0.6":"StillLongExposureNR","0.7":"StillHighISONR","0.8":"StillColorSpace","0.10":"DriveMode","0.12":"TrinityShot","0.15":"ExpandedMRMedia","0.18":"FocusMode","0.19":"StillPrioritySetupAFS","0.20":"StillPrioritySetupAFC","0.21":"FocusArea","0.23":"OrientationLinkedAfPoint","0.24":"AfIlluminator","0.25":"LockOnAfwCenter","0.27":"AfTrackingSpeed","0.28":"AFSystem","0.29":"LensApertureDrive","0.30":"AfWShutter","0.31":"IntelligentAF","0.32":"CustomEyeStartAF","0.35":"AfAreaAutoClear","0.36":"DispContAFArea","0.37":"PhaseDetectionAFArea","0.39":"ExposureCompensation","0.40":"ExposureCompSaveReset","0.41":"ISOSensitivity","0.42":"ISO_Auto_Min_Shutter_Speed","0.43":"MeteringMode","0.44":"FaceDetectionInMulti","0.45":"SpotMeteringLink","0.46":"CustomExposureStep","0.47":"AelWShutter","0.49":"FlashMode","0.50":"FlashComp","0.51":"CustomExpCompSet","0.52":"WirelessFlash","0.53":"RedEyeReduction","0.55":"WhiteBalance","0.56":"PriorAWB","0.59":"CreativeStyle","0.60":"PictureEffect","0.61":"PictureProfile","0.63":"FocusMagnificationTime","0.64":"InitRatioFocusMagnif","0.65":"FocusMagnifAF","0.66":"MFAssist","0.68":"AntiFlickerShoot","0.72":"PriorityOnRegisteredFace","1.0":"MovieExpoMode","1.1":"MovieExpoMode","1.2":"MovieFileFormat","1.3":"MovieRecordingSetting","1.5":"ProxyRecording","1.6":"AFDriveSpeed","1.7":"AfTrackingSpeed","1.8":"MovieAutoSlowShutter","1.9":"MovieAudioRecord","1.11":"MovieAudioRecordingLevelDisplay","1.12":"MovieAudioOutputTiming","1.13":"MovieWindNoiseReduction","1.14":"MarkerDisplay","1.16":"VideoLightSet","1.17":"MovieRecByShutterButton","1.18":"SilentShutter","1.19":"CustomFrontCurtainShutter","1.20":"CustomReleaseWOLens","1.21":"CustomReleaseWOCard","1.22":"SteadyShot","1.25":"ZoomSetting","1.26":"ZoomRingRotate","1.28":"CustomFinderLCD","1.29":"CustomFinderFrameRate","1.31":"CustomGridLine","1.32":"SupportDisplay","1.33":"CustomLiveViewDisplay","1.34":"ContShootRemain","1.35":"CustomAutoReview","1.38":"CustomCtrlDialSetup","1.39":"TvAvDialRotate","1.40":"CustomDialExpComp","1.41":"CustomMovieButton","1.42":"DeviceLock","1.43":"SetupAudioSignals","1.44":"FunctionRing","2.6":"AirplaneMode","2.13":"BluetoothRemoteCtrl","3.9":"MagnifSetInEnlarge","3.10":"PositionSetInEnlarge","3.12":"PlayingMedia","3.15":"GroupingDisplay","3.16":"PlaybackDisplay","3.19":"GroupImagePlayBackSpeed","4.0":"SetupLCDBrightness","4.1":"SetupViewFinderBright","4.2":"SetupEvfAdjustment","4.3":"SLogDispAssist","4.4":"SetupVolumeSettings","4.5":"SetupDeleteConfirm","4.6":"LCDQuality","4.7":"SetupStartPowerSave","4.8":"AutoPowerOffTemp","4.11":"TouchOperation","4.12":"TouchOperationRange","4.14":"SetupDemoMode","4.16":"RemoteCtrl","4.17":"SetupHDMIResolution","4.19":"NoOsdOutputThroughHdmi","4.22":"SetupCtrlForHDMI","4.23":"SetupHDMI4kOutputSelect","4.24":"SetupUSBConnection","4.25":"SetupUSBLunSetting","4.26":"USBSupply","4.27":"SetupSaveInPCRemote","4.28":"SetupRAWJPEGInPCRemote","4.29":"SetupLanguage","4.34":"MemoryCardFileNumber","4.36":"MemoryCardRecordingMedia","4.37":"MemoryCardRecordingMode","4.41":"MemoryCardFolderName"},"Q":["DriveMode","FocusMode","FocusArea","MeteringMode","ISOSensitivity","WhiteBalance","CreativeStyle","DRO_Auto_HDR","StlImageRecordFormat","RawFileType","StlImageJPEGQuality","StillImageSize","StlImageAspectRatio","FlashMode","SilentShutter","StillSteadyShot","CustomPeakingLevel","CustomPeakingColor","Zebra","CustomGridLine","CustomAutoReview","CustomStillShutterType","CustomFrontCurtainShutter","CustomFinderLCD","SetupLCDBrightness","SetupAudioSignals","AirplaneMode","StillAFIlluminator"],"D":{"StlImageRecordFormat":2,"RawFileType":1,"StlImageJPEGQuality":1,"StillImageSize":1,"StlImageAspectRatio":1,"StillLongExposureNR":1,"StillHighISONR":1,"StillColorSpace":1,"DriveMode":1,"TrinityShot":1,"ExpandedMRMedia":1,"FocusMode":3,"StillPrioritySetupAFS":1,"StillPrioritySetupAFC":1,"FocusArea":1,"OrientationLinkedAfPoint":1,"AfIlluminator":1,"LockOnAfwCenter":1,"AfTrackingSpeed":1,"AFSystem":1,"LensApertureDrive":1,"AfWShutter":1,"IntelligentAF":1,"CustomEyeStartAF":1,"AfAreaAutoClear":1,"DispContAFArea":1,"PhaseDetectionAFArea":1,"ExposureCompensation":15,"ExposureCompSaveReset":1,"ISOSensitivity":1,"ISO_Auto_Min_Shutter_Speed":1,"MeteringMode":1,"FaceDetectionInMulti":1,"SpotMeteringLink":1,"CustomExposureStep":1,"AelWShutter":1,"FlashMode":1,"FlashComp":1,"CustomExpCompSet":1,"WirelessFlash":1,"RedEyeReduction":1,"WhiteBalance":1,"PriorAWB":1,"CreativeStyle":1,"PictureEffect":1,"PictureProfile":1,"FocusMagnificationTime":1,"InitRatioFocusMagnif":1,"FocusMagnifAF":1,"MFAssist":1,"AntiFlickerShoot":1,"PriorityOnRegisteredFace":1,"MovieExpoMode":1,"MovieFileFormat":1,"MovieRecordingSetting":1,"ProxyRecording":1,"AFDriveSpeed":1,"MovieAutoSlowShutter":1,"MovieAudioRecord":1,"MovieAudioRecordingLevelDisplay":1,"MovieAudioOutputTiming":1,"MovieWindNoiseReduction":1,"MarkerDisplay":1,"VideoLightSet":1,"MovieRecByShutterButton":1,"SilentShutter":2,"CustomFrontCurtainShutter":1,"CustomReleaseWOLens":1,"CustomReleaseWOCard":1,"SteadyShot":1,"ZoomSetting":1,"ZoomRingRotate":1,"CustomFinderLCD":1,"CustomFinderFrameRate":1,"CustomGridLine":4,"SupportDisplay":1,"CustomLiveViewDisplay":1,"ContShootRemain":1,"CustomAutoReview":1,"CustomCtrlDialSetup":1,"TvAvDialRotate":1,"CustomDialExpComp":1,"CustomMovieButton":1,"DeviceLock":1,"SetupAudioSignals":1,"FunctionRing":1,"AirplaneMode":1,"BluetoothRemoteCtrl":1,"MagnifSetInEnlarge":1,"PositionSetInEnlarge":1,"PlayingMedia":1,"GroupingDisplay":1,"PlaybackDisplay":1,"GroupImagePlayBackSpeed":1,"SetupLCDBrightness":1,"SetupViewFinderBright":1,"SetupEvfAdjustment":1,"SLogDispAssist":1,"SetupVolumeSettings":1,"SetupDeleteConfirm":1,"LCDQuality":1,"SetupStartPowerSave":1,"AutoPowerOffTemp":1,"TouchOperation":1,"TouchOperationRange":1,"SetupDemoMode":1,"RemoteCtrl":1,"SetupHDMIResolution":1,"NoOsdOutputThroughHdmi":1,"SetupCtrlForHDMI":1,"SetupHDMI4kOutputSelect":1,"SetupUSBConnection":1,"SetupUSBLunSetting":1,"USBSupply":1,"SetupSaveInPCRemote":1,"SetupRAWJPEGInPCRemote":1,"SetupLanguage":1,"MemoryCardFileNumber":1,"MemoryCardRecordingMedia":1,"MemoryCardRecordingMode":1,"MemoryCardFolderName":1,"DRO_Auto_HDR":2,"StillSteadyShot":1,"CustomPeakingLevel":2,"CustomPeakingColor":3,"Zebra":1,"CustomStillShutterType":1,"StillAFIlluminator":1},"R":["DriveMode","FocusMode","FocusArea","MeteringMode","ISOSensitivity","WhiteBalance","CreativeStyle","DRO_Auto_HDR","StlImageRecordFormat","StlImageJPEGQuality","StillImageSize","ExposureCompensation"]}</script>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scr=$('#screen'),CAT=JSON.parse($('#cat').textContent);
+
+/* ============ 设置注册表：原厂示意项 + 新功能(EXT) ============ */
+const V={},R={},OFF=[[0,'关'],[1,'开']];
+const en=(id,s,z,grp,opts,init,o={})=>{V[id]=init;R[id]=Object.assign({id,s,z,grp,type:'enum',opts,ext:false,desc:'原厂设置 · 示意值'},o)};
+const tg=(id,s,z,grp,init,o={})=>en(id,s,z,grp,OFF,init,Object.assign({type:'toggle'},o));
+const rl=(id,s,z,grp,min,max,init,o={})=>{V[id]=init;R[id]=Object.assign({id,s,z,grp,type:'ruler',min,max,ext:false,desc:'原厂设置 · 示意值',major:()=>true,label:()=>true},o)};
+const ac=(id,z,desc,btn,say)=>{R[id]={id,s:z,z,grp:'系统',type:'action',btn,say,desc,ext:true}};
+// 原厂：来自相机固件的真实设置表（名称、编号、选项为真实数据；当前值见 DATA.R 标记）
+const DATA=JSON.parse($('#v5').textContent),GRP=CAT.map(g=>g.z);
+Object.entries(DATA.S).forEach(([k,d])=>{V[k]=DATA.D[k]!==undefined?DATA.D[k]:d.o[0][0];
+  R[k]={id:k,s:d.s,z:d.z,en:d.e,oe:d.o.map(x=>x[2]),grp:DATA.Q.includes(k)?'常用':(GRP[d.g]||'其他'),type:'enum',opts:d.o.map(x=>[x[0],x[1]]),ext:false,
+    desc:`原厂 · 编号 0x${d.i.toString(16).toUpperCase()} · ${d.o.length} 项 · ${(DATA.R||[]).includes(k)?'真机实测':'示意值'}`}});
+// 新功能（EXT）
+en('lut','硬件LUT','硬件 3D LUT 色彩','色彩',[[0,'原厂'],[1,'暖调'],[2,'清冷'],[3,'自定义']],1,{ext:1,desc:'CamCore 5×9×9 · 8-Bank · 关机自动复位'});
+tg('raw14','14-bit RAW','长曝 / B 门 14-bit RAW','画质',1,{ext:1,desc:'B 门 / 长曝不再降为 12-bit'});
+rl('steps','景深合成','景深合成 · 张数','驱动',0,50,15,{ext:1,desc:'自动步进对焦连拍 · 0＝关闭',major:t=>t%5===0,label:t=>t%10===0,fmt:t=>t===0?'OFF':t,vf:()=>V.steps?V.steps+' 张':'关闭'});
+rl('ssz','合成步长','景深合成 · 步长','驱动',1,10,4,{ext:1,desc:'1 极细微距 — 10 大景深',major:t=>t===1||t===5||t===10,label:t=>t===1||t===5||t===10});
+en('mask','遮幅线','取景遮幅线','显示',[['0','关'],['2.39','2.39:1'],['65','65:24'],['1','1:1']],'2.39',{ext:1,desc:'只叠加参考线，不影响 RAW 记录',
+  glyph:v=>({'2.39':'<i class="fr" style="width:28px;height:12px"></i>','65':'<i class="fr" style="width:30px;height:11px"></i>','1':'<i class="fr" style="width:16px;height:16px"></i>'}[v]||'')});
+tg('red','暗红','星空暗红','显示',0,{ext:1,desc:'暗视觉保护 · 全界面红色调色板'});
+tg('nodim','防降亮','解除自动降亮','显示',1,{ext:1,desc:'录影 / 强光下保持屏幕亮度'});
+en('shut','快门音','电子快门音','系统',[[0,'关闭'],[1,'1 机械'],[2,'2 胶片'],[3,'3 未配置',true]],2,{ext:1,desc:'SD 卡加载 · 16 ms 同步 · 连拍抢占'});
+en('w5','Wi-Fi频段','Wi-Fi 频段','网络',[[0,'2.4 GHz'],[1,'5 GHz']],1,{ext:1,desc:'BCM4339 · 802.11ac 5 GHz 热点'});
+en('ch','5G信道','5 GHz 信道','网络',[[36,'CH 36 · 5.180 GHz'],[149,'CH 149 · 5.745 GHz']],149,{ext:1,desc:'非 DFS · 国内优先 149'});
+tg('pinch','回放缩放','回放双指缩放','回放',1,{ext:1,desc:'JPEG / RAW 双指捏合'});
+tg('touch','全触控','全界面触控','系统',1,{ext:1,desc:'菜单 · 快捷设置 · 回放双指捏合'});
+ac('wr','重启 Wi-Fi 服务','切换频段 / 信道后免关机生效','执行','Wi-Fi 服务已重载');
+ac('rs','重新扫描 SD 资产','动态盘符 · SHA-256 校验','扫描','SD 资产已重新扫描');
+R.bg={id:'bg',s:'守护',z:'启动守护 Boot-Guard',grp:'系统',type:'info',ext:true,desc:'SD 根目录放 DISABLE_MODS 空文件即跳过全部魔改',valText:'就绪'};
+ac('so','回到原厂菜单','自定义键 / 格式化等冷门项','打开','（示意）已切回索尼原厂菜单');
+
+Object.values(R).forEach(r=>{if(r.ext)r.grp='新功能'});
+const GO=['常用','新功能',...GRP,'其他'];
+const PICK=Object.values(R).filter(r=>r.type==='enum'||r.type==='toggle'||r.type==='ruler').map((r,i)=>[r,i])
+  .sort((a,b)=>GO.indexOf(a[0].grp)-GO.indexOf(b[0].grp)||(a[0].grp==='常用'?DATA.Q.indexOf(a[0].id)-DATA.Q.indexOf(b[0].id):a[1]-b[1])).map(x=>x[0].id);
+const optOf=id=>{const r=R[id];return r.opts.find(x=>String(x[0])===String(V[id]))};
+const val=id=>{const r=R[id];if(r.vf)return r.vf();if(r.type==='ruler')return String(V[id]);if(r.type==='info')return r.valText;if(r.type==='action')return '›';const o=optOf(id);return o?o[1]:'—'};
+const enabled=r=>r.opts.filter(o=>!o[2]);
+
+/* 新功能按位置融入原分类：[插在第 N 项之后, id] */
+const INS=[[[7,'raw14'],[12,'steps'],[12,'ssz'],[60,'lut']],[[32,'mask'],[44,'shut']],[[11,'w5'],[11,'ch'],[11,'wr']],[[11,'pinch']],[[3,'red'],[8,'nodim'],[12,'touch'],[46,'rs'],[46,'bg'],[46,'so']],[]];
+const LIST=CAT.map((g,ci)=>{const out=[];g.items.forEach((it,i)=>{const k=DATA.L[ci+'.'+i];out.push(k?{z:it.z,e:it.e,k}:{z:it.z,e:it.e});INS[ci].filter(x=>x[0]===i+1).forEach(x=>out.push({x:x[1]}))});return out});
+
+/* ============ 状态 ============ */
+const S={mode:'menu',view:'quick',zone:'items',d:'mix',q:['DriveMode','FocusMode','FocusArea','WhiteBalance','ISOSensitivity','MeteringMode','StlImageRecordFormat','SilentShutter','StillSteadyShot','CreativeStyle','lut','steps'],
+  qi:0,eb:0,edit:false,mv:false,mm:0,cat:0,li:0,ls:0,sp:0,x:null,pi:0,ps:0,pf:0,oi:0,os:0,msg:'',last:15};
+let msgTimer=0;
+function say(t){S.msg=t;clearTimeout(msgTimer);msgTimer=setTimeout(()=>{S.msg='';const m=$('#msg');if(m)m.textContent=''},2400)}
+function quick(id){const r=R[id];
+  if(r.type==='toggle')V[id]=V[id]?0:1;
+  else if(r.type==='enum'){const o=enabled(r),i=o.findIndex(x=>String(x[0])===String(V[id]));V[id]=o[(i+1)%o.length][0]}
+  else if(r.type==='ruler'){if(r.min===0){if(V[id]){S.last=V[id];V[id]=0}else V[id]=S.last||15}else{S.zone='dock';return}}
+  else if(r.type==='action'){say(r.say);return}
+  else return;
+  say(`${r.z} → ${val(id)}`)}
+function adj(id,d){const r=R[id];
+  if(r.type==='ruler')V[id]=clamp(V[id]+d,r.min,r.max);
+  else if(r.type==='toggle')V[id]=d>0?1:0;
+  else if(r.type==='enum'){const o=enabled(r);let i=o.findIndex(x=>String(x[0])===String(V[id]));V[id]=o[clamp(i+d,0,o.length-1)][0]}
+  else return;
+  say(`${r.z} → ${val(id)}`)}
+function setOpt(id,v){const o=R[id].opts.find(x=>String(x[0])===String(v));V[id]=o[0];say(`${R[id].z} → ${val(id)}`)}
+
+/* ============ 绘制 ============ */
+const IC={
+ q:'<svg viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8"/><rect x="16" y="4" width="8" height="8"/><rect x="4" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/></svg>',
+ c:'<svg viewBox="0 0 28 28"><path d="M3 11c6-6 16-6 22 0"/><path d="M7 15c4-4 10-4 14 0"/><rect x="12.5" y="19" width="3" height="3"/></svg>',
+ s:'<svg viewBox="0 0 28 28"><path d="M14 3l9 5v12l-9 5-9-5V8z"/><circle cx="14" cy="14" r="3.5"/></svg>',
+ play:'<svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="18"/><path d="M11 9.5v9l8-4.5z"/></svg>',
+ star:'<svg viewBox="0 0 28 28"><path d="M14 3.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L14 19.9 7.5 23.4l1.3-7.2L3.5 11.1l7.3-1z"/></svg>',
+ back:'<svg viewBox="0 0 28 28"><path d="M20 9H10a5 5 0 0 0 0 10h7"/><path d="M13 5L9 9l4 4"/></svg>'};
+const cam=n=>`<svg viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="17"/><circle cx="14" cy="15.5" r="6"/><path d="M9 7l1.5-3h7L19 7"/><path d="${n===1?'M13 14l1.3-1.2v6':'M12.5 12.9h3.2v2.6h-3.2v2.8h3.4'}"/></svg>`;
+const MM=[...CAT.map((g,i)=>({z:g.z,sub:LIST[i].length+' 项',ic:[cam(1),cam(2),IC.c,IC.play,IC.s,IC.star][i]||IC.s,go:()=>{S.view='list';S.cat=i;S.li=0;S.ls=0}})),
+ {z:'快捷设置',sub:'自定义 12 格',ic:IC.q,go:()=>{S.view='quick';S.zone='items';S.edit=false;S.mv=false}},
+ {z:'原厂菜单',sub:'兜底入口',ic:IC.back,go:()=>say('（示意）切回索尼原厂菜单')}];
+
+const topHtml=()=>`<div class="top"><div class="g"><b>ILCE-7RM3</b><span class="x">FW 3.10</span><span class="mod x"><i class="led on"></i>MOD</span></div>
+ <div class="g"><span>${V.w5?'5G·'+V.ch:'2.4G'}</span><span class="micro x">RAW ${V.raw14?14:12}</span><span>SD1 1,842</span>
+ <span class="bat"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>92%</span></div></div>`;
+function itemHints(){const id=S.q[S.qi];
+  if(S.mv)return [['◀▶▲▼','移位'],['●','完成']];
+  if(S.edit)return S.zone==='dock'?[['◀▶','选择'],['●','执行'],['▲','返回']]:[['◀▶▲▼','移动'],['●','设置'],['Fn','完成']];
+  if(S.zone==='dock')return [['◀▶','调节'],['▲','返回'],['MENU','返回']];
+  return [['◀▶▲▼','移动'],['●',id&&R[id].type==='action'?'执行':'切换'],['Fn','编辑'],['MENU','主菜单']]}
+function footHtml(){
+  const H=({quick:itemHints(),main:[['◀▶▲▼','移动'],['●','打开'],['MENU','取景']],list:[['▲▼','移动'],['●','打开'],['◀','返回'],['MENU','返回']],
+    stock:[['◀▶','选择'],['●','确定'],['MENU','返回']],ext:[['◀▶','调节'],['●','确定'],['MENU','返回']],opt:[['▲▼','移动'],['●','选定'],['◀','返回'],['MENU','返回']],pick:[['▲▼','移动'],['◀▶','换分组'],['●','选择'],['MENU','取消']]})[S.view];
+  return `<div class="foot"><div class="hints">${H.map(([k,t])=>`<span class="hint"><span class="key">${k}</span>${t}</span>`).join('')}</div><span class="msg" id="msg">${S.msg||''}</span></div>`}
+
+/* 调节器：分段 / 滚动条(>4 项) / 标尺 / 按钮 */
+function segHtml(id){const r=R[id];return `<div class="seg">${r.opts.map(([v,t,off])=>`<div class="sg${String(v)===String(V[id])?' on':''}${off?' off':''}"${off?'':` data-a="opt:${id}:${v}"`}>${r.glyph?r.glyph(v):''}${t}</div>`).join('')}</div>`}
+function stripHtml(id){const o=enabled(R[id]),i=Math.max(0,o.findIndex(x=>String(x[0])===String(V[id])));
+  return `<div class="strip"><div class="sx" data-a="strip:${id}:-1">${o[i-1]?'‹ '+o[i-1][1]:'—'}</div><div class="sx cur">${o[i][1]}</div><div class="sx" data-a="strip:${id}:1">${o[i+1]?o[i+1][1]+' ›':'—'}</div></div>`}
+function rulerHtml(id,W){const r=R[id],P=8,U=W-2*P,n=r.max-r.min,v=V[id],x=t=>P+(t-r.min)/n*U;let g=`<line x1="0" x2="${W}" y1="30.5" y2="30.5"/>`;
+  for(let t=r.min;t<=r.max;t++){const X=Math.round(x(t))+.5,mj=r.major(t);
+    g+=`<line class="${mj?'mj':''}" x1="${X}" x2="${X}" y1="${mj?16:22}" y2="30"/>`;
+    if(r.label(t)){const e=t===r.min?0:t===r.max?2:1;g+=`<text x="${[2,X,W-2][e]}" y="49" text-anchor="${['start','middle','end'][e]}">${r.fmt?r.fmt(t):(t>0&&r.min<0?'+':'')+t}</text>`}}
+  const px=Math.round(x(v))+.5;
+  return `<div class="rul"><div class="b" data-a="step:${id}:-1">−</div><div class="scl" data-id="${id}" data-w="${W}"><svg viewBox="0 0 ${W} 52" shape-rendering="crispEdges">${g}<path class="pt" d="M${px-6} 3H${px+6}L${px} 13Z"/><line class="pl" x1="${px}" x2="${px}" y1="13" y2="34"/></svg></div><div class="b" data-a="step:${id}:1">+</div></div>`}
+function instr(id){const r=R[id];
+  if(r.type==='ruler')return rulerHtml(id,472);
+  if(r.type==='action')return `<div class="seg one"><div class="sg on" data-a="run:${id}">${r.btn}</div></div>`;
+  if(r.type==='info')return `<div class="note"><i class="led on"></i>${r.valText}</div>`;
+  return r.opts.length>4?stripHtml(id):segHtml(id)}
+const btnSeg=(labels,act,cur)=>`<div class="seg">${labels.map((t,i)=>`<div class="sg${i===cur?' on':''}" data-a="${act}:${i}">${t}</div>`).join('')}</div>`;
+function dockWrap(desc,tag,ins,act){return `<div class="dock${act?' act':''}"><div class="dd"><span class="dsc">${desc}</span><span class="mi md">${tag}</span></div><div class="ins">${ins}${act?'<i class="fx"></i>':''}</div></div>`}
+
+/* 快捷设置 */
+function quickHtml(){const id=S.q[S.qi],r=id&&R[id];
+  const tiles=S.q.map((q,i)=>{const rr=q&&R[q],f=S.qi===i;
+    return `<div class="qt${f?' sel':''}${f&&S.zone==='items'?' act':''}${rr?'':' empty'}" data-a="qt:${i}"><span class="t">${rr?rr.s:'＋ 添加'}</span><span class="v">${rr?val(q):'空'}</span>${S.edit?`<span class="no">${String(i+1).padStart(2,'0')}</span>`:''}</div>`}).join('');
+  let dock;
+  if(S.edit)dock=dockWrap(r?`第 ${S.qi+1} 格 · ${r.z}`:`第 ${S.qi+1} 格 · 空`,S.mv?'MOVE':'EDIT',btnSeg(r?['更换设置','移动','清空']:['添加设置'],'qd',S.zone==='dock'?S.eb:-1),S.zone==='dock');
+  else if(!r)dock=dockWrap('这一格还没有设置','EMPTY',btnSeg(['添加设置'],'qd',0),S.zone==='dock');
+  else dock=dockWrap(r.desc,(S.zone==='dock'?'ADJUST':'SET')+(r.ext?' · EXT':''),instr(id),S.zone==='dock');
+  return topHtml()+`<div class="head hq"><h2>快捷设置</h2><span class="mi">${S.edit?'EDIT · 编辑中':'QUICK · 12 格'}</span></div>${S.edit?'':'<div class="eb mb" data-a="gomain">主菜单</div>'}<div class="eb${S.edit?' on':''}" data-a="eb">${S.edit?'完成':'编辑'}</div><div class="qg">${tiles}</div>`+dock+footHtml()}
+
+/* 主菜单 */
+const mainHtml=()=>topHtml()+`<div class="mm"><div class="head"><h2>菜单</h2><span class="mi">MAIN MENU</span></div><div class="mg">${MM.map((m,i)=>`<div class="mt${S.mm===i?' act':''}" data-a="mm:${i}">${m.ic}<span class="n">${m.z}</span><span class="c">${m.sub}</span></div>`).join('')}</div></div>`+footHtml();
+
+/* 分页列表（分类 / 选择设置） */
+const LV=5;
+function pagedHtml(h,rows,sel,ls){const n=rows.length,th=Math.max(4,Math.round(LV/n*100)),pos=n>LV?ls/(n-LV)*(100-th):0;
+  const body=rows.slice(ls,ls+LV).map((r,k)=>{const i=ls+k,f=i===sel;
+    return `<div class="row${f?' sel act':''}" data-a="${h.act}:${i}"><div class="l"><div class="lab">${r.z}</div><div class="desc">${r.e}</div></div><div class="val">${r.bd?'<span class="bd">EXT</span>':''}<span>${r.v}</span></div></div>`}).join('');
+  return topHtml()+`<div class="main lv"><div class="head"><h2>${h.title}</h2><div class="pg"><span class="mi micro">${h.micro}</span><span class="mi">${ls+1}–${Math.min(n,ls+LV)} / ${n}</span></div></div><div class="list five">${body}</div></div><div class="sbar"><span class="mi">${h.l}</span><div class="trk" data-a="${h.track}"><i style="left:${pos}%;width:${th}%"></i></div><span class="mi">${String(sel+1).padStart(2,'0')}</span></div>`+footHtml()}
+const catRows=()=>LIST[S.cat].map(r=>r.x?{z:R[r.x].z,e:R[r.x].desc,v:R[r.x].type==='action'?'›':val(r.x),bd:1,x:r.x}:{z:r.z,e:r.e,v:r.k?val(r.k):'›'});
+function listHtml(){const rows=catRows(),n=rows.length;S.li=clamp(S.li,0,n-1);if(S.li<S.ls)S.ls=S.li;if(S.li>=S.ls+LV)S.ls=S.li-LV+1;S.ls=clamp(S.ls,0,Math.max(0,n-LV));
+  const g=CAT[S.cat];return pagedHtml({title:g.z,micro:g.e.toUpperCase(),act:'ls',track:'lstrack',l:'MENU'},rows,S.li,S.ls)}
+function pickHtml(){const rows=PICK.map(id=>({z:R[id].z,e:(R[id].en?R[id].en+' · ':'')+R[id].grp,v:val(id),bd:R[id].ext})),n=rows.length;S.pi=clamp(S.pi,0,n-1);if(S.pi<S.ps)S.ps=S.pi;if(S.pi>=S.ps+LV)S.ps=S.pi-LV+1;S.ps=clamp(S.ps,0,Math.max(0,n-LV));
+  return pagedHtml({title:'选择设置',micro:'SLOT '+String(S.pf+1).padStart(2,'0')+` <span data-a="pgrp:1" style="display:inline-block;min-width:104px;height:46px;line-height:46px;text-align:center;border:1px solid rgba(255,255,255,.34)">${R[PICK[S.pi]].grp} ▸</span>`,act:'pk',track:'pktrack',l:'ALL'},rows,S.pi,S.ps)}
+
+/* 原厂页示意 / 扩展页 */
+/* 真实选项列表（原厂设置） */
+function optHtml(){const r=R[S.x],n=r.opts.length;S.oi=clamp(S.oi,0,n-1);if(S.oi<S.os)S.os=S.oi;if(S.oi>=S.os+LV)S.os=S.oi-LV+1;S.os=clamp(S.os,0,Math.max(0,n-LV));
+  const rows=r.opts.map((o,i)=>({z:o[1],e:r.oe[i]||'',v:String(o[0])===String(V[S.x])?'●':''}));
+  return pagedHtml({title:r.z,micro:(r.en||'').toUpperCase(),act:'op',track:'optrack',l:'OPT'},rows,S.oi,S.os)}
+function stockHtml(){const g=CAT[S.cat],it=LIST[S.cat][S.li],bars=[62,44,78].map((w,i)=>`<div class="wb${i===1?' on':''}"><b style="width:${w}%"></b><i></i></div>`).join('');
+  return topHtml()+`<div class="stp"><span class="mi">${g.z} › ${S.li+1} / ${LIST[S.cat].length}</span><h2>${it.z}</h2><div class="en">${it.e}</div><div class="wf">${bars}</div><div class="nt">原厂设置页（示意）· 选项和逻辑完全沿用原厂，只套用新配色与字体</div><div class="bts"><div class="bt${S.sp===0?' act':''}" data-a="stk:open">打开原厂页</div><div class="bt${S.sp===1?' act':''}" data-a="stk:back">返回列表</div></div></div>`+footHtml()}
+function extHtml(){const r=R[S.x],g=CAT[S.cat];
+  return topHtml()+`<div class="stp"><span class="mi">${g.z} › ${r.ext?'EXT':'设置'}</span><h2>${r.z}</h2><div class="en">${r.desc}</div><div class="big">${r.type==='action'||r.type==='info'?'':val(S.x)}</div></div>`+dockWrap('','ADJUST'+(r.ext?' · EXT':''),instr(S.x),true)+footHtml()}
+
+/* 取景 HUD */
+function hist(){let r='';for(let i=0;i<32;i++){const h=6+34*Math.exp(-(((i-9)/6)**2))+26*Math.exp(-(((i-21)/5)**2))+9*Math.exp(-(((i-29)/2.5)**2));r+=`<rect x="${1+i*4}" y="${62-Math.round(h)}" width="3" height="${Math.round(h)}"/>`}return r}
+function evScale(){let g='<line x1="0" x2="372" y1="14.5" y2="14.5"/>';
+  for(let k=-9;k<=9;k++){const X=Math.round(186+k*(172/9))+.5,mj=k%3===0;g+=`<line class="${mj?'mj':''}" x1="${X}" x2="${X}" y1="${mj?4:8}" y2="14"/>`;if(mj)g+=`<text x="${X}" y="32" text-anchor="middle">${k===0?'0':(k>0?'+':'−')+Math.abs(k/3)}</text>`}
+  const px=Math.round(186+0.9*(172/9)*1)+.5;return g+`<path class="pt" d="M${px-5} 0H${px+5}L${px} 8Z"/>`}
+const MASKS={'0':'关','2.39':'2.39:1','65':'65:24','1':'1:1'};
+function hudHtml(){const m=String(V.mask),mh=m==='2.39'?106:m==='65'?122:0,mw=m==='1'?80:0,lab=MASKS[m];
+  const masks=mh?`<div class="mk h t" style="height:${mh}px"><span class="mi">${lab} · 640×${480-2*mh}</span></div><div class="mk h b" style="height:${mh}px"></div>`:mw?`<div class="mk v l" style="width:${mw}px"></div><div class="mk v r" style="width:${mw}px"><span class="mi">${lab}</span></div>`:'';
+  const rg=mh?[[10,mh+6],[616,mh+6],[10,480-mh-20],[616,480-mh-20]]:mw?[[mw+6,10],[640-mw-20,10],[mw+6,456],[640-mw-20,456]]:[];
+  return `<div class="hv"><svg class="scene" viewBox="0 0 640 480"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2530"/><stop offset=".62" stop-color="#3a3f45"/><stop offset=".62" stop-color="#0c0e11"/><stop offset="1" stop-color="#050607"/></linearGradient></defs><rect width="640" height="480" fill="url(#sk)"/><path d="M0 300L90 236 160 282 250 214 340 290 430 232 520 292 640 246V300Z" fill="#12161b"/><rect x="236" y="196" width="168" height="112" fill="none" stroke="#6c7480" stroke-width="1" stroke-dasharray="3 4"/></svg>
+   ${masks}${rg.map(([x,y])=>`<i class="rg xi" style="left:${x}px;top:${y}px"></i>`).join('')}
+   <div class="chips"><span class="chip"><b>M</b></span><span class="chip">${val('FocusMode')}</span>${V.lut?`<span class="chip">LUT ${val('lut')}</span>`:''}${m!=='0'?`<span class="chip x">${MASKS[m]}</span>`:''}${V.shut?`<span class="chip x">SND ${V.shut}</span>`:''}${V.steps?`<span class="chip x">BKT ${V.steps}</span>`:''}</div>
+   <div class="menubtn" data-a="mode:quick"><i></i><i></i><i></i></div>
+   <div class="ev"><svg viewBox="0 0 372 34" shape-rendering="crispEdges">${evScale()}</svg></div>
+   <div class="xp"><div class="xv"><span class="mi u">Shutter</span><span class="n">1/250</span></div><div class="xv"><span class="mi u">Aperture</span><span class="n"><small>F</small>1.4</span></div><div class="xv"><span class="mi u">ISO</span><span class="n">${val('ISOSensitivity').replace(/^ISO\s*/,'')}</span></div><div class="xv"><span class="mi u">EV</span><span class="n">+0.3</span></div></div>
+   <div class="hg"><svg viewBox="0 0 134 62" shape-rendering="crispEdges">${hist()}</svg></div>
+   <div class="tr xi"><div>WB ${val('WhiteBalance')} · ${val('DriveMode')}</div><div>${V.raw14?'RAW 14-bit':'RAW 12-bit'} · SD1</div></div>
+   <div class="lvl xi"><svg viewBox="0 0 120 24" shape-rendering="crispEdges"><line x1="0" x2="48" y1="12.5" y2="12.5"/><line x1="72" x2="120" y1="12.5" y2="12.5"/><line class="z" x1="60.5" x2="60.5" y1="2" y2="22"/></svg></div></div>`}
+
+/* ============ 渲染 ============ */
+function render(){
+  scr.dataset.d=S.d;scr.classList.toggle('red',!!V.red);
+  scr.innerHTML=S.mode==='hud'?hudHtml():({quick:quickHtml,main:mainHtml,list:listHtml,stock:stockHtml,ext:extHtml,opt:optHtml,pick:pickHtml}[S.view])();
+  $$('#cgMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===(S.mode==='hud'?'hud':S.view==='main'?'main':'quick')));
+  $$('#cgDen button').forEach(b=>b.classList.toggle('on',b.dataset.d===S.d));
+  $$('#cgRed button').forEach(b=>b.classList.toggle('on',(b.dataset.r==='1')===!!V.red));
+}
+
+/* ============ 输入 ============ */
+function openMenu(){S.mode='menu';S.view='quick';S.zone='items';S.edit=false;S.mv=false}
+function openPick(){S.pf=S.qi;S.view='pick';const id=S.q[S.qi],i=PICK.indexOf(id);S.pi=i<0?0:i;S.ps=0}
+function editAct(i){if(!S.q[S.qi]){openPick();return}if(i===0)openPick();else if(i===1){S.mv=true;S.zone='items'}else{S.q[S.qi]=null;S.zone='items'}}
+function assign(){const id=PICK[S.pi],j=S.q.indexOf(id);if(j>=0&&j!==S.pf)S.q[j]=S.q[S.pf];S.q[S.pf]=id;S.view='quick';S.zone='items';say(`第 ${S.pf+1} 格 → ${R[id].z}`)}
+function kQuick(k){const q=S.q,c=S.qi%4,r=Math.floor(S.qi/4),id=q[S.qi];
+  if(S.mv){let t=S.qi;if(k==='ArrowRight'&&c<3)t++;else if(k==='ArrowLeft'&&c>0)t--;else if(k==='ArrowDown'&&r<2)t+=4;else if(k==='ArrowUp'&&r>0)t-=4;
+    if(t!==S.qi){[q[S.qi],q[t]]=[q[t],q[S.qi]];S.qi=t}else if(k==='Enter'||k==='Escape')S.mv=false;return}
+  if(S.zone==='dock'){
+    if(S.edit){if(k==='ArrowLeft')S.eb=Math.max(0,S.eb-1);else if(k==='ArrowRight')S.eb=Math.min(id?2:0,S.eb+1);else if(k==='Enter')editAct(S.eb);else if(k==='ArrowUp'||k==='Escape')S.zone='items';return}
+    if(!id){if(k==='Enter')openPick();else if(k==='ArrowUp'||k==='Escape')S.zone='items';return}
+    if(k==='ArrowLeft')adj(id,-1);else if(k==='ArrowRight')adj(id,1);else if(k==='ArrowUp'||k==='Escape'||k==='Enter')S.zone='items';return}
+  if(k==='ArrowRight'&&c<3)S.qi++;else if(k==='ArrowLeft'){if(c>0)S.qi--;else S.view='main'}
+  else if(k==='ArrowDown'){if(r<2)S.qi+=4;else{S.zone='dock';S.eb=0}}else if(k==='ArrowUp'&&r>0)S.qi-=4;
+  else if(k==='Enter'){if(S.edit){S.zone='dock';S.eb=0}else if(id)quick(id);else openPick()}
+  else if(k==='Escape'){if(S.edit)S.edit=false;else S.view='main'}}
+function kMain(k){const c=S.mm%4,r=Math.floor(S.mm/4);
+  if(k==='ArrowRight'&&c<3)S.mm++;else if(k==='ArrowLeft'){if(c>0)S.mm--;else S.view='quick'}else if(k==='ArrowDown'&&r<1)S.mm+=4;else if(k==='ArrowUp'&&r>0)S.mm-=4;
+  else if(k==='Enter')MM[S.mm].go();else if(k==='Escape')S.mode='hud'}
+function openRow(i){const r=LIST[S.cat][i];S.li=i;if(r.x){S.x=r.x;S.view='ext'}else if(r.k){S.x=r.k;S.view='opt';S.oi=Math.max(0,R[r.k].opts.findIndex(o=>String(o[0])===String(V[r.k])));S.os=0}else{S.view='stock';S.sp=0}}
+function jumpGrp(d){const gs=[...new Set(PICK.map(i=>R[i].grp))],j=clamp(gs.indexOf(R[PICK[S.pi]].grp)+d,0,gs.length-1);S.pi=PICK.findIndex(i=>R[i].grp===gs[j])}
+function pickOpt(i){const r=R[S.x];S.oi=i;V[S.x]=r.opts[i][0];say(`${r.z} → ${val(S.x)}`);S.view='list'}
+function key(k){
+  if(S.mode==='hud'){if(k==='Enter'||k==='Escape')openMenu();return}
+  if((k==='f'||k==='F')&&S.view==='quick'){S.edit=!S.edit;S.mv=false;S.zone='items';return}
+  const v=S.view;
+  if(v==='quick')return kQuick(k);
+  if(v==='main')return kMain(k);
+  if(v==='list'){const n=LIST[S.cat].length;
+    if(k==='ArrowDown')S.li=Math.min(n-1,S.li+1);else if(k==='ArrowUp')S.li=Math.max(0,S.li-1);
+    else if(k==='Enter'||k==='ArrowRight')openRow(S.li);else if(k==='ArrowLeft'||k==='Escape')S.view='main';return}
+  if(v==='stock'){if(k==='ArrowLeft')S.sp=0;else if(k==='ArrowRight')S.sp=1;
+    else if(k==='Enter'){if(S.sp===0)say('（示意）进入索尼原厂页：'+(LIST[S.cat][S.li].e||''));else S.view='list'}else if(k==='Escape')S.view='list';return}
+  if(v==='ext'){const r=R[S.x];
+    if(k==='ArrowLeft')adj(S.x,-1);else if(k==='ArrowRight')adj(S.x,1);
+    else if(k==='Enter'){if(r.type==='action')say(r.say);else S.view='list'}else if(k==='Escape'||k==='ArrowUp')S.view='list';return}
+  if(v==='opt'){const n=R[S.x].opts.length;if(k==='ArrowDown')S.oi=Math.min(n-1,S.oi+1);else if(k==='ArrowUp')S.oi=Math.max(0,S.oi-1);else if(k==='Enter')pickOpt(S.oi);else if(k==='Escape'||k==='ArrowLeft')S.view='list';return}
+  if(v==='pick'){if(k==='ArrowDown')S.pi=Math.min(PICK.length-1,S.pi+1);else if(k==='ArrowUp')S.pi=Math.max(0,S.pi-1);else if(k==='ArrowRight')jumpGrp(1);else if(k==='ArrowLeft')jumpGrp(-1);else if(k==='Enter')assign();else if(k==='Escape')S.view='quick'}}
+document.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape','f','F'].includes(e.key))return;e.preventDefault();key(e.key);render()});
+scr.addEventListener('wheel',e=>{e.preventDefault();if(S.mode==='hud')return;const d=e.deltaY>0?1:-1,v=S.view;
+  if(v==='quick'){if(e.shiftKey){const id=S.q[S.qi];if(id)adj(id,d)}else S.qi=clamp(S.qi+d,0,11)}
+  else if(v==='main')S.mm=clamp(S.mm+d,0,MM.length-1);
+  else if(v==='list')S.li=clamp(S.li+(e.shiftKey?5*d:d),0,LIST[S.cat].length-1);
+  else if(v==='pick')S.pi=clamp(S.pi+(e.shiftKey?5*d:d),0,PICK.length-1);
+  else if(v==='opt')S.oi=clamp(S.oi+(e.shiftKey?5*d:d),0,R[S.x].opts.length-1);
+  else if(v==='stock')S.sp=clamp(S.sp+d,0,1);
+  else if(v==='ext')adj(S.x,d);
+  render()},{passive:false});
+scr.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const [k,a,b]=el.dataset.a.split(':');
+  if(k==='qt'){S.qi=+a;S.zone='items';S.mv=false;const id=S.q[S.qi];if(!S.edit&&id&&R[id].type==='toggle')quick(id);else if(S.edit)S.eb=0}
+  else if(k==='gomain'){S.view='main'}
+  else if(k==='eb'){S.edit=!S.edit;S.mv=false;S.zone='items'}
+  else if(k==='qd'){S.zone='dock';S.eb=+a;editAct(+a)}
+  else if(k==='opt'){S.zone='dock';setOpt(a,b)}
+  else if(k==='strip'){S.zone='dock';adj(a,+b)}
+  else if(k==='step'){S.zone='dock';adj(a,+b)}
+  else if(k==='run'){say(R[a].say)}
+  else if(k==='mm'){S.mm=+a;MM[S.mm].go()}
+  else if(k==='ls'){openRow(+a)}
+  else if(k==='lstrack'||k==='pktrack'||k==='optrack'){const r=el.getBoundingClientRect(),f=clamp((e.clientX-r.left)/r.width,0,1);if(k==='lstrack'){const n=LIST[S.cat].length;S.li=clamp(Math.round(f*(n-1)),0,n-1)}else if(k==='optrack'){S.oi=clamp(Math.round(f*(R[S.x].opts.length-1)),0,R[S.x].opts.length-1)}else S.pi=clamp(Math.round(f*(PICK.length-1)),0,PICK.length-1)}
+  else if(k==='pk'){S.pi=+a;assign()}
+  else if(k==='op'){pickOpt(+a)}
+  else if(k==='pgrp'){jumpGrp(+a)}
+  else if(k==='stk'){if(a==='open')say('（示意）进入索尼原厂页：'+(LIST[S.cat][S.li].e||''));else S.view='list'}
+  else if(k==='mode'){if(a==='quick')openMenu();else S.mode=a}
+  render()});
+let drag=null;
+function rulSet(e){const sc=$('.rul .scl',scr);if(!sc||!drag)return;const r=R[drag],b=sc.getBoundingClientRect(),W=+sc.dataset.w,P=8;
+  const f=clamp((e.clientX-b.left)/b.width,0,1),v=clamp(Math.round(r.min+((f*W-P)/(W-2*P))*(r.max-r.min)),r.min,r.max);
+  if(v!==V[drag]){V[drag]=v;S.zone='dock';say(`${r.z} → ${val(drag)}`);render()}}
+scr.addEventListener('pointerdown',e=>{const sc=e.target.closest('.rul .scl');if(!sc)return;drag=sc.dataset.id;rulSet(e)});
+document.addEventListener('pointermove',e=>{if(drag)rulSet(e)});
+document.addEventListener('pointerup',()=>{drag=null});
+/* 触控滑动：快捷设置向左滑 → 主菜单；主菜单向右滑 → 快捷设置；其余视图向右滑 = 返回 */
+let sw=null;
+scr.addEventListener('pointerdown',e=>{sw={x:e.clientX,y:e.clientY}});
+scr.addEventListener('pointerup',e=>{if(!sw||drag||S.mode==='hud'){sw=null;return}const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;const v=S.view;
+  if(v==='quick'){if(dx<0&&!S.edit)S.view='main'}else if(v==='main'){if(dx>0)S.view='quick'}
+  else if(dx>0){S.view=v==='pick'?'quick':v==='list'?'main':'list'}
+  render()});
+
+/* ============ 页面外壳 ============ */
+$('#cgMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;if(m==='hud')S.mode='hud';else{openMenu();if(m==='main')S.view='main'}render()});
+$('#cgDen').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.d=b.dataset.d;render()}});
+$('#cgRed').addEventListener('click',e=>{const b=e.target.closest('button');if(b){V.red=b.dataset.r==='1'?1:0;render()}});
+function zoom(z){$('#device').style.setProperty('--z',z);$$('#cgZoom button').forEach(b=>b.classList.toggle('on',b.dataset.z==String(z)))}
+$('#cgZoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+$('#sw').innerHTML=[['#000000','屏幕黑'],['#F3F2EF','文字 1'],['#ABAAA6','文字 2'],['#7E7D79','文字 3 / 装饰'],['#FF6A1F','光标/选中（唯一用途）'],['#FF3B2A','暗红强调'],['rgba(255,255,255,.15)','发丝线'],['rgba(255,255,255,.34)','强线 / 刻度']]
+  .map(([c,t])=>`<div><i style="background:${c}"></i><span>${c.startsWith('rgba')?'1px 线':c} · ${t}</span></div>`).join('');
+
+/* 启动：#v=quick|main|list|stock|ext|pick &qi= &e=1 &z=dock &c= &l= &x= &pi= &mm= &d= &r=1 &k= &shot=1 &audit=1 */
+const H=new URLSearchParams(location.hash.slice(1));
+if(H.has('v'))S.view=H.get('v');
+if(H.has('qi'))S.qi=clamp(+H.get('qi'),0,11);
+if(H.get('e')==='1')S.edit=true;
+if(H.has('z'))S.zone=H.get('z');
+if(H.has('c'))S.cat=clamp(+H.get('c'),0,CAT.length-1);
+if(H.has('l'))S.li=clamp(+H.get('l'),0,LIST[S.cat].length-1);
+if(H.has('x'))S.x=H.get('x');
+if(H.has('oi'))S.oi=Math.max(0,+H.get('oi'));
+if(H.has('pi'))S.pi=clamp(+H.get('pi'),0,PICK.length-1);
+if(H.has('mm'))S.mm=clamp(+H.get('mm'),0,7);
+if(H.has('d'))S.d=H.get('d');
+if(H.has('m'))S.mode=H.get('m');
+if(H.get('r')==='1')V.red=1;
+if(H.has('k'))V.mask=H.get('k');
+if(H.get('shot')==='1')document.body.classList.add('shot');
+zoom(+(H.get('zoom')||1));
+render();
+
+/* 自检（#audit=1：把结果写进页面，供无头浏览器读取） */
+function lum(c){const m=c.match(/\w\w/g).map(h=>parseInt(h,16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*m[0]+.7152*m[1]+.0722*m[2]}
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+function audit(){const out={fonts:{},small:[],hits:[],contrast:{}},keep=JSON.parse(JSON.stringify(S));
+  const st=[{mode:'menu',view:'quick',zone:'items',d:'mix'},{mode:'menu',view:'quick',zone:'dock',d:'mix'},{mode:'menu',view:'quick',zone:'dock',edit:true,d:'mix'},{mode:'menu',view:'quick',d:'inst'},{mode:'menu',view:'main',d:'mix'},
+   {mode:'menu',view:'list',cat:0,li:7,d:'mix'},{mode:'menu',view:'list',cat:0,li:7,d:'inst'},{mode:'menu',view:'ext',x:'lut',d:'mix'},{mode:'menu',view:'ext',x:'steps',d:'mix'},{mode:'menu',view:'pick',d:'mix'},{mode:'menu',view:'stock',cat:0,li:2,d:'mix'},{mode:'menu',view:'opt',x:'FocusArea',oi:3,d:'mix'},{mode:'menu',view:'opt',x:'ISOSensitivity',oi:9,d:'inst'},{mode:'hud',d:'mix'},{mode:'hud',d:'inst'}];
+  for(const s of st){Object.assign(S,{edit:false,mv:false,zone:'items',qi:0},s);render();
+    $$('*',scr).forEach(el=>{if(!el.getClientRects().length)return;
+      if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){const fs=parseFloat(getComputedStyle(el).fontSize);out.fonts[fs]=(out.fonts[fs]||0)+1;if(fs<16)out.small.push(`${s.view||s.mode}/${s.d}: "${el.textContent.trim().slice(0,14)}" ${fs}px`)}
+      if(el.dataset&&el.dataset.a){const r=el.getBoundingClientRect();if(r.width<46||r.height<46)out.hits.push(`${s.view||s.mode}/${s.d}: ${el.dataset.a} ${Math.round(r.width)}x${Math.round(r.height)}`)}})}
+  Object.assign(S,keep);render();
+  [['#F3F2EF','#000000','文字1/黑'],['#ABAAA6','#000000','文字2/黑'],['#7E7D79','#000000','文字3/黑'],['#FF6A1F','#000000','强调/黑'],['#000000','#FF6A1F','黑字/橙块'],['#E8645A','#000000','暗红文字2/黑'],['#CC5046','#000000','暗红文字3/黑']].forEach(([a,b,n])=>out.contrast[n]=cr(a,b));
+  return out}
+window.audit=audit;
+if(H.get('audit')==='1'){const p=document.createElement('pre');p.id='audit';p.textContent=JSON.stringify(audit());document.body.appendChild(p)}
+})();
+</script>
+</body>
+</html>

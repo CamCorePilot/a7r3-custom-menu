@@ -1,0 +1,1 @@
+USB\VID_054C&PID_0BFF is now using WinUSB (driver package oem63.inf).

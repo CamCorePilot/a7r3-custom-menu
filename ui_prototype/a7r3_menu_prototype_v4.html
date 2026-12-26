@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>α7R III 菜单原型 v4 · 整套替换 · 640×480</title>
+<style>
+:root{
+  --k0:#000; --ln:rgba(255,255,255,.15); --ln2:rgba(255,255,255,.34);
+  --t1:#F3F2EF; --t2:#ABAAA6; --t3:#7E7D79; --ac:#FF6A1F;
+  --ui:"Noto Sans SC","Microsoft YaHei UI","Yu Gothic UI",system-ui,sans-serif;
+  --num:"Bahnschrift","Segoe UI Variable Display","Noto Sans SC",system-ui,sans-serif;
+}
+.screen.red{ --t1:#FF7A6C; --t2:#E8645A; --t3:#CC5046; --ac:#FF3B2A; --ln:rgba(255,80,60,.20); --ln2:rgba(255,80,60,.44); }
+
+/* ===== 页面外壳 ===== */
+*{box-sizing:border-box}
+html,body{margin:0;background:#070707;color:#cfcfcc;font-family:var(--ui)}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 16px 56px}
+.chrome{width:min(100%,900px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.chrome .ttl b{color:#fff;font-weight:500;font-size:16px}
+.chrome .ttl span{color:#8f8f8b;font-size:13px;margin-left:10px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+.cg{display:flex;border:1px solid #333}
+.cg button{all:unset;cursor:pointer;padding:5px 11px;font-size:13px;color:#9a9a96;border-left:1px solid #2a2a2a}
+.cg button:first-child{border-left:0}
+.cg button.on{background:#e9e8e4;color:#000}
+.stage{display:flex;flex-direction:column;align-items:center}
+.device{zoom:var(--z,1)}
+.device .bezel{padding:14px;background:#0d0d0e;border:1px solid #1d1d1f}
+.legend,.spec{width:min(100%,900px);font-size:13px;line-height:1.65;color:#9d9d99}
+.legend h3,.spec h3{margin:0 0 8px;font-size:13px;font-weight:500;color:#e9e8e4;letter-spacing:.04em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.legend p,.spec p{margin:0 0 4px}
+.k{display:inline-block;padding:0 5px;border:1px solid #3a3a3a;font-family:var(--num);font-size:12px;color:#e9e8e4}
+.spec{border-top:1px solid #222;padding-top:18px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.sw div{width:104px}
+.sw i{display:block;height:30px;border:1px solid #333}
+.sw span{display:block;font-size:12px;color:#8f8f8b;margin-top:3px}
+table.sp{border-collapse:collapse;width:100%;margin:4px 0 14px}
+table.sp td,table.sp th{border-bottom:1px solid #222;padding:4px 8px 4px 0;text-align:left;font-weight:400;font-size:12.5px;vertical-align:top}
+table.sp th{color:#e9e8e4;white-space:nowrap}
+body.shot{padding:0;gap:0;background:#000}
+body.shot .chrome,body.shot .legend,body.shot .spec{display:none}
+body.shot .device{zoom:1!important}
+body.shot .device .bezel{padding:0;border:0;background:none}
+
+/* ===== 相机屏幕 640×480 ===== */
+.screen{position:relative;width:640px;height:480px;overflow:hidden;background:var(--k0);color:var(--t1);
+  font:400 18px/1.2 var(--ui);user-select:none;-webkit-user-select:none;cursor:default}
+.screen *{box-sizing:border-box;margin:0;padding:0}
+.screen svg{display:block}
+.mi{font-family:var(--num);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+.fx{position:absolute;inset:-1px;pointer-events:none;--c:var(--ac);--l:14px;--w:2px;background-repeat:no-repeat;
+  background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+   linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));
+  background-position:left top,left top,right top,right top,left bottom,left bottom,right bottom,right bottom;
+  background-size:var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l)}
+.led{display:inline-block;width:10px;height:10px;border:1px solid var(--t3);flex:none}
+.led.on{background:var(--t1);border-color:var(--t1)}
+
+.top{position:absolute;left:0;top:0;width:640px;height:40px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top .g{display:flex;align-items:center;gap:14px;font-family:var(--num);font-size:17px;color:var(--t2);white-space:nowrap}
+.top b{font-weight:500;color:var(--t1);letter-spacing:.04em}
+.top .mod{display:flex;align-items:center;gap:6px}
+.bat{display:inline-flex;gap:2px}.bat i{width:6px;height:13px;border:1px solid var(--t2)}.bat i.on{background:var(--t1);border-color:var(--t1)}
+
+.head{height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--ln)}
+.head h2{font-weight:300;font-size:30px;line-height:1;letter-spacing:.03em}
+.head .pg{display:flex;align-items:center;gap:12px;padding-bottom:3px}
+.head.hq{position:absolute;left:24px;top:40px;width:592px}
+.head.hq .mi{margin:0 240px 3px 0}
+.eb{position:absolute;right:24px;top:44px;width:104px;height:46px;border:1px solid var(--ln2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.eb.on{background:var(--t1);color:#000;font-weight:500}
+.eb.mb{right:136px}
+
+/* 快捷设置：4×3 发丝格 */
+.qg{position:absolute;left:24px;top:92px;width:592px;height:240px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,80px)}
+.qt{position:relative;padding:11px 12px 8px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);cursor:pointer;min-width:0}
+.qt:nth-child(4n){border-right:0}.qt:nth-child(n+9){border-bottom:0}
+.qt .t{font-size:17px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt .v{font-size:23px;line-height:1.1;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt .no{position:absolute;right:8px;top:6px;font-family:var(--num);font-size:16px;color:var(--t3)}
+.qt.empty .v{color:var(--t3)}
+.qt.sel::after{content:"";position:absolute;inset:0;border:1px solid var(--ac);pointer-events:none}
+.qt.act{background:var(--ac);color:#000}.qt.act .t,.qt.act .v,.qt.act .no{color:#000}
+
+/* 底部调节坞 */
+.dock{position:absolute;left:24px;top:332px;width:592px;height:112px;border-top:1px solid var(--ln2);padding-top:10px}
+.dock .dd{height:22px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--t2)}
+.dock .dsc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:480px}
+.dock .ins{position:relative;margin-top:8px;height:52px}
+.seg{display:flex;height:52px;border:1px solid var(--ln2)}
+.sg{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;color:var(--t2);border-left:1px solid var(--ln);cursor:pointer;white-space:nowrap}
+.sg:first-child{border-left:0}
+.sg.on{color:var(--t1);font-weight:500;box-shadow:inset 0 0 0 2px var(--t1)}
+.dock.act .sg.on{background:var(--ac);color:#000;box-shadow:none}
+.sg.off{color:var(--t3);cursor:default}
+.seg.one{width:200px}
+.fr{display:inline-block;border:1.5px solid currentColor;flex:none}
+.strip{display:flex;height:52px;border:1px solid var(--ln2)}
+.sx{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--t2);cursor:pointer;white-space:nowrap;border-left:1px solid var(--ln)}
+.sx:first-child{border-left:0}
+.sx.cur{flex:1.3;color:var(--t1);font-weight:500;box-shadow:inset 0 0 0 2px var(--t1);cursor:default}
+.dock.act .sx.cur{background:var(--ac);color:#000;box-shadow:none}
+.note{height:52px;display:flex;align-items:center;gap:10px;font-size:20px;color:var(--t1)}
+.rul{display:flex;gap:8px;height:52px}
+.rul .b{width:52px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);font-family:var(--num);font-size:28px;color:var(--t1);cursor:pointer}
+.rul .scl{flex:1;min-width:0;cursor:ew-resize;touch-action:none}
+.rul svg{width:100%;height:52px}
+.rul line{stroke:var(--ln2);stroke-width:1}.rul line.mj{stroke:var(--t2)}
+.rul text{fill:var(--t3);font:16px var(--num)}
+.rul .pt{fill:var(--t1)}.rul .pl{stroke:var(--t1);stroke-width:2}
+.dock.act .rul .pt{fill:var(--ac)}.dock.act .rul .pl{stroke:var(--ac)}
+
+/* 主菜单：图标网格 */
+.mm{position:absolute;left:24px;top:40px;width:592px;height:404px}
+.mg{display:grid;grid-template-columns:repeat(4,148px);grid-template-rows:repeat(2,162px);margin-top:12px}
+.mt{margin:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--t1);cursor:pointer}
+.mt svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.mt .n{font-size:22px;line-height:1.15}
+.mt .c{font-family:var(--num);font-size:16px;letter-spacing:.06em;color:var(--t3)}
+.mt.act{background:var(--ac);color:#000}.mt.act .c{color:#000}
+
+/* 分页列表（分类 / 选择设置） */
+.main.lv{position:absolute;left:0;top:40px;width:640px;height:352px;padding:0 24px}
+.list.five{height:300px}
+.row{position:relative;height:60px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ln);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .l{min-width:0}
+.row .lab{font-size:24px;line-height:1.15;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:430px}
+.row .desc{display:none;font-size:18px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:430px;margin-top:1px}
+.row .val{display:flex;align-items:center;gap:10px;height:100%;min-width:64px;justify-content:flex-end;padding-left:16px;font-family:var(--num);font-size:22px;color:var(--t1);white-space:nowrap}
+.bd{font-family:var(--num);font-size:16px;letter-spacing:.08em;border:1px solid var(--ln2);padding:0 5px;color:var(--t2)}
+.row.act{background:var(--ac);color:#000}.row.act .lab,.row.act .val,.row.act .desc{color:#000}.row.act .bd{border-color:#000;color:#000}
+.sbar{position:absolute;left:24px;top:392px;width:592px;height:52px;display:flex;align-items:center;gap:16px}
+.trk{flex:1;position:relative;height:48px;cursor:pointer}
+.trk::before{content:"";position:absolute;left:0;right:0;top:23px;height:2px;background:var(--ln2)}
+.trk i{position:absolute;top:20px;height:8px;background:var(--t1)}
+
+/* 原厂页示意 / 扩展页 */
+.stp{position:absolute;left:24px;top:52px;width:592px}
+.stp h2{font-weight:300;font-size:30px;line-height:1.1;margin-top:6px}
+.stp .en{font-size:18px;color:var(--t2);margin-top:4px;font-family:var(--num)}
+.stp .big{font:300 56px/1.1 var(--num);margin-top:22px;color:var(--t1)}
+.wf{margin-top:14px;border-top:1px solid var(--ln)}
+.wb{height:44px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.wb b{display:block;height:8px;background:var(--ln2)}
+.wb i{display:block;width:12px;height:12px;border:1px solid var(--t3)}
+.wb.on{box-shadow:inset 0 0 0 2px var(--t1)}.wb.on i{background:var(--t1);border-color:var(--t1)}
+.stp .nt{margin-top:12px;font-size:18px;color:var(--t2)}
+.bts{display:flex;gap:16px;margin-top:18px}
+.bt{width:200px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);font-size:22px;cursor:pointer}
+.bt.act{background:var(--ac);color:#000;border-color:var(--ac)}
+
+/* 底栏 */
+.foot{position:absolute;left:0;top:444px;width:640px;height:36px;border-top:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:17px;color:var(--t2)}
+.hints{display:flex;gap:14px;align-items:center}
+.hint{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.key{display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:22px;padding:0 5px;border:1px solid var(--ln2);font-family:var(--num);font-size:16px;color:var(--t1)}
+.msg{font-family:var(--num);color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+
+/* 信息密度 */
+.screen[data-d="calm"] .micro,.screen[data-d="calm"] .top .x,.screen[data-d="calm"] .mt .c,.screen[data-d="calm"] .bd,.screen[data-d="calm"] .qt .no{display:none}
+.screen[data-d="inst"] .row .desc{display:block}
+.screen[data-d="inst"] .row .lab{max-width:430px}
+
+/* ===== 取景 HUD（概念预览） ===== */
+.hv{position:absolute;inset:0}
+.hv .scene{position:absolute;inset:0;width:640px;height:480px}
+.screen.red .scene{filter:grayscale(1) sepia(1) hue-rotate(-45deg) saturate(5) brightness(.75)}
+.mk{position:absolute;background:rgba(0,0,0,.78)}
+.mk.h{left:0;right:0}.mk.t{top:0;border-bottom:1px solid var(--ln2)}.mk.b{bottom:0;border-top:1px solid var(--ln2)}
+.mk.v{top:0;bottom:0}.mk.l{left:0;border-right:1px solid var(--ln2)}.mk.r{right:0;border-left:1px solid var(--ln2)}
+.mk .mi{position:absolute;left:12px;bottom:6px;color:var(--t2)}
+.mk.v .mi{left:auto;right:8px;top:8px;bottom:auto}
+.chips{position:absolute;left:16px;top:12px;display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 10px;border:1px solid var(--ln2);background:rgba(0,0,0,.55);font-family:var(--num);font-size:17px;color:var(--t1);white-space:nowrap}
+.chip b{font-weight:500;background:var(--t1);color:#000;margin:0 -10px;padding:0 10px;height:100%;display:inline-flex;align-items:center}
+.menubtn{position:absolute;right:16px;top:8px;width:52px;height:52px;border:1px solid var(--ln2);background:rgba(0,0,0,.55);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menubtn i{display:block;width:22px;height:2px;background:var(--t1)}
+.xp{position:absolute;left:24px;bottom:20px;display:flex;gap:30px;align-items:flex-end}
+.xv .u{display:block;margin-bottom:2px}
+.xv .n{font:300 44px/1 var(--num);color:var(--t1);letter-spacing:.01em}
+.xv .n small{font-size:26px;font-weight:400;color:var(--t2)}
+.ev{position:absolute;left:24px;bottom:84px;width:372px;height:34px}
+.ev svg{width:372px;height:34px}.ev line{stroke:var(--ln2);stroke-width:1}.ev line.mj{stroke:var(--t1)}
+.ev text{fill:var(--t2);font:16px var(--num)}.ev .pt{fill:var(--t1)}
+.hg{position:absolute;right:20px;bottom:22px;width:136px;height:64px;border:1px solid var(--ln2);background:rgba(0,0,0,.55)}
+.hg svg{width:134px;height:62px}.hg rect{fill:var(--t2)}
+.tr{position:absolute;right:20px;bottom:96px;text-align:right;font-family:var(--num);font-size:17px;color:var(--t2);line-height:1.35}
+.lvl{position:absolute;left:260px;top:228px;width:120px;height:24px}
+.lvl svg{width:120px;height:24px}.lvl line{stroke:var(--t1);stroke-width:1.5}.lvl .z{stroke:var(--t1);stroke-width:3}
+.rg{position:absolute;width:14px;height:14px}
+.rg::before,.rg::after{content:"";position:absolute;background:var(--t2)}
+.rg::before{left:6px;top:0;width:1px;height:14px}.rg::after{top:6px;left:0;height:1px;width:14px}
+.screen[data-d="calm"] .hv .x,.screen:not([data-d="inst"]) .hv .xi{display:none}
+.screen[data-d="calm"] .ev,.screen[data-d="calm"] .hg{display:none}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="ttl"><b>α7R III 菜单原型 v4</b><span>整套替换 · 新功能融入原菜单 · 12 格可自定义快捷设置 · 严格 640×480 · <a href="a7r3_menu_prototype_v3.html" style="color:#8f8f8b">v3</a></span></div>
+  <div class="ctl">
+    <div class="cg" id="cgMode"><button data-m="quick">快捷设置</button><button data-m="main">主菜单</button><button data-m="hud">取景 HUD</button></div>
+    <div class="cg" id="cgDen"><button data-d="calm">静谧</button><button data-d="mix">均衡</button><button data-d="inst">仪表</button></div>
+    <div class="cg" id="cgRed"><button data-r="0">常规</button><button data-r="1">暗红</button></div>
+    <div class="cg" id="cgZoom"><button data-z="1">1×</button><button data-z="1.5">1.5×</button><button data-z="2">2×</button></div>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="device" id="device"><div class="bezel"><div class="screen" id="screen" data-d="mix"></div></div></div>
+</div>
+
+<section class="legend">
+  <h3>操作映射（提案，可改）· 键盘模拟：方向键 / Enter＝● / Esc＝MENU / F＝Fn / 滚轮＝后拨轮 / Shift＋滚轮＝前拨轮</h3>
+  <div class="cols">
+    <div><p><b style="color:#e9e8e4">结构</b></p>
+      <p>取景 → <span class="k">MENU</span> 快捷设置（12 格，常用摄影设置，可自定义）→ 主菜单（图标网格）：<span class="k">MENU</span>，或最左一列按 <span class="k">◀</span>，或点右上“主菜单”，或向左滑；主菜单里最左一列按 <span class="k">◀</span> / 向右滑回到快捷设置→ 分类列表 → 设置页。新功能带 <span class="k">EXT</span> 标记，按功能位置融入原有分类，没有单独的“魔改区”。</p></div>
+    <div><p><b style="color:#e9e8e4">快捷设置</b></p>
+      <p><span class="k">↑↓←→</span> 移动；<span class="k">●</span> 切换（开关/循环）；在最后一行按 <span class="k">↓</span> 进入底部调节条（<span class="k">←→</span> 调节）。<span class="k">Fn</span> 或右上“编辑”进入自定义：<span class="k">●</span> 选格 → 更换设置 / 移动 / 清空；更换时从全部设置里选。</p></div>
+    <div><p><b style="color:#e9e8e4">触控 / 拨轮</b></p>
+      <p>触控：点磁贴聚焦（开关直接切换），点底部选项直接设值，拖动标尺。拨轮：后拨轮移动焦点（列表翻页用前拨轮），前拨轮调节当前项。</p></div>
+  </div>
+</section>
+
+<section class="spec">
+  <h3>设计规范 · 数据说明</h3>
+  <div class="sw" id="sw"></div>
+  <table class="sp">
+    <tr><th>快捷设置</th><td>12 格（4×3），格 148×80，标题 17 / 数值 23；默认放常用摄影设置（驱动、对焦模式/区域、白平衡、ISO、测光、文件格式、静音拍摄、防抖、创意风格）加 2 项新功能（硬件 LUT、景深合成），可自定义；候选池 = 全部可调设置。</td></tr>
+    <tr><th>融合方式</th><td>16 个新功能按功能位置插入原分类：长曝 14-bit RAW（长时曝光降噪后）、景深合成（包围设置后）、硬件 LUT（创意风格后）、取景遮幅线（网格线后）、电子快门音（音频信号后）、Wi-Fi 频段/信道（Wi-Fi 设置后）、回放缩放（放大设置后）、暗红/防降亮/全触控（设置页对应位置）、SD 资产/守护/回原厂（设置页末尾）。</td></tr>
+    <tr><th>字号 / 热区</th><td>任何文字 ≥ 16 px，功能文字 ≥ 17；热区一律 ≥ 46 px（行 60、格 80、按钮 46–52）。</td></tr>
+    <tr><th>数据来源</th><td>原厂条目（206 项）来自官方说明书目录；快捷设置里的原厂项（驱动、对焦、白平衡等）目前是<b>示意值</b>——真机上读写这些设置的方式还没验证（S1）；EXT 项的值是我们自己的设置，可以直接读写。</td></tr>
+    <tr><th>状态</th><td>聚焦＝整块橙色；记忆焦点＝橙色细框；调节中＝调节条当前项整块橙色；当前值＝白色描边；开＝白色实心方块；橙色只表示光标与选中。</td></tr>
+    <tr><th>绘制原语</th><td>矩形填充 · 1 px 线 · 文字（机内字体）· 单色字形蒙版 · 大号数字用自制位图字库；圆角 0、无阴影、无渐变、无模糊、无动画。</td></tr>
+  </table>
+</section>
+
+<script id="cat" type="application/json">[{"e":"Camera Settings1","z":"拍摄设置1","items":[{"e":"File Format (still image)","z":"文件格式（静止影像）","t":"TP0001667676"},{"e":"RAW File Type (still image)","z":"RAW文件类型（静止影像）","t":"TP0001661967"},{"e":"JPEG Quality (still image)","z":"JPEG影像质量（静止影像）","t":"TP0001667677"},{"e":"JPEG Image Size (still image)","z":"JPEG影像尺寸（静止影像）","t":"TP0001667675"},{"e":"Aspect Ratio (still image)","z":"纵横比（静止影像）","t":"TP0001653121"},{"e":"APS-C/Super 35mm","z":"APS-C/Super 35mm","t":"TP0001629736"},{"e":"Long Exposure NR (still image)","z":"长时曝光降噪（静止影像）","t":"TP0001629724"},{"e":"High ISO NR (still image)","z":"高ISO降噪（静止影像）","t":"TP0001653164"},{"e":"Color Space (still image)","z":"色彩空间（静止影像）","t":"TP0001629727"},{"e":"Lens Comp.","z":"镜头补偿","t":"TP0001667697"},{"e":"Drive Mode","z":"拍摄模式","t":"TP0001653138"},{"e":"Bracket Settings","z":"阶段曝光设置","t":"TP0001653143"},{"e":"Shooting still images with a higher resolution (Px. Shift Multi Shoot.)","z":"拍摄更高分辨率的静止影像（像素转换多重拍摄）","t":"TP0001667682"},{"e":"Recall (Camera Settings1/Camera Settings2)","z":"调出（拍摄设置1/拍摄设置2）","t":"TP0001629634"},{"e":"Memory (Camera Settings1/Camera Settings2)","z":"存储（拍摄设置1/拍摄设置2）","t":"TP0001629705"},{"e":"Select Media (Memory recall)","z":"选择媒体（调出存储）","t":"TP0001667686"},{"e":"Registering shooting settings to a custom key (Reg Cust Shoot Set)","z":"将拍摄设置注册到自定义键（注册自定义拍摄设置）","t":"TP0001666494"},{"e":"Intvl. Shoot. Func.","z":"间隔拍摄功能","t":"TP0002287116"},{"e":"Focus Mode","z":"对焦模式","t":"TP0001661940"},{"e":"Priority Set in AF-S","z":"AF-S优先级设置","t":"TP0001653133"},{"e":"Priority Set in AF-C","z":"AF-C优先级设置","t":"TP0001653134"},{"e":"Focus Area","z":"对焦区域","t":"TP0001653124"},{"e":"Focus Settings","z":"对焦设置","t":"TP0001629664"},{"e":"Adjusting the focus area settings to the camera’s orientation (horizontal/vertical) (Swt. V/H AF Area)","z":"根据相机朝向（水平/垂直）调整对焦区域设置（换垂直和水平AF区）","t":"TP0001666483"},{"e":"AF Illuminator (still image)","z":"AF辅助照明（静止影像）","t":"TP0001653129"},{"e":"Center Lock-on AF","z":"中央锁定AF","t":"TP0001653126"},{"e":"Face/Eye AF Set.","z":"人脸/眼部AF设置","t":"TP0001667680"},{"e":"AF Track Sens (still image)","z":"AF跟踪灵敏度（静止影像）","t":"TP0001661956"},{"e":"AF System (still image)","z":"AF系统（静止影像）","t":"TP0001662005"},{"e":"Aperture Drive in AF (still image)","z":"AF光圈驱动（静止影像）","t":"TP0001979556"},{"e":"AF w/ shutter (still image)","z":"半按快门AF（静止影像）","t":"TP0001629667"},{"e":"Pre-AF (still image)","z":"预先AF（静止影像）","t":"TP0001653128"},{"e":"Eye-Start AF (still image)","z":"Eye-Start AF（静止影像）","t":"TP0001629731"},{"e":"Registering the current focus area (AF Area Regist.) (still image)","z":"注册当前的对焦区域（AF区域注册功能）（静止影像）","t":"TP0001666484"},{"e":"Deleting a registered AF Area (Del. Reg. AF Area)","z":"删除所注册的自动对焦区域（删除注册的AF区域）","t":"TP0001666485"},{"e":"AF Area Auto Clear","z":"AF区域自动清除","t":"TP0001661974"},{"e":"Disp. cont. AF area","z":"显示连续AF区域","t":"TP0001653130"},{"e":"Phase Detect. Area","z":"相位检测区域","t":"TP0001630439"},{"e":"AF Micro Adj.","z":"AF 微调","t":"TP0001629663"},{"e":"Exposure Comp.","z":"曝光补偿","t":"TP0001653135"},{"e":"Reset EV Comp.","z":"重置EV补偿","t":"TP0001653137"},{"e":"ISO","z":"ISO","t":"TP0001653145"},{"e":"ISO AUTO Min. SS","z":"ISO AUTO最小速度","t":"TP0001653146"},{"e":"Metering Mode","z":"测光模式","t":"TP0001629671"},{"e":"Face Prty in Mlti Mtr","z":"多重测光时人脸优先","t":"TP0001667678"},{"e":"Spot Metering Point","z":"点测光点","t":"TP0001661957"},{"e":"Exposure step","z":"曝光步级","t":"TP0001629677"},{"e":"AEL w/ shutter (still image)","z":"快门AEL（静止影像）","t":"TP0001629673"},{"e":"Exposure Std. Adjust","z":"曝光标准调整","t":"TP0001661958"},{"e":"Flash Mode","z":"闪光模式","t":"TP0001653114"},{"e":"Flash Comp.","z":"闪光补偿","t":"TP0001653115"},{"e":"Exp.comp.set","z":"曝光补偿设置","t":"TP0001629674"},{"e":"Wireless Flash","z":"无线闪光灯","t":"TP0001661930"},{"e":"Red Eye Reduction","z":"减轻红眼闪光","t":"TP0001629721"},{"e":"External Flash Set.","z":"外置闪光灯设置","t":"TP0002287117"},{"e":"White Balance","z":"白平衡模式","t":"TP0001653149"},{"e":"Priority Set in AWB","z":"AWB优先级设置","t":"TP0001661950"},{"e":"D-Range Opt. (DRO)","z":"动态范围优化 (DRO)","t":"TP0001653147"},{"e":"Auto HDR","z":"自动HDR","t":"TP0001653148"},{"e":"Creative Style","z":"创意风格","t":"TP0001653152"},{"e":"Picture Effect","z":"照片效果","t":"TP0001653151"},{"e":"Picture Profile","z":"图片配置文件","t":"TP0001661955"},{"e":"Focus Magnifier","z":"放大对焦","t":"TP0001629665"},{"e":"Focus Magnif. Time","z":"对焦放大时间","t":"TP0001629656"},{"e":"Initial Focus Mag. (still image)","z":"初始对焦放大倍率（静止影像）","t":"TP0001661937"},{"e":"AF in Focus Mag. (still image)","z":"放大对焦中AF（静止影像）","t":"TP0001662004"},{"e":"MF Assist (still image)","z":"MF帮助（静止影像）","t":"TP0001653127"},{"e":"Peaking Setting","z":"峰值设定","t":"TP0001667673"},{"e":"Anti-flicker Shoot. (still image)","z":"防闪烁拍摄（静止影像）","t":"TP0001661945"},{"e":"Face Registration (New Registration)","z":"人脸登记（新登记）","t":"TP0001629718"},{"e":"Face Registration (Order Exchanging)","z":"人脸登记 （交换顺序）","t":"TP0001629719"},{"e":"Face Registration (Delete)","z":"人脸登记 （删除）","t":"TP0001653163"},{"e":"Regist. Faces Priority","z":"登记的人脸优先","t":"TP0001667681"}]},{"e":"Camera Settings2","z":"拍摄设置2","items":[{"e":"Movie: Exposure Mode","z":"动态影像：曝光模式","t":"TP0001653107"},{"e":"S&Q Motion: Exposure Mode","z":"慢和快动作: 曝光模式","t":"TP0001666488"},{"e":"File Format (movie)","z":"文件格式（动态影像）","t":"TP0001653154"},{"e":"Record Setting (movie)","z":"记录设置（动态影像）","t":"TP0001653155"},{"e":"S&Q Settings","z":"慢和快设置","t":"TP0001661952"},{"e":"Proxy Recording","z":"Proxy录制","t":"TP0001667428"},{"e":"AF drive speed (movie)","z":"AF驱动速度（动态影像）","t":"TP0001662014"},{"e":"AF Track Sens (movie)","z":"AF跟踪灵敏度（动态影像）","t":"TP0001661964"},{"e":"Auto Slow Shut. (movie)","z":"自动低速快门（动态影像）","t":"TP0001629702"},{"e":"Audio Recording","z":"录音","t":"TP0001629698"},{"e":"Audio Rec Level","z":"录音音量","t":"TP0001629699"},{"e":"Audio Level Display","z":"音频等级显示","t":"TP0001653160"},{"e":"Audio Out Timing","z":"音频输出时刻","t":"TP0001629700"},{"e":"Wind Noise Reduct.","z":"减少风噪声","t":"TP0001629701"},{"e":"Marker Display (movie)","z":"标记显示（动态影像）","t":"TP0001653157"},{"e":"Marker Settings (movie)","z":"标记设置（动态影像）","t":"TP0001653158"},{"e":"Video Light Mode","z":"视频灯模式","t":"TP0001661978"},{"e":"Movie w/ shutter","z":"快门录制动态影像","t":"TP0001666492"},{"e":"Silent Shooting (still image)","z":"静音拍摄（静止影像）","t":"TP0001661969"},{"e":"e-Front Curtain Shut.","z":"电子前帘快门","t":"TP0001629734"},{"e":"Release w/o Lens","z":"无镜头时释放快门","t":"TP0001629733"},{"e":"Release w/o Card","z":"无存储卡时释放快门","t":"TP0001653167"},{"e":"SteadyShot","z":"SteadyShot","t":"TP0001661981"},{"e":"SteadyShot Settings","z":"SteadyShot设置","t":"TP0001661980"},{"e":"Clear Image Zoom/Digital Zoom (Zoom)","z":"清晰影像缩放/数字变焦（变焦）","t":"TP0001661985"},{"e":"Zoom Setting","z":"变焦设置","t":"TP0001629637"},{"e":"Zoom Ring Rotate","z":"变焦环旋转","t":"TP0001662013"},{"e":"DISP Button (Monitor/Finder)","z":"DISP按钮 （显示屏/取景器）","t":"TP0001653118"},{"e":"FINDER/MONITOR","z":"FINDER/MONITOR","t":"TP0001629732"},{"e":"Finder Frame Rate (still image)","z":"取景器帧速率（静止影像）","t":"TP0001662017"},{"e":"Zebra Setting","z":"斑马线设定","t":"TP0001667679"},{"e":"Grid Line","z":"网格线","t":"TP0001653165"},{"e":"Exposure Set. Guide","z":"曝光设置指南","t":"TP0001653136"},{"e":"Live View Display","z":"实时取景显示","t":"TP0001629730"},{"e":"Displaying continuous shooting remaining time indicator (Cont. Shoot. Length)","z":"显示连拍剩余时间指示（连拍长度）","t":"TP0001666486"},{"e":"Auto Review","z":"自动检视","t":"TP0001629729"},{"e":"Custom Key (still image/movie/playback)","z":"自定义键（静止影像/动态影像/播放）","t":"TP0001667687"},{"e":"Function Menu Set.","z":"功能菜单设置","t":"TP0001629706"},{"e":"Dial Setup","z":"转盘设置","t":"TP0001629711"},{"e":"Av/Tv Rotate","z":"Av/Tv旋转","t":"TP0001667688"},{"e":"Dial Ev Comp","z":"转盘Ev补偿","t":"TP0001629678"},{"e":"MOVIE Button","z":"MOVIE按钮","t":"TP0001629703"},{"e":"Lock Operation Parts","z":"锁定操作的部件","t":"TP0001666495"},{"e":"Audio signals","z":"音频信号","t":"TP0001662018"},{"e":"Function Ring(Lens)","z":"功能环(镜头)","t":"TP0001979557"}]},{"e":"Network","z":"网络","items":[{"e":"Snd to Smrtphn Func: Send to Smartphone","z":"发送到智能手机功能：发送到智能手机","t":"TP0001653186"},{"e":"Snd to Smrtphn Func: Sending Target (proxy movies)","z":"发送到智能手机功能：发送目标（proxy动态影像）","t":"TP0001667431"},{"e":"Send to Computer","z":"发送至电脑","t":"TP0001653188"},{"e":"FTP Transfer Func.","z":"FTP传输功能","t":"TP0001666502"},{"e":"View on TV","z":"在电视上观看","t":"TP0001653189"},{"e":"Ctrl w/ Smartphone","z":"使用智能手机控制","t":"TP0001661963"},{"e":"Airplane Mode","z":"飞行模式","t":"TP0001629799"},{"e":"Wi-Fi Settings: WPS Push","z":"Wi-Fi设置：WPS按压","t":"TP0001629800"},{"e":"Wi-Fi Settings: Access Point Set.","z":"Wi-Fi设置：访问点手动设置","t":"TP0001629801"},{"e":"Wi-Fi Settings: Disp MAC Address","z":"Wi-Fi设置：显示MAC地址","t":"TP0001629803"},{"e":"Wi-Fi Settings: SSID/PW Reset","z":"Wi-Fi设置: SSID/密码复位","t":"TP0001629804"},{"e":"Bluetooth Settings","z":"Bluetooth设置","t":"TP0001661982"},{"e":"Loc. Info. Link Set.","z":"位置信息链接设置","t":"TP0001662032"},{"e":"Bluetooth Rmt Ctrl","z":"Bluetooth遥控","t":"TP0002287120"},{"e":"Edit Device Name","z":"编辑装置名称","t":"TP0001629802"},{"e":"Importing root certification to the camera (Imp Root Certificate)","z":"将根证书导入相机（导入根证书）","t":"TP0001666505"},{"e":"Reset Network Set.","z":"复位网络设置","t":"TP0001662019"}]},{"e":"Playback","z":"播放","items":[{"e":"Protecting images (Protect)","z":"保护影像（保护）","t":"TP0001629757"},{"e":"Rotating an image (Rotate)","z":"旋转影像（旋转）","t":"TP0001629756"},{"e":"Deleting multiple selected images (Delete)","z":"删除多张所选影像（删除）","t":"TP0001629749"},{"e":"Rating","z":"分级","t":"TP0001667684"},{"e":"Rating Set(Cust Key)","z":"分级设置(自定义键)","t":"TP0001667685"},{"e":"Specifying images to be printed (Specify Printing)","z":"指定要打印的影像（指定打印）","t":"TP0001629752"},{"e":"Copying images from one memory card to another (Copy)","z":"将影像从一张存储卡复制到另一张（复制）","t":"TP0001661947"},{"e":"Photo Capture","z":"照片捕获","t":"TP0001661932"},{"e":"Enlarging an image being played back (Enlarge Image)","z":"放大正在播放的影像（放大）","t":"TP0001653169"},{"e":"Enlarge Init. Mag.","z":"放大初始放大倍率","t":"TP0001661936"},{"e":"Enlarge Initial Pos.","z":"放大初始位置","t":"TP0001661939"},{"e":"Playing back images using slideshow (Slide Show)","z":"使用幻灯片播放播放影像（幻灯片播放）","t":"TP0001629755"},{"e":"Selecting which memory card to play back (Select PB Media)","z":"选择要播放的存储卡（选择播放媒体）","t":"TP0001661949"},{"e":"Switching between still images and movies (View Mode)","z":"在静止影像和动态影像之间切换（观看模式）","t":"TP0001629753"},{"e":"Playing back images on the image index screen (Image Index)","z":"在影像索引画面上播放影像（影像索引）","t":"TP0001629746"},{"e":"Display as Group","z":"以组显示","t":"TP0001667430"},{"e":"Rotating recorded images automatically (Display Rotation)","z":"自动旋转所记录的影像（显示旋转）","t":"TP0001629754"},{"e":"Setting the method for jumping between images (Image Jump Setting)","z":"设定在影像之间跳转的方式（影像跳转设置）","t":"TP0001667683"},{"e":"Cont. PB for Intvl.","z":"间隔连续播放","t":"TP0002287118"},{"e":"PB Speed for Intvl","z":"间隔播放速度","t":"TP0002287119"}]},{"e":"Setup","z":"设置","items":[{"e":"Monitor Brightness","z":"显示屏亮度","t":"TP0001653173"},{"e":"Viewfinder Bright.","z":"取景器亮度","t":"TP0001653174"},{"e":"Finder Color Temp.","z":"取景器色温","t":"TP0001662016"},{"e":"Gamma Disp. Assist","z":"伽玛显示辅助","t":"TP0001661991"},{"e":"Volume Settings","z":"音量设置","t":"TP0001629763"},{"e":"Delete confirm.","z":"删除确认画面","t":"TP0001629768"},{"e":"Display Quality","z":"显示质量","t":"TP0001629769"},{"e":"Pwr Save Start Time","z":"自动关机开始时间","t":"TP0001653176"},{"e":"Auto Pwr OFF Temp.","z":"自动关机温度","t":"TP0001666501"},{"e":"NTSC/PAL Selector","z":"NTSC/PAL选择器","t":"TP0001630222"},{"e":"Cleaning Mode","z":"清洁模式","t":"TP0001629771"},{"e":"Touch Operation","z":"触摸操作","t":"TP0001662006"},{"e":"Touch Panel/Pad","z":"触摸屏/触摸板","t":"TP0001667674"},{"e":"Touch Pad Settings","z":"触摸板设置","t":"TP0001667426"},{"e":"Demo Mode","z":"演示模式","t":"TP0001629772"},{"e":"TC/UB Settings","z":"TC/UB设置","t":"TP0001661960"},{"e":"IR Remote Ctrl","z":"IR遥控","t":"TP0001661931"},{"e":"HDMI Settings: HDMI Resolution","z":"HDMI设置： HDMI分辨率","t":"TP0001629773"},{"e":"HDMI Settings: 24p/60p Output (movie) (Only for 1080 60i compatible models)","z":"HDMI设置：24p/60p输出切换（动态影像）（仅限于兼容1080 60i的型号）","t":"TP0001653177"},{"e":"HDMI Settings: HDMI Info. Display","z":"HDMI设置：HDMI信息显示","t":"TP0001629777"},{"e":"HDMI Settings: TC Output (movie)","z":"HDMI设置：TC输出（动态影像）","t":"TP0001661959"},{"e":"HDMI Settings: REC Control (movie)","z":"HDMI设置：REC控制（动态影像）","t":"TP0001661934"},{"e":"HDMI Settings: CTRL FOR HDMI","z":"HDMI设置： HDMI控制","t":"TP0001629774"},{"e":"4K Output Sel. (movie)","z":"4K输出选择（动态影像）","t":"TP0001661928"},{"e":"USB Connection","z":"USB连接","t":"TP0001629775"},{"e":"USB LUN Setting","z":"USB LUN设定","t":"TP0001629776"},{"e":"USB Power Supply","z":"USB电源供给","t":"TP0001653178"},{"e":"PC Remote Settings: Still Img. Save Dest.","z":"电脑遥控设置: 静态影像保存目的地","t":"TP0001661953"},{"e":"PC Remote Settings: RAW+J PC Save Img","z":"电脑遥控设置: RAW+J电脑保存影像","t":"TP0001661944"},{"e":"Language","z":"语言","t":"TP0001630221"},{"e":"Date/Time Setup","z":"日期时间设置","t":"TP0001629778"},{"e":"Area Setting","z":"区域设置","t":"TP0001629779"},{"e":"Copyright Info","z":"版权信息","t":"TP0001653179"},{"e":"Format","z":"格式化","t":"TP0001629780"},{"e":"File Number","z":"文件序号","t":"TP0001661961"},{"e":"Set File Name","z":"设置文件名","t":"TP0001661970"},{"e":"Rec. Media Settings: Prioritize Rec. Media","z":"摄像媒体设置: 优先摄像媒体","t":"TP0001667689"},{"e":"Rec. Media Settings: Recording Mode","z":"摄像媒体设置：记录模式","t":"TP0001667690"},{"e":"Rec. Media Settings: Auto Switch Media","z":"摄像媒体设置：自动切换摄像媒体","t":"TP0001667691"},{"e":"Select REC Folder","z":"选择REC文件夹","t":"TP0001629782"},{"e":"New Folder","z":"新文件夹","t":"TP0001629783"},{"e":"Folder Name","z":"文件夹名","t":"TP0001629784"},{"e":"Recover Image DB","z":"修复影像数据库","t":"TP0001629785"},{"e":"Display Media Info.","z":"显示媒体信息","t":"TP0001629786"},{"e":"Version","z":"版本","t":"TP0001629787"},{"e":"Setting Reset","z":"出厂重置","t":"TP0001629789"}]},{"e":"My Menu","z":"我的菜单","items":[{"e":"Add Item","z":"添加项目","t":"TP0001666496"},{"e":"Sort Item","z":"排序项目","t":"TP0001666497"},{"e":"Delete Item","z":"删除项目","t":"TP0001666498"},{"e":"Delete Page","z":"删除页面","t":"TP0001666499"},{"e":"Delete All","z":"全部删除","t":"TP0001666500"}]}]</script>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scr=$('#screen'),CAT=JSON.parse($('#cat').textContent);
+
+/* ============ 设置注册表：原厂示意项 + 新功能(EXT) ============ */
+const V={},R={},OFF=[[0,'关'],[1,'开']];
+const en=(id,s,z,grp,opts,init,o={})=>{V[id]=init;R[id]=Object.assign({id,s,z,grp,type:'enum',opts,ext:false,desc:'原厂设置 · 示意值'},o)};
+const tg=(id,s,z,grp,init,o={})=>en(id,s,z,grp,OFF,init,Object.assign({type:'toggle'},o));
+const rl=(id,s,z,grp,min,max,init,o={})=>{V[id]=init;R[id]=Object.assign({id,s,z,grp,type:'ruler',min,max,ext:false,desc:'原厂设置 · 示意值',major:()=>true,label:()=>true},o)};
+const ac=(id,z,desc,btn,say)=>{R[id]={id,s:z,z,grp:'系统',type:'action',btn,say,desc,ext:true}};
+// 原厂（示意值）
+en('drive','驱动','驱动模式','驱动',[['s','单拍'],['h+','连拍Hi+'],['h','连拍Hi'],['m','连拍Mid'],['l','连拍Lo'],['t','自拍'],['b','包围']],'s');
+en('focusm','对焦模式','对焦模式','对焦',[['s','AF-S'],['a','AF-A'],['c','AF-C'],['d','DMF'],['m','MF']],'c');
+en('focusa','对焦区域','对焦区域','对焦',[['w','广域'],['z','区域'],['c','中间'],['s','点S'],['m','点M'],['l','点L'],['e','扩展点'],['t','追踪']],'w');
+tg('eye','眼部AF','眼部对焦','对焦',1);
+en('wb','白平衡','白平衡','色彩',[['a','自动'],['d','日光'],['s','阴影'],['c','阴天'],['i','白炽灯'],['f','荧光灯'],['fl','闪光灯'],['k','色温'],['u','自定义']],'a');
+en('iso','ISO','ISO 感光度','曝光',[['a','自动'],[100,'100'],[200,'200'],[400,'400'],[800,'800'],[1600,'1600'],[3200,'3200'],[6400,'6400'],[12800,'12800']],400);
+en('meter','测光','测光模式','曝光',[['m','多重'],['c','中央'],['a','整屏'],['s','点'],['h','强光']],'m');
+en('fmt','文件格式','文件格式（静止影像）','画质',[['r','RAW'],['rj','RAW+JPG'],['j','JPEG']],'r');
+en('jq','JPEG质量','JPEG 质量','画质',[['x','超精细'],['f','精细'],['s','标准']],'f');
+tg('silent','静音拍摄','静音拍摄','驱动',0);
+tg('ss','防抖','防抖 SteadyShot','驱动',1);
+en('cs','创意风格','创意风格','色彩',[['s','标准'],['v','鲜艳'],['n','中性'],['p','肖像'],['l','风光'],['b','黑白']],'s');
+en('dro','DRO/HDR','DRO / Auto HDR','色彩',[['o','关'],['d','DRO'],['h','HDR']],'o');
+en('peak','峰值','峰值设置','对焦',[['o','关'],['l','低'],['m','中'],['h','高']],'m');
+rl('mon','屏幕亮度','屏幕亮度','显示',-2,2,0,{vf:()=>(V.mon>0?'+':'')+V.mon});
+tg('air','飞行模式','飞行模式','网络',0);
+// 新功能（EXT）
+en('lut','硬件LUT','硬件 3D LUT 色彩','色彩',[[0,'原厂'],[1,'暖调'],[2,'清冷'],[3,'自定义']],1,{ext:1,desc:'CamCore 5×9×9 · 8-Bank · 关机自动复位'});
+tg('raw14','14-bit RAW','长曝 / B 门 14-bit RAW','画质',1,{ext:1,desc:'B 门 / 长曝不再降为 12-bit'});
+rl('steps','景深合成','景深合成 · 张数','驱动',0,50,15,{ext:1,desc:'自动步进对焦连拍 · 0＝关闭',major:t=>t%5===0,label:t=>t%10===0,fmt:t=>t===0?'OFF':t,vf:()=>V.steps?V.steps+' 张':'关闭'});
+rl('ssz','合成步长','景深合成 · 步长','驱动',1,10,4,{ext:1,desc:'1 极细微距 — 10 大景深',major:t=>t===1||t===5||t===10,label:t=>t===1||t===5||t===10});
+en('mask','遮幅线','取景遮幅线','显示',[['0','关'],['2.39','2.39:1'],['65','65:24'],['1','1:1']],'2.39',{ext:1,desc:'只叠加参考线，不影响 RAW 记录',
+  glyph:v=>({'2.39':'<i class="fr" style="width:28px;height:12px"></i>','65':'<i class="fr" style="width:30px;height:11px"></i>','1':'<i class="fr" style="width:16px;height:16px"></i>'}[v]||'')});
+tg('red','暗红','星空暗红','显示',0,{ext:1,desc:'暗视觉保护 · 全界面红色调色板'});
+tg('nodim','防降亮','解除自动降亮','显示',1,{ext:1,desc:'录影 / 强光下保持屏幕亮度'});
+en('shut','快门音','电子快门音','系统',[[0,'关闭'],[1,'1 机械'],[2,'2 胶片'],[3,'3 未配置',true]],2,{ext:1,desc:'SD 卡加载 · 16 ms 同步 · 连拍抢占'});
+en('w5','Wi-Fi频段','Wi-Fi 频段','网络',[[0,'2.4 GHz'],[1,'5 GHz']],1,{ext:1,desc:'BCM4339 · 802.11ac 5 GHz 热点'});
+en('ch','5G信道','5 GHz 信道','网络',[[36,'CH 36 · 5.180 GHz'],[149,'CH 149 · 5.745 GHz']],149,{ext:1,desc:'非 DFS · 国内优先 149'});
+tg('pinch','回放缩放','回放双指缩放','回放',1,{ext:1,desc:'JPEG / RAW 双指捏合'});
+tg('touch','全触控','全界面触控','系统',1,{ext:1,desc:'菜单 · 快捷设置 · 回放双指捏合'});
+ac('wr','重启 Wi-Fi 服务','切换频段 / 信道后免关机生效','执行','Wi-Fi 服务已重载');
+ac('rs','重新扫描 SD 资产','动态盘符 · SHA-256 校验','扫描','SD 资产已重新扫描');
+R.bg={id:'bg',s:'守护',z:'启动守护 Boot-Guard',grp:'系统',type:'info',ext:true,desc:'SD 根目录放 DISABLE_MODS 空文件即跳过全部魔改',valText:'就绪'};
+ac('so','回到原厂菜单','自定义键 / 格式化等冷门项','打开','（示意）已切回索尼原厂菜单');
+
+const GO=['驱动','对焦','曝光','色彩','画质','显示','网络','回放','系统'];
+const PICK=Object.values(R).filter(r=>r.type==='enum'||r.type==='toggle'||r.type==='ruler').sort((a,b)=>GO.indexOf(a.grp)-GO.indexOf(b.grp)).map(r=>r.id);
+const optOf=id=>{const r=R[id];return r.opts.find(x=>String(x[0])===String(V[id]))};
+const val=id=>{const r=R[id];if(r.vf)return r.vf();if(r.type==='ruler')return String(V[id]);if(r.type==='info')return r.valText;if(r.type==='action')return '›';const o=optOf(id);return o?o[1]:'—'};
+const enabled=r=>r.opts.filter(o=>!o[2]);
+
+/* 新功能按位置融入原分类：[插在第 N 项之后, id] */
+const INS=[[[7,'raw14'],[12,'steps'],[12,'ssz'],[60,'lut']],[[32,'mask'],[44,'shut']],[[11,'w5'],[11,'ch'],[11,'wr']],[[11,'pinch']],[[3,'red'],[8,'nodim'],[12,'touch'],[46,'rs'],[46,'bg'],[46,'so']],[]];
+const LIST=CAT.map((g,ci)=>{const out=[];g.items.forEach((it,i)=>{out.push({z:it.z,e:it.e});INS[ci].filter(x=>x[0]===i+1).forEach(x=>out.push({x:x[1]}))});return out});
+
+/* ============ 状态 ============ */
+const S={mode:'menu',view:'quick',zone:'items',d:'mix',q:['drive','focusm','focusa','wb','iso','meter','fmt','silent','ss','cs','lut','steps'],
+  qi:0,eb:0,edit:false,mv:false,mm:0,cat:0,li:0,ls:0,sp:0,x:null,pi:0,ps:0,pf:0,msg:'',last:15};
+let msgTimer=0;
+function say(t){S.msg=t;clearTimeout(msgTimer);msgTimer=setTimeout(()=>{S.msg='';const m=$('#msg');if(m)m.textContent=''},2400)}
+function quick(id){const r=R[id];
+  if(r.type==='toggle')V[id]=V[id]?0:1;
+  else if(r.type==='enum'){const o=enabled(r),i=o.findIndex(x=>String(x[0])===String(V[id]));V[id]=o[(i+1)%o.length][0]}
+  else if(r.type==='ruler'){if(r.min===0){if(V[id]){S.last=V[id];V[id]=0}else V[id]=S.last||15}else{S.zone='dock';return}}
+  else if(r.type==='action'){say(r.say);return}
+  else return;
+  say(`${r.z} → ${val(id)}`)}
+function adj(id,d){const r=R[id];
+  if(r.type==='ruler')V[id]=clamp(V[id]+d,r.min,r.max);
+  else if(r.type==='toggle')V[id]=d>0?1:0;
+  else if(r.type==='enum'){const o=enabled(r);let i=o.findIndex(x=>String(x[0])===String(V[id]));V[id]=o[clamp(i+d,0,o.length-1)][0]}
+  else return;
+  say(`${r.z} → ${val(id)}`)}
+function setOpt(id,v){const o=R[id].opts.find(x=>String(x[0])===String(v));V[id]=o[0];say(`${R[id].z} → ${val(id)}`)}
+
+/* ============ 绘制 ============ */
+const IC={
+ q:'<svg viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8"/><rect x="16" y="4" width="8" height="8"/><rect x="4" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/></svg>',
+ c:'<svg viewBox="0 0 28 28"><path d="M3 11c6-6 16-6 22 0"/><path d="M7 15c4-4 10-4 14 0"/><rect x="12.5" y="19" width="3" height="3"/></svg>',
+ s:'<svg viewBox="0 0 28 28"><path d="M14 3l9 5v12l-9 5-9-5V8z"/><circle cx="14" cy="14" r="3.5"/></svg>',
+ play:'<svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="18"/><path d="M11 9.5v9l8-4.5z"/></svg>',
+ star:'<svg viewBox="0 0 28 28"><path d="M14 3.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L14 19.9 7.5 23.4l1.3-7.2L3.5 11.1l7.3-1z"/></svg>',
+ back:'<svg viewBox="0 0 28 28"><path d="M20 9H10a5 5 0 0 0 0 10h7"/><path d="M13 5L9 9l4 4"/></svg>'};
+const cam=n=>`<svg viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="17"/><circle cx="14" cy="15.5" r="6"/><path d="M9 7l1.5-3h7L19 7"/><path d="${n===1?'M13 14l1.3-1.2v6':'M12.5 12.9h3.2v2.6h-3.2v2.8h3.4'}"/></svg>`;
+const MM=[...CAT.map((g,i)=>({z:g.z,sub:LIST[i].length+' 项',ic:[cam(1),cam(2),IC.c,IC.play,IC.s,IC.star][i]||IC.s,go:()=>{S.view='list';S.cat=i;S.li=0;S.ls=0}})),
+ {z:'快捷设置',sub:'自定义 12 格',ic:IC.q,go:()=>{S.view='quick';S.zone='items';S.edit=false;S.mv=false}},
+ {z:'原厂菜单',sub:'兜底入口',ic:IC.back,go:()=>say('（示意）切回索尼原厂菜单')}];
+
+const topHtml=()=>`<div class="top"><div class="g"><b>ILCE-7RM3</b><span class="x">FW 3.10</span><span class="mod x"><i class="led on"></i>MOD</span></div>
+ <div class="g"><span>${V.w5?'5G·'+V.ch:'2.4G'}</span><span class="micro x">RAW ${V.raw14?14:12}</span><span>SD1 1,842</span>
+ <span class="bat"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>92%</span></div></div>`;
+function itemHints(){const id=S.q[S.qi];
+  if(S.mv)return [['◀▶▲▼','移位'],['●','完成']];
+  if(S.edit)return S.zone==='dock'?[['◀▶','选择'],['●','执行'],['▲','返回']]:[['◀▶▲▼','移动'],['●','设置'],['Fn','完成']];
+  if(S.zone==='dock')return [['◀▶','调节'],['▲','返回'],['MENU','返回']];
+  return [['◀▶▲▼','移动'],['●',id&&R[id].type==='action'?'执行':'切换'],['Fn','编辑'],['MENU','主菜单']]}
+function footHtml(){
+  const H=({quick:itemHints(),main:[['◀▶▲▼','移动'],['●','打开'],['MENU','取景']],list:[['▲▼','移动'],['●','打开'],['◀','返回'],['MENU','返回']],
+    stock:[['◀▶','选择'],['●','确定'],['MENU','返回']],ext:[['◀▶','调节'],['●','确定'],['MENU','返回']],pick:[['▲▼','移动'],['●','选择'],['MENU','取消']]})[S.view];
+  return `<div class="foot"><div class="hints">${H.map(([k,t])=>`<span class="hint"><span class="key">${k}</span>${t}</span>`).join('')}</div><span class="msg" id="msg">${S.msg||''}</span></div>`}
+
+/* 调节器：分段 / 滚动条(>4 项) / 标尺 / 按钮 */
+function segHtml(id){const r=R[id];return `<div class="seg">${r.opts.map(([v,t,off])=>`<div class="sg${String(v)===String(V[id])?' on':''}${off?' off':''}"${off?'':` data-a="opt:${id}:${v}"`}>${r.glyph?r.glyph(v):''}${t}</div>`).join('')}</div>`}
+function stripHtml(id){const o=enabled(R[id]),i=Math.max(0,o.findIndex(x=>String(x[0])===String(V[id])));
+  return `<div class="strip"><div class="sx" data-a="strip:${id}:-1">${o[i-1]?'‹ '+o[i-1][1]:'—'}</div><div class="sx cur">${o[i][1]}</div><div class="sx" data-a="strip:${id}:1">${o[i+1]?o[i+1][1]+' ›':'—'}</div></div>`}
+function rulerHtml(id,W){const r=R[id],P=8,U=W-2*P,n=r.max-r.min,v=V[id],x=t=>P+(t-r.min)/n*U;let g=`<line x1="0" x2="${W}" y1="30.5" y2="30.5"/>`;
+  for(let t=r.min;t<=r.max;t++){const X=Math.round(x(t))+.5,mj=r.major(t);
+    g+=`<line class="${mj?'mj':''}" x1="${X}" x2="${X}" y1="${mj?16:22}" y2="30"/>`;
+    if(r.label(t)){const e=t===r.min?0:t===r.max?2:1;g+=`<text x="${[2,X,W-2][e]}" y="49" text-anchor="${['start','middle','end'][e]}">${r.fmt?r.fmt(t):(t>0&&r.min<0?'+':'')+t}</text>`}}
+  const px=Math.round(x(v))+.5;
+  return `<div class="rul"><div class="b" data-a="step:${id}:-1">−</div><div class="scl" data-id="${id}" data-w="${W}"><svg viewBox="0 0 ${W} 52" shape-rendering="crispEdges">${g}<path class="pt" d="M${px-6} 3H${px+6}L${px} 13Z"/><line class="pl" x1="${px}" x2="${px}" y1="13" y2="34"/></svg></div><div class="b" data-a="step:${id}:1">+</div></div>`}
+function instr(id){const r=R[id];
+  if(r.type==='ruler')return rulerHtml(id,472);
+  if(r.type==='action')return `<div class="seg one"><div class="sg on" data-a="run:${id}">${r.btn}</div></div>`;
+  if(r.type==='info')return `<div class="note"><i class="led on"></i>${r.valText}</div>`;
+  return r.opts.length>4?stripHtml(id):segHtml(id)}
+const btnSeg=(labels,act,cur)=>`<div class="seg">${labels.map((t,i)=>`<div class="sg${i===cur?' on':''}" data-a="${act}:${i}">${t}</div>`).join('')}</div>`;
+function dockWrap(desc,tag,ins,act){return `<div class="dock${act?' act':''}"><div class="dd"><span class="dsc">${desc}</span><span class="mi md">${tag}</span></div><div class="ins">${ins}${act?'<i class="fx"></i>':''}</div></div>`}
+
+/* 快捷设置 */
+function quickHtml(){const id=S.q[S.qi],r=id&&R[id];
+  const tiles=S.q.map((q,i)=>{const rr=q&&R[q],f=S.qi===i;
+    return `<div class="qt${f?' sel':''}${f&&S.zone==='items'?' act':''}${rr?'':' empty'}" data-a="qt:${i}"><span class="t">${rr?rr.s:'＋ 添加'}</span><span class="v">${rr?val(q):'空'}</span>${S.edit?`<span class="no">${String(i+1).padStart(2,'0')}</span>`:''}</div>`}).join('');
+  let dock;
+  if(S.edit)dock=dockWrap(r?`第 ${S.qi+1} 格 · ${r.z}`:`第 ${S.qi+1} 格 · 空`,S.mv?'MOVE':'EDIT',btnSeg(r?['更换设置','移动','清空']:['添加设置'],'qd',S.zone==='dock'?S.eb:-1),S.zone==='dock');
+  else if(!r)dock=dockWrap('这一格还没有设置','EMPTY',btnSeg(['添加设置'],'qd',0),S.zone==='dock');
+  else dock=dockWrap(r.desc,(S.zone==='dock'?'ADJUST':'SET')+(r.ext?' · EXT':''),instr(id),S.zone==='dock');
+  return topHtml()+`<div class="head hq"><h2>快捷设置</h2><span class="mi">${S.edit?'EDIT · 编辑中':'QUICK · 12 格'}</span></div>${S.edit?'':'<div class="eb mb" data-a="gomain">主菜单</div>'}<div class="eb${S.edit?' on':''}" data-a="eb">${S.edit?'完成':'编辑'}</div><div class="qg">${tiles}</div>`+dock+footHtml()}
+
+/* 主菜单 */
+const mainHtml=()=>topHtml()+`<div class="mm"><div class="head"><h2>菜单</h2><span class="mi">MAIN MENU</span></div><div class="mg">${MM.map((m,i)=>`<div class="mt${S.mm===i?' act':''}" data-a="mm:${i}">${m.ic}<span class="n">${m.z}</span><span class="c">${m.sub}</span></div>`).join('')}</div></div>`+footHtml();
+
+/* 分页列表（分类 / 选择设置） */
+const LV=5;
+function pagedHtml(h,rows,sel,ls){const n=rows.length,th=Math.max(4,Math.round(LV/n*100)),pos=n>LV?ls/(n-LV)*(100-th):0;
+  const body=rows.slice(ls,ls+LV).map((r,k)=>{const i=ls+k,f=i===sel;
+    return `<div class="row${f?' sel act':''}" data-a="${h.act}:${i}"><div class="l"><div class="lab">${r.z}</div><div class="desc">${r.e}</div></div><div class="val">${r.bd?'<span class="bd">EXT</span>':''}<span>${r.v}</span></div></div>`}).join('');
+  return topHtml()+`<div class="main lv"><div class="head"><h2>${h.title}</h2><div class="pg"><span class="mi micro">${h.micro}</span><span class="mi">${ls+1}–${Math.min(n,ls+LV)} / ${n}</span></div></div><div class="list five">${body}</div></div><div class="sbar"><span class="mi">${h.l}</span><div class="trk" data-a="${h.track}"><i style="left:${pos}%;width:${th}%"></i></div><span class="mi">${String(sel+1).padStart(2,'0')}</span></div>`+footHtml()}
+const catRows=()=>LIST[S.cat].map(r=>r.x?{z:R[r.x].z,e:R[r.x].desc,v:R[r.x].type==='action'?'›':val(r.x),bd:1,x:r.x}:{z:r.z,e:r.e,v:'›'});
+function listHtml(){const rows=catRows(),n=rows.length;S.li=clamp(S.li,0,n-1);if(S.li<S.ls)S.ls=S.li;if(S.li>=S.ls+LV)S.ls=S.li-LV+1;S.ls=clamp(S.ls,0,Math.max(0,n-LV));
+  const g=CAT[S.cat];return pagedHtml({title:g.z,micro:g.e.toUpperCase(),act:'ls',track:'lstrack',l:'MENU'},rows,S.li,S.ls)}
+function pickHtml(){const rows=PICK.map(id=>({z:R[id].z,e:R[id].grp,v:val(id),bd:R[id].ext})),n=rows.length;S.pi=clamp(S.pi,0,n-1);if(S.pi<S.ps)S.ps=S.pi;if(S.pi>=S.ps+LV)S.ps=S.pi-LV+1;S.ps=clamp(S.ps,0,Math.max(0,n-LV));
+  return pagedHtml({title:'选择设置',micro:'SLOT '+String(S.pf+1).padStart(2,'0'),act:'pk',track:'pktrack',l:'ALL'},rows,S.pi,S.ps)}
+
+/* 原厂页示意 / 扩展页 */
+function stockHtml(){const g=CAT[S.cat],it=LIST[S.cat][S.li],bars=[62,44,78].map((w,i)=>`<div class="wb${i===1?' on':''}"><b style="width:${w}%"></b><i></i></div>`).join('');
+  return topHtml()+`<div class="stp"><span class="mi">${g.z} › ${S.li+1} / ${LIST[S.cat].length}</span><h2>${it.z}</h2><div class="en">${it.e}</div><div class="wf">${bars}</div><div class="nt">原厂设置页（示意）· 选项和逻辑完全沿用原厂，只套用新配色与字体</div><div class="bts"><div class="bt${S.sp===0?' act':''}" data-a="stk:open">打开原厂页</div><div class="bt${S.sp===1?' act':''}" data-a="stk:back">返回列表</div></div></div>`+footHtml()}
+function extHtml(){const r=R[S.x],g=CAT[S.cat];
+  return topHtml()+`<div class="stp"><span class="mi">${g.z} › EXT</span><h2>${r.z}</h2><div class="en">${r.desc}</div><div class="big">${r.type==='action'||r.type==='info'?'':val(S.x)}</div></div>`+dockWrap('','ADJUST · EXT',instr(S.x),true)+footHtml()}
+
+/* 取景 HUD */
+function hist(){let r='';for(let i=0;i<32;i++){const h=6+34*Math.exp(-(((i-9)/6)**2))+26*Math.exp(-(((i-21)/5)**2))+9*Math.exp(-(((i-29)/2.5)**2));r+=`<rect x="${1+i*4}" y="${62-Math.round(h)}" width="3" height="${Math.round(h)}"/>`}return r}
+function evScale(){let g='<line x1="0" x2="372" y1="14.5" y2="14.5"/>';
+  for(let k=-9;k<=9;k++){const X=Math.round(186+k*(172/9))+.5,mj=k%3===0;g+=`<line class="${mj?'mj':''}" x1="${X}" x2="${X}" y1="${mj?4:8}" y2="14"/>`;if(mj)g+=`<text x="${X}" y="32" text-anchor="middle">${k===0?'0':(k>0?'+':'−')+Math.abs(k/3)}</text>`}
+  const px=Math.round(186+0.9*(172/9)*1)+.5;return g+`<path class="pt" d="M${px-5} 0H${px+5}L${px} 8Z"/>`}
+const MASKS={'0':'关','2.39':'2.39:1','65':'65:24','1':'1:1'};
+function hudHtml(){const m=String(V.mask),mh=m==='2.39'?106:m==='65'?122:0,mw=m==='1'?80:0,lab=MASKS[m];
+  const masks=mh?`<div class="mk h t" style="height:${mh}px"><span class="mi">${lab} · 640×${480-2*mh}</span></div><div class="mk h b" style="height:${mh}px"></div>`:mw?`<div class="mk v l" style="width:${mw}px"></div><div class="mk v r" style="width:${mw}px"><span class="mi">${lab}</span></div>`:'';
+  const rg=mh?[[10,mh+6],[616,mh+6],[10,480-mh-20],[616,480-mh-20]]:mw?[[mw+6,10],[640-mw-20,10],[mw+6,456],[640-mw-20,456]]:[];
+  return `<div class="hv"><svg class="scene" viewBox="0 0 640 480"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2530"/><stop offset=".62" stop-color="#3a3f45"/><stop offset=".62" stop-color="#0c0e11"/><stop offset="1" stop-color="#050607"/></linearGradient></defs><rect width="640" height="480" fill="url(#sk)"/><path d="M0 300L90 236 160 282 250 214 340 290 430 232 520 292 640 246V300Z" fill="#12161b"/><rect x="236" y="196" width="168" height="112" fill="none" stroke="#6c7480" stroke-width="1" stroke-dasharray="3 4"/></svg>
+   ${masks}${rg.map(([x,y])=>`<i class="rg xi" style="left:${x}px;top:${y}px"></i>`).join('')}
+   <div class="chips"><span class="chip"><b>M</b></span><span class="chip">${val('focusm')}</span>${V.lut?`<span class="chip">LUT ${val('lut')}</span>`:''}${m!=='0'?`<span class="chip x">${MASKS[m]}</span>`:''}${V.shut?`<span class="chip x">SND ${V.shut}</span>`:''}${V.steps?`<span class="chip x">BKT ${V.steps}</span>`:''}</div>
+   <div class="menubtn" data-a="mode:quick"><i></i><i></i><i></i></div>
+   <div class="ev"><svg viewBox="0 0 372 34" shape-rendering="crispEdges">${evScale()}</svg></div>
+   <div class="xp"><div class="xv"><span class="mi u">Shutter</span><span class="n">1/250</span></div><div class="xv"><span class="mi u">Aperture</span><span class="n"><small>F</small>1.4</span></div><div class="xv"><span class="mi u">ISO</span><span class="n">${val('iso')==='自动'?'AUTO':val('iso')}</span></div><div class="xv"><span class="mi u">EV</span><span class="n">+0.3</span></div></div>
+   <div class="hg"><svg viewBox="0 0 134 62" shape-rendering="crispEdges">${hist()}</svg></div>
+   <div class="tr xi"><div>WB ${val('wb')} · ${val('drive')}</div><div>${V.raw14?'RAW 14-bit':'RAW 12-bit'} · SD1</div></div>
+   <div class="lvl xi"><svg viewBox="0 0 120 24" shape-rendering="crispEdges"><line x1="0" x2="48" y1="12.5" y2="12.5"/><line x1="72" x2="120" y1="12.5" y2="12.5"/><line class="z" x1="60.5" x2="60.5" y1="2" y2="22"/></svg></div></div>`}
+
+/* ============ 渲染 ============ */
+function render(){
+  scr.dataset.d=S.d;scr.classList.toggle('red',!!V.red);
+  scr.innerHTML=S.mode==='hud'?hudHtml():({quick:quickHtml,main:mainHtml,list:listHtml,stock:stockHtml,ext:extHtml,pick:pickHtml}[S.view])();
+  $$('#cgMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===(S.mode==='hud'?'hud':S.view==='main'?'main':'quick')));
+  $$('#cgDen button').forEach(b=>b.classList.toggle('on',b.dataset.d===S.d));
+  $$('#cgRed button').forEach(b=>b.classList.toggle('on',(b.dataset.r==='1')===!!V.red));
+}
+
+/* ============ 输入 ============ */
+function openMenu(){S.mode='menu';S.view='quick';S.zone='items';S.edit=false;S.mv=false}
+function openPick(){S.pf=S.qi;S.view='pick';const id=S.q[S.qi],i=PICK.indexOf(id);S.pi=i<0?0:i;S.ps=0}
+function editAct(i){if(!S.q[S.qi]){openPick();return}if(i===0)openPick();else if(i===1){S.mv=true;S.zone='items'}else{S.q[S.qi]=null;S.zone='items'}}
+function assign(){const id=PICK[S.pi],j=S.q.indexOf(id);if(j>=0&&j!==S.pf)S.q[j]=S.q[S.pf];S.q[S.pf]=id;S.view='quick';S.zone='items';say(`第 ${S.pf+1} 格 → ${R[id].z}`)}
+function kQuick(k){const q=S.q,c=S.qi%4,r=Math.floor(S.qi/4),id=q[S.qi];
+  if(S.mv){let t=S.qi;if(k==='ArrowRight'&&c<3)t++;else if(k==='ArrowLeft'&&c>0)t--;else if(k==='ArrowDown'&&r<2)t+=4;else if(k==='ArrowUp'&&r>0)t-=4;
+    if(t!==S.qi){[q[S.qi],q[t]]=[q[t],q[S.qi]];S.qi=t}else if(k==='Enter'||k==='Escape')S.mv=false;return}
+  if(S.zone==='dock'){
+    if(S.edit){if(k==='ArrowLeft')S.eb=Math.max(0,S.eb-1);else if(k==='ArrowRight')S.eb=Math.min(id?2:0,S.eb+1);else if(k==='Enter')editAct(S.eb);else if(k==='ArrowUp'||k==='Escape')S.zone='items';return}
+    if(!id){if(k==='Enter')openPick();else if(k==='ArrowUp'||k==='Escape')S.zone='items';return}
+    if(k==='ArrowLeft')adj(id,-1);else if(k==='ArrowRight')adj(id,1);else if(k==='ArrowUp'||k==='Escape'||k==='Enter')S.zone='items';return}
+  if(k==='ArrowRight'&&c<3)S.qi++;else if(k==='ArrowLeft'){if(c>0)S.qi--;else S.view='main'}
+  else if(k==='ArrowDown'){if(r<2)S.qi+=4;else{S.zone='dock';S.eb=0}}else if(k==='ArrowUp'&&r>0)S.qi-=4;
+  else if(k==='Enter'){if(S.edit){S.zone='dock';S.eb=0}else if(id)quick(id);else openPick()}
+  else if(k==='Escape'){if(S.edit)S.edit=false;else S.view='main'}}
+function kMain(k){const c=S.mm%4,r=Math.floor(S.mm/4);
+  if(k==='ArrowRight'&&c<3)S.mm++;else if(k==='ArrowLeft'){if(c>0)S.mm--;else S.view='quick'}else if(k==='ArrowDown'&&r<1)S.mm+=4;else if(k==='ArrowUp'&&r>0)S.mm-=4;
+  else if(k==='Enter')MM[S.mm].go();else if(k==='Escape')S.mode='hud'}
+function openRow(i){const r=LIST[S.cat][i];S.li=i;if(r.x){S.x=r.x;S.view='ext'}else{S.view='stock';S.sp=0}}
+function key(k){
+  if(S.mode==='hud'){if(k==='Enter'||k==='Escape')openMenu();return}
+  if((k==='f'||k==='F')&&S.view==='quick'){S.edit=!S.edit;S.mv=false;S.zone='items';return}
+  const v=S.view;
+  if(v==='quick')return kQuick(k);
+  if(v==='main')return kMain(k);
+  if(v==='list'){const n=LIST[S.cat].length;
+    if(k==='ArrowDown')S.li=Math.min(n-1,S.li+1);else if(k==='ArrowUp')S.li=Math.max(0,S.li-1);
+    else if(k==='Enter'||k==='ArrowRight')openRow(S.li);else if(k==='ArrowLeft'||k==='Escape')S.view='main';return}
+  if(v==='stock'){if(k==='ArrowLeft')S.sp=0;else if(k==='ArrowRight')S.sp=1;
+    else if(k==='Enter'){if(S.sp===0)say('（示意）进入索尼原厂页：'+(LIST[S.cat][S.li].e||''));else S.view='list'}else if(k==='Escape')S.view='list';return}
+  if(v==='ext'){const r=R[S.x];
+    if(k==='ArrowLeft')adj(S.x,-1);else if(k==='ArrowRight')adj(S.x,1);
+    else if(k==='Enter'){if(r.type==='action')say(r.say);else S.view='list'}else if(k==='Escape'||k==='ArrowUp')S.view='list';return}
+  if(v==='pick'){if(k==='ArrowDown')S.pi=Math.min(PICK.length-1,S.pi+1);else if(k==='ArrowUp')S.pi=Math.max(0,S.pi-1);else if(k==='Enter')assign();else if(k==='Escape'||k==='ArrowLeft')S.view='quick'}}
+document.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape','f','F'].includes(e.key))return;e.preventDefault();key(e.key);render()});
+scr.addEventListener('wheel',e=>{e.preventDefault();if(S.mode==='hud')return;const d=e.deltaY>0?1:-1,v=S.view;
+  if(v==='quick'){if(e.shiftKey){const id=S.q[S.qi];if(id)adj(id,d)}else S.qi=clamp(S.qi+d,0,11)}
+  else if(v==='main')S.mm=clamp(S.mm+d,0,MM.length-1);
+  else if(v==='list')S.li=clamp(S.li+(e.shiftKey?5*d:d),0,LIST[S.cat].length-1);
+  else if(v==='pick')S.pi=clamp(S.pi+(e.shiftKey?5*d:d),0,PICK.length-1);
+  else if(v==='stock')S.sp=clamp(S.sp+d,0,1);
+  else if(v==='ext')adj(S.x,d);
+  render()},{passive:false});
+scr.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const [k,a,b]=el.dataset.a.split(':');
+  if(k==='qt'){S.qi=+a;S.zone='items';S.mv=false;const id=S.q[S.qi];if(!S.edit&&id&&R[id].type==='toggle')quick(id);else if(S.edit)S.eb=0}
+  else if(k==='gomain'){S.view='main'}
+  else if(k==='eb'){S.edit=!S.edit;S.mv=false;S.zone='items'}
+  else if(k==='qd'){S.zone='dock';S.eb=+a;editAct(+a)}
+  else if(k==='opt'){S.zone='dock';setOpt(a,b)}
+  else if(k==='strip'){S.zone='dock';adj(a,+b)}
+  else if(k==='step'){S.zone='dock';adj(a,+b)}
+  else if(k==='run'){say(R[a].say)}
+  else if(k==='mm'){S.mm=+a;MM[S.mm].go()}
+  else if(k==='ls'){openRow(+a)}
+  else if(k==='lstrack'||k==='pktrack'){const r=el.getBoundingClientRect(),f=clamp((e.clientX-r.left)/r.width,0,1);if(k==='lstrack'){const n=LIST[S.cat].length;S.li=clamp(Math.round(f*(n-1)),0,n-1)}else S.pi=clamp(Math.round(f*(PICK.length-1)),0,PICK.length-1)}
+  else if(k==='pk'){S.pi=+a;assign()}
+  else if(k==='stk'){if(a==='open')say('（示意）进入索尼原厂页：'+(LIST[S.cat][S.li].e||''));else S.view='list'}
+  else if(k==='mode'){if(a==='quick')openMenu();else S.mode=a}
+  render()});
+let drag=null;
+function rulSet(e){const sc=$('.rul .scl',scr);if(!sc||!drag)return;const r=R[drag],b=sc.getBoundingClientRect(),W=+sc.dataset.w,P=8;
+  const f=clamp((e.clientX-b.left)/b.width,0,1),v=clamp(Math.round(r.min+((f*W-P)/(W-2*P))*(r.max-r.min)),r.min,r.max);
+  if(v!==V[drag]){V[drag]=v;S.zone='dock';say(`${r.z} → ${val(drag)}`);render()}}
+scr.addEventListener('pointerdown',e=>{const sc=e.target.closest('.rul .scl');if(!sc)return;drag=sc.dataset.id;rulSet(e)});
+document.addEventListener('pointermove',e=>{if(drag)rulSet(e)});
+document.addEventListener('pointerup',()=>{drag=null});
+/* 触控滑动：快捷设置向左滑 → 主菜单；主菜单向右滑 → 快捷设置；其余视图向右滑 = 返回 */
+let sw=null;
+scr.addEventListener('pointerdown',e=>{sw={x:e.clientX,y:e.clientY}});
+scr.addEventListener('pointerup',e=>{if(!sw||drag||S.mode==='hud'){sw=null;return}const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;const v=S.view;
+  if(v==='quick'){if(dx<0&&!S.edit)S.view='main'}else if(v==='main'){if(dx>0)S.view='quick'}
+  else if(dx>0){S.view=v==='pick'?'quick':v==='list'?'main':'list'}
+  render()});
+
+/* ============ 页面外壳 ============ */
+$('#cgMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;if(m==='hud')S.mode='hud';else{openMenu();if(m==='main')S.view='main'}render()});
+$('#cgDen').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.d=b.dataset.d;render()}});
+$('#cgRed').addEventListener('click',e=>{const b=e.target.closest('button');if(b){V.red=b.dataset.r==='1'?1:0;render()}});
+function zoom(z){$('#device').style.setProperty('--z',z);$$('#cgZoom button').forEach(b=>b.classList.toggle('on',b.dataset.z==String(z)))}
+$('#cgZoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+$('#sw').innerHTML=[['#000000','屏幕黑'],['#F3F2EF','文字 1'],['#ABAAA6','文字 2'],['#7E7D79','文字 3 / 装饰'],['#FF6A1F','光标/选中（唯一用途）'],['#FF3B2A','暗红强调'],['rgba(255,255,255,.15)','发丝线'],['rgba(255,255,255,.34)','强线 / 刻度']]
+  .map(([c,t])=>`<div><i style="background:${c}"></i><span>${c.startsWith('rgba')?'1px 线':c} · ${t}</span></div>`).join('');
+
+/* 启动：#v=quick|main|list|stock|ext|pick &qi= &e=1 &z=dock &c= &l= &x= &pi= &mm= &d= &r=1 &k= &shot=1 &audit=1 */
+const H=new URLSearchParams(location.hash.slice(1));
+if(H.has('v'))S.view=H.get('v');
+if(H.has('qi'))S.qi=clamp(+H.get('qi'),0,11);
+if(H.get('e')==='1')S.edit=true;
+if(H.has('z'))S.zone=H.get('z');
+if(H.has('c'))S.cat=clamp(+H.get('c'),0,CAT.length-1);
+if(H.has('l'))S.li=clamp(+H.get('l'),0,LIST[S.cat].length-1);
+if(H.has('x'))S.x=H.get('x');
+if(H.has('pi'))S.pi=clamp(+H.get('pi'),0,PICK.length-1);
+if(H.has('mm'))S.mm=clamp(+H.get('mm'),0,7);
+if(H.has('d'))S.d=H.get('d');
+if(H.has('m'))S.mode=H.get('m');
+if(H.get('r')==='1')V.red=1;
+if(H.has('k'))V.mask=H.get('k');
+if(H.get('shot')==='1')document.body.classList.add('shot');
+zoom(+(H.get('zoom')||1));
+render();
+
+/* 自检（#audit=1：把结果写进页面，供无头浏览器读取） */
+function lum(c){const m=c.match(/\w\w/g).map(h=>parseInt(h,16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*m[0]+.7152*m[1]+.0722*m[2]}
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+function audit(){const out={fonts:{},small:[],hits:[],contrast:{}},keep=JSON.parse(JSON.stringify(S));
+  const st=[{mode:'menu',view:'quick',zone:'items',d:'mix'},{mode:'menu',view:'quick',zone:'dock',d:'mix'},{mode:'menu',view:'quick',zone:'dock',edit:true,d:'mix'},{mode:'menu',view:'quick',d:'inst'},{mode:'menu',view:'main',d:'mix'},
+   {mode:'menu',view:'list',cat:0,li:7,d:'mix'},{mode:'menu',view:'list',cat:0,li:7,d:'inst'},{mode:'menu',view:'ext',x:'lut',d:'mix'},{mode:'menu',view:'ext',x:'steps',d:'mix'},{mode:'menu',view:'pick',d:'mix'},{mode:'menu',view:'stock',cat:0,li:2,d:'mix'},{mode:'hud',d:'mix'},{mode:'hud',d:'inst'}];
+  for(const s of st){Object.assign(S,{edit:false,mv:false,zone:'items',qi:0},s);render();
+    $$('*',scr).forEach(el=>{if(!el.getClientRects().length)return;
+      if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){const fs=parseFloat(getComputedStyle(el).fontSize);out.fonts[fs]=(out.fonts[fs]||0)+1;if(fs<16)out.small.push(`${s.view||s.mode}/${s.d}: "${el.textContent.trim().slice(0,14)}" ${fs}px`)}
+      if(el.dataset&&el.dataset.a){const r=el.getBoundingClientRect();if(r.width<46||r.height<46)out.hits.push(`${s.view||s.mode}/${s.d}: ${el.dataset.a} ${Math.round(r.width)}x${Math.round(r.height)}`)}})}
+  Object.assign(S,keep);render();
+  [['#F3F2EF','#000000','文字1/黑'],['#ABAAA6','#000000','文字2/黑'],['#7E7D79','#000000','文字3/黑'],['#FF6A1F','#000000','强调/黑'],['#000000','#FF6A1F','黑字/橙块'],['#E8645A','#000000','暗红文字2/黑'],['#CC5046','#000000','暗红文字3/黑']].forEach(([a,b,n])=>out.contrast[n]=cr(a,b));
+  return out}
+window.audit=audit;
+if(H.get('audit')==='1'){const p=document.createElement('pre');p.id='audit';p.textContent=JSON.stringify(audit());document.body.appendChild(p)}
+})();
+</script>
+</body>
+</html>

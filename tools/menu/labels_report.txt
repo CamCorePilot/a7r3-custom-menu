@@ -1,0 +1,3 @@
+settings with label: en=456 zh=455 ja=456 (of 456)
+options with label: en=1918 zh=1915 ja=1918 (of 2069)
+settings without English label: none

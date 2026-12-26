@@ -1,0 +1,12 @@
+round,time_utc,experiment,inputs,plugin,result,notes
+0,2026-12-18T03:40Z,handoff-check+P1-verdict,fxdmf14-vs-feaudit16,watch32,P1-root-caused,fx205/206 used default feaudit16 so dofam never armed; fx199/200 with fxdmf14 show dofam=4 + dofk 1
+1,2026-12-18T03:23Z,fx208-restart,fxdmf14,watch32,running,"fx207 stalled at guest 2.57s (no log growth), killed, restarted as fx208"
+2,2026-12-18T03:45Z,fx208-fx209-tail-sleep,fxdmf14,watch32,partial-repro,"fx209 got doffa t33.87 matching fx199; no dofrb/dofend, tail too short; patched boot10 sleep 4->15 (bak-fx208)"
+3,2026-12-18T04:00Z,fx210-tail-260s,fxdmf14,watch32,full-roundtrip,"5 frames dofend why=0; legs NEAR-out 9.11s FAR-back 6.50s FAR-out 8.48s NEAR-back 6.14s; return dev 0.36s"
+4,2026-12-18T04:02Z,fx211-repro-k2,fxdmf14,watch32,full-roundtrip-repro,"dofend why=0 total=5; legs 8.88/6.31/8.65/6.18; dev 0.127s; DOF_RETURN_ERROR.csv rows fx210+fx211"
+5,2026-12-18T04:10Z,fx212-k3,fxdmf14,watch32,full-roundtrip,"7 frames dofrt 31.957/doffa 41.440/dofrn 54.193/dofend 63.311 why=0; dev 0.365s; boot10_k10 tail 260->700"
+6,2026-12-18T04:21Z,fx213-k5,fxdmf14,watch32,full-roundtrip,"11 frames dofrt 41.403/doffa 56.893/dofrn 77.864/dofend 92.933 why=0; dev 0.421s"
+7,2026-12-18T04:36Z,fx214-k10,fxdmf14,watch32,full-roundtrip,"21 frames dofrt 62.669/doffa 92.896/dofrn 134.822/dofend 164.990 why=0; dev 0.059s; tail 700s OK"
+8,2026-12-18T04:44Z,fx215-k3-repro,fxdmf14,watch32,full-roundtrip,"dofend 63.268 why=0; dev 0.227s; k=3 repro within 0.15s of fx212"
+9,2026-12-18T04:50Z,fx216-k5-repro,fxdmf14,watch32,full-roundtrip,"dofend 94.447 why=0 total=11; legs 21.96/15.82/21.67/15.54; dev 0.284s; k=5 repro vs fx213 <=0.75s"
+10,2026-12-18T05:05Z,fx217-k10-repro,fxdmf14,watch32,full-roundtrip,"dofend 164.899 why=0 total=21; legs 43.03/30.46/41.73/30.17; dev 0.29s; k=10 repro vs fx214 frames <=0.1s"

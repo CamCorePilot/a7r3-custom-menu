@@ -1,0 +1,305 @@
+{
+ "5293f4ff2315a7caaf4395d7cb56406e4c1669f3ce5d7c3ac7c2871017bf4c24": [
+  "code_artifact.md"
+ ],
+ "1c0990bb0ac019eac15a1a601154bdeb4445bf53be51a1787ace6241b1f9b63c": [
+  "HANDOFF_DOF_BRACKET_2026-12-14.md"
+ ],
+ "59538a5c3e30508e9361d0e633cb4d63bebf8667789e293dc41ffd4002d0bc3b": [
+  "HANDOFF_DOF_FINAL_2026-12-15.md"
+ ],
+ "05636f9fe8f51abd9af5cab33a4160bec10891e8db0015d5d384b31240dcbdf5": [
+  "HANDOFF_FOR_CLAUDE.md"
+ ],
+ "a58841edc78e11ed7ff03d41a45868f6310eaa6fe34f5c6d2bbdebea12ecc24d": [
+  "HANDOFF_FOR_DEEPSEEK.md"
+ ],
+ "8705737464cea0813896b87d1183157781cc380ba284145b71b259358864fd46": [
+  "HANDOFF_LUT_2026-12-11.md"
+ ],
+ "7c78d1198cfb61e513c06bc48eb2619c3f949c94aa3db4d1b81b8901ec8cd48f": [
+  "HANDOFF_S0B_2026-12-11.md"
+ ],
+ "51cf670f381e19a9ff1715384c6c5f6cbd2e3018597bfb0a0a6387e4c0b48620": [
+  "LUT_EVAL.md"
+ ],
+ "43c8bf784614615854a966c83171ea1a9e6eb10b67c0274d5576dbf93e5b13ae": [
+  "LUT_RUNBOOK.md"
+ ],
+ "df41a1d6dbf6938b248cd2c5962271211a947d068b28734746abf8ee23512c3e": [
+  "PROJECT_ARCHIVE_2026-12-14.md"
+ ],
+ "39ea70b4444ef5f63dcfa3e71baf34fe85c38c7224efdf75c05600a64e31500a": [
+  "ROUND3_ORDER.md"
+ ],
+ "4e9a2414f40d0012a0c2797901eb3fd56ad45cdbc8895e96a288e9c06049550b": [
+  "ROUND3_PLAN.md"
+ ],
+ "b9d3056e415bb3d28a62fab37fd2e712c303f1dff38189a284a34d8a3bcf0f20": [
+  "ROUND3_SAMPLES.md"
+ ],
+ "623d8b0415abc76e3bc3cf68d112c00a326e4a58bcbc2f7cb7d8ea72a72b744f": [
+  "tools/emu/README.md"
+ ],
+ "9f66e69ce1a22f5ade07dfdb8f777226eb9a170aa63063464f97d40e625754ec": [
+  "tools/fwtool/README.md"
+ ],
+ "2ba7837ff105fada4441cecc946e94da4e05a99dc1cf9888bef7d8ef235955fd": [
+  "tools/menu/menu_links.md"
+ ],
+ "c9d892e5e908efd43a731fde9020cc45425fa95e6561bcc261f486550511216d": [
+  "tools/menu/menu_match.md"
+ ],
+ "33a2df7059c5224e2aa4ec6dc91f388a8f65a19eeff7110434a995200ccc7712": [
+  "tools/pmca-reloaded/README.md"
+ ],
+ "f4b5fe73131b37f83ee743cdbb3ec5e83e22c7d4a25213a376ad6466ea89e634": [
+  "tools/pmca-reloaded/THIRD-PARTY.md"
+ ],
+ "8a2236709ea1dc8d15f3485e13c0b7773368af31e4024b827114e5625c862cf6": [
+  "tools/sdkwork/README.md"
+ ],
+ "4f626948d8a16e9876dc0d1ce4ac5d7d8b54fcef5f4525aa6af55421418acec4": [
+  "tools/Sony-PMCA-RE/README.md"
+ ],
+ "095775517907477ab51015f2972278c868abf9d4bf6c699809895b6ff0014166": [
+  "tools/svc/NOTES.md"
+ ],
+ "09d109c1e9de397a31c9cade3deaecb51920186dd041d89c37d9a9528ae0272d": [
+  "tools/svc/review_winusb.md"
+ ],
+ "a3727cacb530a801fe400f10569b6db6da32f35ca2610a942c99ff2bc0d7f256": [
+  "tools/zig/zig-x86_64-windows-0.17.1/README.md"
+ ],
+ "ce63f3726652c9a8d860989b31310bcc97195189bd78dd5c0304902d7392be7c": [
+  "tools/Sony-PMCA-RE/docs/AppInstallation.md"
+ ],
+ "2566f6e4020400c5bb0af1d99db58e4cb0577d49e163e20c167a2bcbc59384ac": [
+  "src/a7r3-boot-runtime/DISCLAIMER.md",
+  "src/a7r3-creative-look-lut/DISCLAIMER.md",
+  "src/a7r3-custom-shutter/DISCLAIMER.md",
+  "src/a7r3-experiment-diary/DISCLAIMER.md",
+  "src/a7r3-full-touch/DISCLAIMER.md",
+  "src/a7r3-native-ui/DISCLAIMER.md",
+  "dumps/emu/diagbuild/a7r3-boot-runtime/DISCLAIMER.md",
+  "dumps/emu/diagbuild/a7r3-native-ui/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-align/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-gfx20list/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-gfx22list/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-gfx24act/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-gfx24rail6/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-gfx25pg/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-glyph/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-list/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-probe22/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-replay22/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-replayD/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-tour/DISCLAIMER.md",
+  "dumps/emu/diagbuild/native-ui-width/DISCLAIMER.md",
+  "build/round3/pk-cancel-src/DISCLAIMER.md",
+  "build/round3/pk-choose-src/DISCLAIMER.md",
+  "build/round3/pk-okkey-src/DISCLAIMER.md",
+  "build/round3/pk-open-src/DISCLAIMER.md",
+  "build/round3/pk-page-src/DISCLAIMER.md",
+  "build/round3/pk-quick-src/DISCLAIMER.md",
+  "build/round3/pk-quickopen-src/DISCLAIMER.md",
+  "build/round3/pk-same-src/DISCLAIMER.md",
+  "build/round3/pk-slow-src/DISCLAIMER.md",
+  "build/round3/rg-editA-src/DISCLAIMER.md",
+  "build/round3/rg-live-src/DISCLAIMER.md"
+ ],
+ "282d1882595c770f1a4c63c971a3abac44904300a0bd709b50c68b71456a9d4e": [
+  "src/a7r3-boot-runtime/README.md",
+  "dumps/emu/diagbuild/a7r3-boot-runtime/README.md"
+ ],
+ "042095fbb47f8a342d6a83b6cd21d68eae45c7956a58682522141d7b2a97a967": [
+  "src/a7r3-creative-look-lut/README.md"
+ ],
+ "9ea0d77ed12fa0e2ad5c02f9213f66cd84739e7a92f9b760540ba02478837bbc": [
+  "src/a7r3-custom-shutter/README.md"
+ ],
+ "9c5434cbcbf17af1aacd88a9f382959261dfc488a95347eaf4e1899fec57048e": [
+  "src/a7r3-experiment-diary/01-服务连接与固件解包_20261020-1028.md"
+ ],
+ "e361b887c0be791a55a1eec7f27e10e0fcc8070dcd1cde07b7aa421ee0065916": [
+  "src/a7r3-experiment-diary/02-常驻底座与快门音效_20261029-1031.md"
+ ],
+ "f4104fabb25158ebb082d98cb9cfe592ff469e08ea4e8207234641521d2d3f50": [
+  "src/a7r3-experiment-diary/03-4K60探索与内核失效隔离_20261030-1101.md"
+ ],
+ "ddb84f987884301f857a9a1194492ab8c6b400c597d3aa76535888320b790d52": [
+  "src/a7r3-experiment-diary/04-全界面触控与色彩管线_20261101-1106.md"
+ ],
+ "937a00487c11833ec5902e066169afa24a40807c1b35e7513e5b250fb39aba10": [
+  "src/a7r3-experiment-diary/README.md"
+ ],
+ "96fafeda8864fac6ac538c0784a28854cb842ad704d1ab838792f86f1a01487e": [
+  "src/a7r3-experiment-diary/Sony-A7R3-固件改造完整实验日记.md"
+ ],
+ "5f7aba1b196153bc555fa5aaafbc19746338393d883ac41e272710933bd0b079": [
+  "src/a7r3-full-touch/README.md"
+ ],
+ "8675c178ded6d33a9054fc91dd55fa8a3b7ebe97c2497153a7615b013c09d831": [
+  "src/a7r3-native-ui/README.md",
+  "dumps/emu/diagbuild/a7r3-native-ui/README.md",
+  "dumps/emu/diagbuild/native-ui-align/README.md",
+  "dumps/emu/diagbuild/native-ui-gfx20list/README.md",
+  "dumps/emu/diagbuild/native-ui-gfx22list/README.md",
+  "dumps/emu/diagbuild/native-ui-gfx24act/README.md",
+  "dumps/emu/diagbuild/native-ui-gfx24rail6/README.md",
+  "dumps/emu/diagbuild/native-ui-gfx25pg/README.md",
+  "dumps/emu/diagbuild/native-ui-glyph/README.md",
+  "dumps/emu/diagbuild/native-ui-list/README.md",
+  "dumps/emu/diagbuild/native-ui-probe22/README.md",
+  "dumps/emu/diagbuild/native-ui-replay22/README.md",
+  "dumps/emu/diagbuild/native-ui-replayD/README.md",
+  "dumps/emu/diagbuild/native-ui-tour/README.md",
+  "dumps/emu/diagbuild/native-ui-width/README.md",
+  "build/round3/pk-cancel-src/README.md",
+  "build/round3/pk-choose-src/README.md",
+  "build/round3/pk-okkey-src/README.md",
+  "build/round3/pk-open-src/README.md",
+  "build/round3/pk-page-src/README.md",
+  "build/round3/pk-quick-src/README.md",
+  "build/round3/pk-quickopen-src/README.md",
+  "build/round3/pk-same-src/README.md",
+  "build/round3/pk-slow-src/README.md",
+  "build/round3/rg-editA-src/README.md",
+  "build/round3/rg-live-src/README.md"
+ ],
+ "3c83a09ced67fb2f8aa24f686e6b3c0769a1484e1b314cae9617194459d875c6": [
+  "src/a7r3-native-ui/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-width/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-tour/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-replayD/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-replay22/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-probe22/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-list/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-glyph/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-gfx25pg/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-gfx24rail6/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-gfx24act/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-gfx22list/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-gfx20list/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/native-ui-align/menu-ui/V7_NATIVE_STATUS.md",
+  "dumps/emu/diagbuild/a7r3-native-ui/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/rg-live-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/rg-editA-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-slow-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-same-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-quickopen-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-quick-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-page-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-open-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-okkey-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-choose-src/menu-ui/V7_NATIVE_STATUS.md",
+  "build/round3/pk-cancel-src/menu-ui/V7_NATIVE_STATUS.md"
+ ],
+ "2d47fe857cee9baa5bccfc6e38be31c4a898d21bf502307151cfd39fe3bb66b3": [
+  "src/a7r3-creative-look-lut/docs/fl2-fl3-porting-notes.md"
+ ],
+ "3a40c092dacd5cc8113cf0277d213ca4c8ffc9bbb93b92db016dd04ee558b9af": [
+  "dumps/deploy/HANDOFF_2026-12-08.md"
+ ],
+ "6692a97cb39eced3a13af61204818a60cd806b61ec405670527d7b9ef2f5ada8": [
+  "dumps/deploy/HANDOFF_2026-12-08b.md"
+ ],
+ "6335150936ac23df22932e4bd29d23580ebbff28d52a175d45e29070d6d595a8": [
+  "dumps/deploy/HANDOFF_2026-12-09_FULL.md"
+ ],
+ "d89e95b4ff4c839e1be05457bc945a643e127c9f98e781b50002b9c88cee95df": [
+  "dumps/deploy/PLAN.md"
+ ],
+ "4a6c7054f3a3a883c26fc69473f8ebd562c8da8c0348dd35d86dde7aaa876653": [
+  "dumps/emu/a7m3_boot_checklist.md"
+ ],
+ "0e98f224b10580f6fafb4bc1cb5c5547b626977693e242a88f0ce5c3855ab33e": [
+  "dumps/emu/glyphs.md"
+ ],
+ "837f4762e6010198d31b7b399d9a414ec523e6e97c690b2b6dd359f997398d25": [
+  "dumps/emu/stage0_prep_notes.md"
+ ],
+ "64b73ed850794de33a425d0dd7a12fa1e755fa17ac18518cb378e85d940f8d92": [
+  "dumps/emu/STATUS.md"
+ ],
+ "9a258ebc6aa146f4b0b973c9814f7072995ec3e9e2846006cef3bcca3af27679": [
+  "dumps/s1/V7_ON_CAMERA.md"
+ ],
+ "e603307b6683a35ad1037e2527f17dcdaeddcdde1938c862d435d9531701d6d1": [
+  "dumps/s1/value_lookup_findings.md"
+ ],
+ "d0c84be3a758d96efb248b41f97cc41394a27f12d4f0afe4eb673c67d29434c8": [
+  "dumps/emu/lm/spec_install.md"
+ ],
+ "a6d7cb7064f9f7866fb3dc0476774edaee71aa8b99901dc10836ca6499fb2ad5": [
+  "dumps/emu/lm/spec_newbody.md"
+ ],
+ "555b23d03165f66d1f0318637b24a60044184ca552929002df685c6eadd951b2": [
+  "dumps/emu/lm/spec_panel.md"
+ ],
+ "5f5e780bc9a6efa1c2abda2d9df45e3621b0716240481e7eea6b44b68fa0fb57": [
+  "dumps/emu/lm/spec_runsh.md"
+ ],
+ "80af95a79b35c689d22baf44949355de056e0e645fa68b4a7a5dd8c9440fa90d": [
+  "dumps/emu/lm/spec_ulogio.md"
+ ],
+ "7d4c535d1f4241b0d58f746324c736488f52a162344aa8ed821c2d16ead1b387": [
+  "dumps/emu/repo_copy/ADDING_A_BIONZX_CAMERA.md"
+ ],
+ "c6ec83c5434276f2a6bb30ef09b8ca70214009c4e43e7c5fd86077b9b11e1817": [
+  "dumps/emu/repo_copy_panel/MOD_DEVELOPMENT.md"
+ ],
+ "4198cb3b963c227129cec7f7a91843f505cbf4044ded33adbb52fb8f8d0e5eb2": [
+  "dumps/emu/repo_copy_ulogio/0525-qemu-a6400-ulogio-queue-unblocks-appframework.md"
+ ],
+ "bac4050602035f7515e5b6659d018f96a2724ff5afa121c3681fc5fc4a53f6f2": [
+  "dumps/emu/repo_copy_ulogio/9253-cp11-app-ui-gated-on-ulogio-input.md"
+ ],
+ "479742307d26a91470c6c390c2ab55c5a337724b24c8165564737063410764c2": [
+  "dumps/emu/repo_copy_ulogio/9254-cp12-ulogio-input-absent-from-repo.md"
+ ],
+ "c30216b908bd87ae6c28a7e8b5aa0043e639fa40d183193cfa52caa5ded20d04": [
+  "dumps/emu/repo_copy_ulogio/9255-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md"
+ ],
+ "64ef01686b26b9ccc971a54abcf186575d0365879df93b52e7845ece94845fc9": [
+  "dumps/emu/repo_copy_wiz/0794.md"
+ ],
+ "3b33b2205563526ba8624aaf279bca3a74fcc4317339e6ac7c829ce7a91b70e2": [
+  "build/round3/lm/spec.md"
+ ],
+ "dedf997c8f5568a0e0aff57d009f501226ea30c401323d67912b6a8f8735a825": [
+  ".venv/Lib/site-packages/win32comext/mapi/NOTICE.md"
+ ],
+ "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04": [
+  ".venv/Lib/site-packages/pip-26.3.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+  ".venv/Lib/site-packages/pip/_vendor/idna/LICENSE.md"
+ ],
+ "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+  ".venv/Lib/site-packages/numpy/random/LICENSE.md"
+ ],
+ "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md"
+ ],
+ "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md"
+ ],
+ "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md"
+ ],
+ "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md"
+ ],
+ "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md"
+ ],
+ "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md"
+ ],
+ "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md"
+ ],
+ "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af": [
+  ".venv/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md"
+ ]
+}

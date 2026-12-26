@@ -1,0 +1,532 @@
+
+=== main @ 0x9704 size=1308
+  009704 2de9f041 push.w   {r4, r5, r6, r7, r8, lr}
+  009708 adf5047d sub.w    sp, sp, #0x210
+  00970c a348     ldr      r0, [pc, #0x28c]  ; "3"
+  00970e 02af     add      r7, sp, #8
+  009710 a24c     ldr      r4, [pc, #0x288]  ; "3"
+  009712 fff7cbfb bl       #0x8eac  ; <mount_partition>
+  009716 a24e     ldr      r6, [pc, #0x288]  ; [lit 0x99a0]=0x144e4 
+  009718 0028     cmp      r0, #0
+  00971a 40f02c82 bne.w    #0x9b76
+  00971e 0121     movs     r1, #1
+  009720 a048     ldr      r0, [pc, #0x280]  ; [lit 0x99a4]=0xa136 <"/proc/snsc_boot_time">
+  009722 fff79ae9 blx      #0x8a58  ; <open@@GLIBC_2.4>
+  009726 a04b     ldr      r3, [pc, #0x280]  ; "2"
+  009728 1860     str      r0, [r3]
+  00972a a048     ldr      r0, [pc, #0x280]  ; [lit 0x99ac]=0xa14b <"<<init start>>">
+  00972c fff7f2fa bl       #0x8d14  ; <profile_entry>
+  009730 9f48     ldr      r0, [pc, #0x27c]  ; [lit 0x99b0]=0xa15a <"HOME=/">
+  009732 fff732ea blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009736 9f48     ldr      r0, [pc, #0x27c]  ; [lit 0x99b4]=0xa161 <"PATH=/sbin:/bin:/usr/sbin:/usr/bin:/devel/usr/bin">
+  009738 fff72eea blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  00973c 9e48     ldr      r0, [pc, #0x278]  ; [lit 0x99b8]=0xa193 <"TOPRC=/etc/toprc">
+  00973e fff72cea blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009742 9e48     ldr      r0, [pc, #0x278]  ; [lit 0x99bc]=0xa1a4 <"MALLOC_OPTIONS=gfffffffff">
+  009744 fff728ea blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009748 9d48     ldr      r0, [pc, #0x274]  ; [lit 0x99c0]=0xa1be <"MALLOC_MMAP_THRESHOLD_=131072">
+  00974a fff726ea blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  00974e 9d48     ldr      r0, [pc, #0x274]  ; "ܡ"
+  009750 fff722ea blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009754 4ff40060 mov.w    r0, #0x800
+  009758 fff770ff bl       #0x963c  ; <set_stack_size>
+  00975c 9a49     ldr      r1, [pc, #0x268]  ; [lit 0x99c8]=0x9019 <sigchild>
+  00975e 1120     movs     r0, #0x11
+  009760 fff798e9 blx      #0x8a94  ; <signal@@GLIBC_2.4>
+  009764 fff764fe bl       #0x9430  ; <check_oreore1>
+  009768 9848     ldr      r0, [pc, #0x260]  ; [lit 0x99cc]=0x131ec 
+  00976a 0421     movs     r1, #4
+  00976c fff7e6fa bl       #0x8d3c  ; <insmod_drivers>
+  009770 974b     ldr      r3, [pc, #0x25c]  ; [lit 0x99d0]=0x144dc 
+  009772 1b68     ldr      r3, [r3]
+  009774 002b     cmp      r3, #0
+  009776 40f08280 bne.w    #0x987e
+  00977a 964b     ldr      r3, [pc, #0x258]  ; [lit 0x99d4]=0x144d0 
+  00977c 1b68     ldr      r3, [r3]
+  00977e 002b     cmp      r3, #0
+  009780 5fd1     bne      #0x9842
+  009782 04f5b470 add.w    r0, r4, #0x168
+  009786 fff791fb bl       #0x8eac  ; <mount_partition>
+  00978a 28b1     cbz      r0, #0x9798
+  00978c 04f5be70 add.w    r0, r4, #0x17c
+  009790 fff78cfb bl       #0x8eac  ; <mount_partition>
+  009794 0028     cmp      r0, #0
+  009796 30d1     bne      #0x97fa
+  009798 8f48     ldr      r0, [pc, #0x23c]  ; [lit 0x99d8]=0xa1ed <"/rootfs">
+  00979a fff72aea blx      #0x8bf0  ; <chdir@@GLIBC_2.4>
+  00979e da20     movs     r0, #0xda
+  0097a0 8e49     ldr      r1, [pc, #0x238]  ; [lit 0x99dc]=0x9e80 <".">
+  0097a2 8f4a     ldr      r2, [pc, #0x23c]  ; [lit 0x99e0]=0xa1f5 <"initrd">
+  0097a4 fff750ea blx      #0x8c48  ; <syscall@@GLIBC_2.4>
+  0097a8 38b1     cbz      r0, #0x97ba
+  0097aa fff760ea blx      #0x8c6c  ; <__errno_location@@GLIBC_2.4>
+  0097ae 8d49     ldr      r1, [pc, #0x234]  ; "Ϊ"
+  0097b0 0346     mov      r3, r0
+  0097b2 8d48     ldr      r0, [pc, #0x234]  ; [lit 0x99e8]=0xa1fc <"%s: pivot_root failed: errno = %d
+">
+  0097b4 1a68     ldr      r2, [r3]
+  0097b6 fff7eae9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  0097ba 8848     ldr      r0, [pc, #0x220]  ; [lit 0x99dc]=0x9e80 <".">
+  0097bc fff7d4e9 blx      #0x8b68  ; <chroot@@GLIBC_2.4>
+  0097c0 8021     movs     r1, #0x80
+  0097c2 8a4a     ldr      r2, [pc, #0x228]  ; [lit 0x99ec]=0xa21f <"/initrd/%s">
+  0097c4 07f5c070 add.w    r0, r7, #0x180
+  0097c8 6368     ldr      r3, [r4, #4]
+  0097ca fff732ea blx      #0x8c30  ; <snprintf@@GLIBC_2.4>
+  0097ce 0023     movs     r3, #0
+  0097d0 07f5c070 add.w    r0, r7, #0x180
+  0097d4 0093     str      r3, [sp]
+  0097d6 6168     ldr      r1, [r4, #4]
+  0097d8 4ff40053 mov.w    r3, #0x2000
+  0097dc a268     ldr      r2, [r4, #8]
+  0097de fff7f0e9 blx      #0x8bc0  ; <mount@@GLIBC_2.4>
+  0097e2 38b1     cbz      r0, #0x97f4
+  0097e4 fff742ea blx      #0x8c6c  ; <__errno_location@@GLIBC_2.4>
+  0097e8 7e49     ldr      r1, [pc, #0x1f8]  ; "Ϊ"
+  0097ea 0346     mov      r3, r0
+  0097ec 8048     ldr      r0, [pc, #0x200]  ; [lit 0x99f0]=0xa22a <"%s: move_partition failed: errno = %d
+">
+  0097ee 1a68     ldr      r2, [r3]
+  0097f0 fff7cce9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  0097f4 7f4b     ldr      r3, [pc, #0x1fc]  ; "E"
+  0097f6 0122     movs     r2, #1
+  0097f8 1a60     str      r2, [r3]
+  0097fa 7f48     ldr      r0, [pc, #0x1fc]  ; [lit 0x99f8]=0x13394 
+  0097fc fff756fb bl       #0x8eac  ; <mount_partition>
+  009800 0246     mov      r2, r0
+  009802 c0b1     cbz      r0, #0x9836
+  009804 7749     ldr      r1, [pc, #0x1dc]  ; "Ϊ"
+  009806 7d48     ldr      r0, [pc, #0x1f4]  ; [lit 0x99fc]=0xa251 <"%s: mounting /usr as ext2 failed(%d), trying no-compress
+">
+  009808 fff7c0e9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  00980c 7c48     ldr      r0, [pc, #0x1f0]  ; "H4"
+  00980e fff74dfb bl       #0x8eac  ; <mount_partition>
+  009812 0246     mov      r2, r0
+  009814 78b1     cbz      r0, #0x9836
+  009816 7349     ldr      r1, [pc, #0x1cc]  ; "Ϊ"
+  009818 7a48     ldr      r0, [pc, #0x1e8]  ; [lit 0x9a04]=0xa28b <"%s: mounting /usr as ext2(no-compress) failed(%d), trying cramfs
+">
+  00981a fff7b8e9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  00981e 7a48     ldr      r0, [pc, #0x1e8]  ; [lit 0x9a08]=0x13380 
+  009820 fff744fb bl       #0x8eac  ; <mount_partition>
+  009824 0246     mov      r2, r0
+  009826 30b1     cbz      r0, #0x9836
+  009828 7848     ldr      r0, [pc, #0x1e0]  ; "͢"
+  00982a 6e49     ldr      r1, [pc, #0x1b8]  ; "Ϊ"
+  00982c fff7aee9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  009830 7748     ldr      r0, [pc, #0x1dc]  ; [lit 0x9a10]=0x133a8 
+  009832 fff73bfb bl       #0x8eac  ; <mount_partition>
+  009836 7748     ldr      r0, [pc, #0x1dc]  ; "l3"
+  009838 fff738fb bl       #0x8eac  ; <mount_partition>
+  00983c 7648     ldr      r0, [pc, #0x1d8]  ; [lit 0x9a18]=0x134ac 
+  00983e fff735fb bl       #0x8eac  ; <mount_partition>
+  009842 7648     ldr      r0, [pc, #0x1d8]  ; "D3"
+  009844 fff732fb bl       #0x8eac  ; <mount_partition>
+  009848 0246     mov      r2, r0
+  00984a 30b1     cbz      r0, #0x985a
+  00984c 7448     ldr      r0, [pc, #0x1d0]  ; [lit 0x9a20]=0xa302 <"%s: mounting compressed /system failed(%d), trying vfat
+">
+  00984e 6549     ldr      r1, [pc, #0x194]  ; "Ϊ"
+  009850 fff79ce9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  009854 7348     ldr      r0, [pc, #0x1cc]  ; "X3"
+  009856 fff729fb bl       #0x8eac  ; <mount_partition>
+  00985a 7348     ldr      r0, [pc, #0x1cc]  ; "03"
+  00985c fff726fb bl       #0x8eac  ; <mount_partition>
+  009860 0246     mov      r2, r0
+  009862 18b1     cbz      r0, #0x986c
+  009864 7148     ldr      r0, [pc, #0x1c4]  ; [lit 0x9a2c]=0xa33b <"%s: mounting /setting failed(%d).
+">
+  009866 5f49     ldr      r1, [pc, #0x17c]  ; "Ϊ"
+  009868 fff790e9 blx      #0x8b8c  ; <printf@@GLIBC_2.4>
+  00986c 7048     ldr      r0, [pc, #0x1c0]  ; "\4"
+  00986e fff71dfb bl       #0x8eac  ; <mount_partition>
+  009872 7048     ldr      r0, [pc, #0x1c0]  ; "44"
+  009874 fff71afb bl       #0x8eac  ; <mount_partition>
+  009878 6f48     ldr      r0, [pc, #0x1bc]  ; [lit 0x9a38]=0x13498 
+  00987a fff717fb bl       #0x8eac  ; <mount_partition>
+  00987e fff7e1fd bl       #0x9444  ; <check_oreore2>
+  009882 6e4b     ldr      r3, [pc, #0x1b8]  ; [lit 0x9a3c]=0x144d8 
+  009884 1b68     ldr      r3, [r3]
+  009886 0bb1     cbz      r3, #0x988c
+  009888 fff78cfe bl       #0x95a4  ; <set_oreore_env>
+  00988c 6c4b     ldr      r3, [pc, #0x1b0]  ; [lit 0x9a40]=0x144fc 
+  00988e 1b68     ldr      r3, [r3]
+  009890 002b     cmp      r3, #0
+  009892 40f07081 bne.w    #0x9b76
+  009896 0322     movs     r2, #3
+  009898 6a49     ldr      r1, [pc, #0x1a8]  ; "Ĝ"
+  00989a 07f5c070 add.w    r0, r7, #0x180
+  00989e fff75ee9 blx      #0x8b5c  ; <memcpy@@GLIBC_2.4>
+  0098a2 0121     movs     r1, #1
+  0098a4 6848     ldr      r0, [pc, #0x1a0]  ; [lit 0x9a48]=0xa35e <"/proc/udm/drivers">
+  0098a6 fff7d8e8 blx      #0x8a58  ; <open@@GLIBC_2.4>
+  0098aa 051e     subs     r5, r0, #0
+  0098ac 08da     bge      #0x98c0
+  0098ae 674a     ldr      r2, [pc, #0x19c]  ; "Ӝ"
+  0098b0 674b     ldr      r3, [pc, #0x19c]  ; [lit 0x9a50]=0x134c8 
+  0098b2 6849     ldr      r1, [pc, #0x1a0]  ; [lit 0x9a54]=0xa370 <"init %s:(%d): %s: error open /proc/udm/drivers
+">
+  0098b4 0092     str      r2, [sp]
+  0098b6 1868     ldr      r0, [r3]
+  0098b8 ac23     movs     r3, #0xac
+  0098ba fff78ee9 blx      #0x8bd8  ; <fprintf@@GLIBC_2.4>
+  0098be 07e0     b        #0x98d0
+  0098c0 07f5c071 add.w    r1, r7, #0x180
+  0098c4 0322     movs     r2, #3
+  0098c6 fff72ce9 blx      #0x8b20  ; <write@@GLIBC_2.4>
+  0098ca 2846     mov      r0, r5
+  0098cc fff772e9 blx      #0x8bb4  ; <close@@GLIBC_2.4>
+  0098d0 1f21     movs     r1, #0x1f
+  0098d2 6148     ldr      r0, [pc, #0x184]  ; "2"
+  0098d4 fff732fa bl       #0x8d3c  ; <insmod_drivers>
+  0098d8 fff7bafd bl       #0x9450  ; <check_oreore3>
+  0098dc 3368     ldr      r3, [r6]
+  0098de 002b     cmp      r3, #0
+  0098e0 00f00681 beq.w    #0x9af0
+  0098e4 0021     movs     r1, #0
+  0098e6 4ff48072 mov.w    r2, #0x100
+  0098ea 3846     mov      r0, r7
+  0098ec fff7f8e8 blx      #0x8ae0  ; <memset@@GLIBC_2.4>
+  0098f0 d4f85801 ldr.w    r0, [r4, #0x158]
+  0098f4 fff706e9 blx      #0x8b04  ; <umount@@GLIBC_2.4>
+  0098f8 0022     movs     r2, #0
+  0098fa d4f85431 ldr.w    r3, [r4, #0x154]
+  0098fe 7f21     movs     r1, #0x7f
+  009900 c7f80022 str.w    r2, [r7, #0x200]
+  009904 07f58070 add.w    r0, r7, #0x100
+  009908 c7f80422 str.w    r2, [r7, #0x204]
+  00990c 534a     ldr      r2, [pc, #0x14c]  ; [lit 0x9a5c]=0xa3a0 <"dosfsck -n -v %s">
+  00990e fff790e9 blx      #0x8c30  ; <snprintf@@GLIBC_2.4>
+  009912 07f58070 add.w    r0, r7, #0x100
+  009916 5249     ldr      r1, [pc, #0x148]  ; [lit 0x9a60]=0xa3f9 <"r">
+  009918 fff770e9 blx      #0x8bfc  ; <popen@@GLIBC_2.4>
+  00991c 0546     mov      r5, r0
+  00991e 0028     cmp      r0, #0
+  009920 40f0b080 bne.w    #0x9a84
+  009924 4f48     ldr      r0, [pc, #0x13c]  ; [lit 0x9a64]=0xa3b1 <"init: popen">
+  009926 fff7e8e8 blx      #0x8af8  ; <perror@@GLIBC_2.4>
+  00992a bce0     b        #0x9aa6
+  00992c 07f5c070 add.w    r0, r7, #0x180
+  009930 4d49     ldr      r1, [pc, #0x134]  ; [lit 0x9a68]=0xa3bd <"bytes per logical sector">
+  009932 0023     movs     r3, #0
+  009934 87f8cf31 strb.w   r3, [r7, #0x1cf]
+  009938 fff734e9 blx      #0x8ba4  ; <strstr@@GLIBC_2.4>
+  00993c 68b1     cbz      r0, #0x995a
+  00993e 4b49     ldr      r1, [pc, #0x12c]  ; "֣"
+  009940 07f50172 add.w    r2, r7, #0x204
+  009944 07f5c070 add.w    r0, r7, #0x180
+  009948 fff7fce8 blx      #0x8b44  ; <sscanf@@GLIBC_2.4>
+  00994c 484b     ldr      r3, [pc, #0x120]  ; [lit 0x9a70]=0x134c0 
+  00994e 4949     ldr      r1, [pc, #0x124]  ; "ڣ"
+  009950 494a     ldr      r2, [pc, #0x124]  ; "Ӫ"
+  009952 1868     ldr      r0, [r3]
+  009954 d7f80432 ldr.w    r3, [r7, #0x204]
+  009958 12e0     b        #0x9980
+  00995a 07f5c070 add.w    r0, r7, #0x180
+  00995e 4749     ldr      r1, [pc, #0x11c]  ; [lit 0x9a7c]=0xa3e9 <"bytes per cluster">
+  009960 fff720e9 blx      #0x8ba4  ; <strstr@@GLIBC_2.4>
+  009964 70b1     cbz      r0, #0x9984
+  009966 4149     ldr      r1, [pc, #0x104]  ; "֣"
+  009968 07f50072 add.w    r2, r7, #0x200
+  00996c 07f5c070 add.w    r0, r7, #0x180
+  009970 fff7e8e8 blx      #0x8b44  ; <sscanf@@GLIBC_2.4>
+  009974 3e4b     ldr      r3, [pc, #0xf8]  ; [lit 0x9a70]=0x134c0 
+  009976 4249     ldr      r1, [pc, #0x108]  ; [lit 0x9a80]=0xa3fb <"%s(): bpc=%ld
+">
+  009978 3f4a     ldr      r2, [pc, #0xfc]  ; "Ӫ"
+  00997a 1868     ldr      r0, [r3]
+  00997c d7f80032 ldr.w    r3, [r7, #0x200]
+  009980 fff72ae9 blx      #0x8bd8  ; <fprintf@@GLIBC_2.4>
+  009984 d7f80412 ldr.w    r1, [r7, #0x204]
+  009988 0029     cmp      r1, #0
+  00998a 7bd0     beq      #0x9a84
+  00998c d7f80002 ldr.w    r0, [r7, #0x200]
+  009990 0028     cmp      r0, #0
+  009992 77d0     beq      #0x9a84
+  009994 fff7f4e8 blx      #0x8b80  ; <__aeabi_uidiv@@GCC_3.5>
+  009998 8046     mov      r8, r0
+  00999a 7ee0     b        #0x9a9a
+  00999c 0833     adds     r3, #8
+  00999e 0100     movs     r1, r0
+  0099a0 e444     add      ip, ip
+  0099a2 0100     movs     r1, r0
+  0099a4 36a1     adr      r1, #0xd8
+  0099a6 0000     movs     r0, r0
+  0099a8 0c32     adds     r2, #0xc
+  0099aa 0100     movs     r1, r0
+  0099ac 4ba1     adr      r1, #0x12c
+  0099ae 0000     movs     r0, r0
+  0099b0 5aa1     adr      r1, #0x168
+  0099b2 0000     movs     r0, r0
+  0099b4 61a1     adr      r1, #0x184
+  0099b6 0000     movs     r0, r0
+  0099b8 93a1     adr      r1, #0x24c
+  0099ba 0000     movs     r0, r0
+  0099bc a4a1     adr      r1, #0x290
+  0099be 0000     movs     r0, r0
+  0099c0 bea1     adr      r1, #0x2f8
+  0099c2 0000     movs     r0, r0
+  0099c4 dca1     adr      r1, #0x370
+  0099c6 0000     movs     r0, r0
+  0099c8 1990     str      r0, [sp, #0x64]
+  0099ca 0000     movs     r0, r0
+  0099cc ec31     adds     r1, #0xec
+  0099ce 0100     movs     r1, r0
+  0099d0 dc44     add      ip, fp
+  0099d2 0100     movs     r1, r0
+  0099d4 d044     add      r8, sl
+  0099d6 0100     movs     r1, r0
+  0099d8 eda1     adr      r1, #0x3b4
+  0099da 0000     movs     r0, r0
+  0099dc 809e     ldr      r6, [sp, #0x200]
+  0099de 0000     movs     r0, r0
+  0099e0 f5a1     adr      r1, #0x3d4
+  0099e2 0000     movs     r0, r0
+  0099e4 ceaa     add      r2, sp, #0x338
+  0099e6 0000     movs     r0, r0
+  0099e8 fca1     adr      r1, #0x3f0
+  0099ea 0000     movs     r0, r0
+  0099ec 1fa2     adr      r2, #0x7c
+  0099ee 0000     movs     r0, r0
+  0099f0 2aa2     adr      r2, #0xa8
+  0099f2 0000     movs     r0, r0
+  0099f4 0845     cmp      r0, r1
+  0099f6 0100     movs     r1, r0
+  0099f8 9433     adds     r3, #0x94
+  0099fa 0100     movs     r1, r0
+  0099fc 51a2     adr      r2, #0x144
+  0099fe 0000     movs     r0, r0
+  009a00 4834     adds     r4, #0x48
+  009a02 0100     movs     r1, r0
+  009a04 8ba2     adr      r2, #0x22c
+  009a06 0000     movs     r0, r0
+  009a08 8033     adds     r3, #0x80
+  009a0a 0100     movs     r1, r0
+  009a0c cda2     adr      r2, #0x334
+  009a0e 0000     movs     r0, r0
+  009a10 a833     adds     r3, #0xa8
+  009a12 0100     movs     r1, r0
+  009a14 6c33     adds     r3, #0x6c
+  009a16 0100     movs     r1, r0
+  009a18 ac34     adds     r4, #0xac
+  009a1a 0100     movs     r1, r0
+  009a1c 4433     adds     r3, #0x44
+  009a1e 0100     movs     r1, r0
+  009a20 02a3     adr      r3, #8
+  009a22 0000     movs     r0, r0
+  009a24 5833     adds     r3, #0x58
+  009a26 0100     movs     r1, r0
+  009a28 3033     adds     r3, #0x30
+  009a2a 0100     movs     r1, r0
+  009a2c 3ba3     adr      r3, #0xec
+  009a2e 0000     movs     r0, r0
+  009a30 5c34     adds     r4, #0x5c
+  009a32 0100     movs     r1, r0
+  009a34 3434     adds     r4, #0x34
+  009a36 0100     movs     r1, r0
+  009a38 9834     adds     r4, #0x98
+  009a3a 0100     movs     r1, r0
+  009a3c d844     add      r8, fp
+  009a3e 0100     movs     r1, r0
+  009a40 fc44     add      ip, pc
+  009a42 0100     movs     r1, r0
+  009a44 c49c     ldr      r4, [sp, #0x310]
+  009a46 0000     movs     r0, r0
+  009a48 5ea3     adr      r3, #0x178
+  009a4a 0000     movs     r0, r0
+  009a4c d39c     ldr      r4, [sp, #0x34c]
+  009a4e 0000     movs     r0, r0
+  009a50 c834     adds     r4, #0xc8
+  009a52 0100     movs     r1, r0
+  009a54 70a3     adr      r3, #0x1c0
+  009a56 0000     movs     r0, r0
+  009a58 1032     adds     r2, #0x10
+  009a5a 0100     movs     r1, r0
+  009a5c a0a3     adr      r3, #0x280
+  009a5e 0000     movs     r0, r0
+  009a60 f9a3     adr      r3, #0x3e4
+  009a62 0000     movs     r0, r0
+  009a64 b1a3     adr      r3, #0x2c4
+  009a66 0000     movs     r0, r0
+  009a68 bda3     adr      r3, #0x2f4
+  009a6a 0000     movs     r0, r0
+  009a6c d6a3     adr      r3, #0x358
+  009a6e 0000     movs     r0, r0
+  009a70 c034     adds     r4, #0xc0
+  009a72 0100     movs     r1, r0
+  009a74 daa3     adr      r3, #0x368
+  009a76 0000     movs     r0, r0
+  009a78 d3aa     add      r2, sp, #0x34c
+  009a7a 0000     movs     r0, r0
+  009a7c e9a3     adr      r3, #0x3a4
+  009a7e 0000     movs     r0, r0
+  009a80 fba3     adr      r3, #0x3ec
+  009a82 0000     movs     r0, r0
+  009a84 07f5c070 add.w    r0, r7, #0x180
+  009a88 4f21     movs     r1, #0x4f
+  009a8a 2a46     mov      r2, r5
+  009a8c fff710e8 blx      #0x8ab0  ; <fgets@@GLIBC_2.4>
+  009a90 0028     cmp      r0, #0
+  009a92 7ff44baf bne.w    #0x992c
+  009a96 4ff0ff38 mov.w    r8, #-1
+  009a9a 2846     mov      r0, r5
+  009a9c fff71ae8 blx      #0x8ad4  ; <pclose@@GLIBC_2.4>
+  009aa0 b8f1000f cmp.w    r8, #0
+  009aa4 0cda     bge      #0x9ac0
+  009aa6 404b     ldr      r3, [pc, #0x100]  ; [lit 0x9ba8]=0xaaac <"main">
+  009aa8 2025     movs     r5, #0x20
+  009aaa 4049     ldr      r1, [pc, #0x100]  ; [lit 0x9bac]=0xa40a <"init %s:(%d): %s cannot get cluster spec. using default(%d).
+">
+  009aac a846     mov      r8, r5
+  009aae 0195     str      r5, [sp, #4]
+  009ab0 0093     str      r3, [sp]
+  009ab2 3f4b     ldr      r3, [pc, #0xfc]  ; [lit 0x9bb0]=0x134c8 
+  009ab4 3f4a     ldr      r2, [pc, #0xfc]  ; "Ϊ"
+  009ab6 1868     ldr      r0, [r3]
+  009ab8 40f26b33 movw     r3, #0x36b
+  009abc fff78ce8 blx      #0x8bd8  ; <fprintf@@GLIBC_2.4>
+  009ac0 d4f85431 ldr.w    r3, [r4, #0x154]
+  009ac4 4ff48071 mov.w    r1, #0x100
+  009ac8 3b4a     ldr      r2, [pc, #0xec]  ; [lit 0x9bb8]=0xa448 <"/sbin/mkdosfs %s -s %d %s">
+  009aca 3846     mov      r0, r7
+  009acc cdf80080 str.w    r8, [sp]
+  009ad0 0193     str      r3, [sp, #4]
+  009ad2 3a4b     ldr      r3, [pc, #0xe8]  ; [lit 0x9bbc]=0xa462 <"-f 1">
+  009ad4 fff7ace8 blx      #0x8c30  ; <snprintf@@GLIBC_2.4>
+  009ad8 3846     mov      r0, r7
+  009ada fef7f0ef blx      #0x8abc  ; <system@@GLIBC_2.4>
+  009ade 3848     ldr      r0, [pc, #0xe0]  ; "\4"
+  009ae0 fff7e4f9 bl       #0x8eac  ; <mount_partition>
+  009ae4 3748     ldr      r0, [pc, #0xdc]  ; "3"
+  009ae6 fff7e1f9 bl       #0x8eac  ; <mount_partition>
+  009aea 3748     ldr      r0, [pc, #0xdc]  ; [lit 0x9bc8]=0xa467 <"/usr/bin/swap_prepare.sh">
+  009aec fef7e6ef blx      #0x8abc  ; <system@@GLIBC_2.4>
+  009af0 364b     ldr      r3, [pc, #0xd8]  ; [lit 0x9bcc]=0x14500 
+  009af2 1b68     ldr      r3, [r3]
+  009af4 23b1     cbz      r3, #0x9b00
+  009af6 3648     ldr      r0, [pc, #0xd8]  ; [lit 0x9bd0]=0xa480 <"LD_PRELOAD=/usr/tool/libkmcsup.so.2.0.0">
+  009af8 fff70cf9 bl       #0x8d14  ; <profile_entry>
+  009afc 3448     ldr      r0, [pc, #0xd0]  ; [lit 0x9bd0]=0xa480 <"LD_PRELOAD=/usr/tool/libkmcsup.so.2.0.0">
+  009afe 1de0     b        #0x9b3c
+  009b00 344b     ldr      r3, [pc, #0xd0]  ; [lit 0x9bd4]=0x144d4 
+  009b02 1b68     ldr      r3, [r3]
+  009b04 23b1     cbz      r3, #0x9b10
+  009b06 3448     ldr      r0, [pc, #0xd0]  ; [lit 0x9bd8]=0xa4a8 <"LD_PRELOAD=/usr/tool/libsonyefence.so">
+  009b08 fff704f9 bl       #0x8d14  ; <profile_entry>
+  009b0c 3248     ldr      r0, [pc, #0xc8]  ; [lit 0x9bd8]=0xa4a8 <"LD_PRELOAD=/usr/tool/libsonyefence.so">
+  009b0e 15e0     b        #0x9b3c
+  009b10 324b     ldr      r3, [pc, #0xc8]  ; [lit 0x9bdc]=0x144e0 
+  009b12 1b68     ldr      r3, [r3]
+  009b14 a3b1     cbz      r3, #0x9b40
+  009b16 3248     ldr      r0, [pc, #0xc8]  ; "Τ"
+  009b18 fff7fcf8 bl       #0x8d14  ; <profile_entry>
+  009b1c 3148     ldr      r0, [pc, #0xc4]  ; [lit 0x9be4]=0xa4ee <"DUMA_MALLOC_0_STRATEGY=1">
+  009b1e fff73ce8 blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009b22 3148     ldr      r0, [pc, #0xc4]  ; [lit 0x9be8]=0xa507 <"DUMA_PROTECT_FREE=1">
+  009b24 fff738e8 blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009b28 3048     ldr      r0, [pc, #0xc0]  ; [lit 0x9bec]=0xa51b <"DUMA_ALIGNMENT=4">
+  009b2a fff736e8 blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009b2e 3048     ldr      r0, [pc, #0xc0]  ; [lit 0x9bf0]=0xa52c <"DUMA_OUTPUT_FILE=/root/dumaLog.txt">
+  009b30 fff732e8 blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009b34 2f48     ldr      r0, [pc, #0xbc]  ; [lit 0x9bf4]=0xa54f <"echo 1000000 > /proc/sys/vm/max_map_count">
+  009b36 fef7c2ef blx      #0x8abc  ; <system@@GLIBC_2.4>
+  009b3a 2948     ldr      r0, [pc, #0xa4]  ; "Τ"
+  009b3c fff72ce8 blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009b40 2d4b     ldr      r3, [pc, #0xb4]  ; [lit 0x9bf8]=0x144f0 
+  009b42 1b68     ldr      r3, [r3]
+  009b44 33b1     cbz      r3, #0x9b54
+  009b46 2d48     ldr      r0, [pc, #0xb4]  ; [lit 0x9bfc]=0xa579 <"GDB">
+  009b48 fff7e4f8 bl       #0x8d14  ; <profile_entry>
+  009b4c 2c48     ldr      r0, [pc, #0xb0]  ; [lit 0x9c00]=0xa57d <"/usr/bin/bootin.elf">
+  009b4e fef7b6ef blx      #0x8abc  ; <system@@GLIBC_2.4>
+  009b52 02e0     b        #0x9b5a
+  009b54 2a48     ldr      r0, [pc, #0xa8]  ; [lit 0x9c00]=0xa57d <"/usr/bin/bootin.elf">
+  009b56 fff77df9 bl       #0x8e54  ; <run_bg_process>
+  009b5a 2a4b     ldr      r3, [pc, #0xa8]  ; [lit 0x9c04]=0x144f4 
+  009b5c 1b68     ldr      r3, [r3]
+  009b5e 13b1     cbz      r3, #0x9b66
+  009b60 2948     ldr      r0, [pc, #0xa4]  ; [lit 0x9c08]=0xa591 <"/usr/bin/sen.elf">
+  009b62 fff777f9 bl       #0x8e54  ; <run_bg_process>
+  009b66 2948     ldr      r0, [pc, #0xa4]  ; [lit 0x9c0c]=0xa5a2 <"/usr/bin/net_cmdd.elf">
+  009b68 fff774f9 bl       #0x8e54  ; <run_bg_process>
+  009b6c 2848     ldr      r0, [pc, #0xa0]  ; [lit 0x9c10]=0xa5b8 <"<<init end>>">
+  009b6e fff7d1f8 bl       #0x8d14  ; <profile_entry>
+  009b72 fff7c1f8 bl       #0x8cf8  ; <profile_exit>
+  009b76 3368     ldr      r3, [r6]
+  009b78 13b9     cbnz     r3, #0x9b80
+  009b7a 1248     ldr      r0, [pc, #0x48]  ; "3"
+  009b7c fff796f9 bl       #0x8eac  ; <mount_partition>
+  009b80 2448     ldr      r0, [pc, #0x90]  ; "ť"
+  009b82 fff70ae8 blx      #0x8b98  ; <putenv@@GLIBC_2.4>
+  009b86 fff7b7f8 bl       #0x8cf8  ; <profile_exit>
+  009b8a fff77dfd bl       #0x9688  ; <launch_shell>
+  009b8e 084b     ldr      r3, [pc, #0x20]  ; [lit 0x9bb0]=0x134c8 
+  009b90 2149     ldr      r1, [pc, #0x84]  ; "ѥ"
+  009b92 084a     ldr      r2, [pc, #0x20]  ; "Ϊ"
+  009b94 1868     ldr      r0, [r3]
+  009b96 40f2bd33 movw     r3, #0x3bd
+  009b9a fff71ee8 blx      #0x8bd8  ; <fprintf@@GLIBC_2.4>
+  009b9e 1f48     ldr      r0, [pc, #0x7c]  ; [lit 0x9c1c]=0xa5f9 <"/bin/ash --login">
+  009ba0 fef78cef blx      #0x8abc  ; <system@@GLIBC_2.4>
+  009ba4 fbe7     b        #0x9b9e
+  009ba6 00bf     nop      
+  009ba8 acaa     add      r2, sp, #0x2b0
+  009baa 0000     movs     r0, r0
+  009bac 0aa4     adr      r4, #0x28
+  009bae 0000     movs     r0, r0
+  009bb0 c834     adds     r4, #0xc8
+  009bb2 0100     movs     r1, r0
+  009bb4 ceaa     add      r2, sp, #0x338
+  009bb6 0000     movs     r0, r0
+  009bb8 48a4     adr      r4, #0x120
+  009bba 0000     movs     r0, r0
+  009bbc 62a4     adr      r4, #0x188
+  009bbe 0000     movs     r0, r0
+  009bc0 5c34     adds     r4, #0x5c
+  009bc2 0100     movs     r1, r0
+  009bc4 1c33     adds     r3, #0x1c
+  009bc6 0100     movs     r1, r0
+  009bc8 67a4     adr      r4, #0x19c
+  009bca 0000     movs     r0, r0
+  009bcc 0045     cmp      r0, r0
+  009bce 0100     movs     r1, r0
+  009bd0 80a4     adr      r4, #0x200
+  009bd2 0000     movs     r0, r0
+  009bd4 d444     add      ip, sl
+  009bd6 0100     movs     r1, r0
+  009bd8 a8a4     adr      r4, #0x2a0
+  009bda 0000     movs     r0, r0
+  009bdc e044     add      r8, ip
+  009bde 0100     movs     r1, r0
+  009be0 cea4     adr      r4, #0x338
+  009be2 0000     movs     r0, r0
+  009be4 eea4     adr      r4, #0x3b8
+  009be6 0000     movs     r0, r0
+  009be8 07a5     adr      r5, #0x1c
+  009bea 0000     movs     r0, r0
+  009bec 1ba5     adr      r5, #0x6c
+  009bee 0000     movs     r0, r0
+  009bf0 2ca5     adr      r5, #0xb0
+  009bf2 0000     movs     r0, r0
+  009bf4 4fa5     adr      r5, #0x13c
+  009bf6 0000     movs     r0, r0
+  009bf8 f044     add      r8, lr
+  009bfa 0100     movs     r1, r0
+  009bfc 79a5     adr      r5, #0x1e4
+  009bfe 0000     movs     r0, r0
+  009c00 7da5     adr      r5, #0x1f4
+  009c02 0000     movs     r0, r0
+  009c04 f444     add      ip, lr
+  009c06 0100     movs     r1, r0
+  009c08 91a5     adr      r5, #0x244
+  009c0a 0000     movs     r0, r0
+  009c0c a2a5     adr      r5, #0x288
+  009c0e 0000     movs     r0, r0
+  009c10 b8a5     adr      r5, #0x2e0
+  009c12 0000     movs     r0, r0
+  009c14 c5a5     adr      r5, #0x314
+  009c16 0000     movs     r0, r0
+  009c18 d1a5     adr      r5, #0x344
+  009c1a 0000     movs     r0, r0
+  009c1c f9a5     adr      r5, #0x3e4
+  009c1e 0000     movs     r0, r0

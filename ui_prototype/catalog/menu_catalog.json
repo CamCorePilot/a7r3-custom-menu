@@ -1,0 +1,1897 @@
+{
+ "source": "Sony Help Guide ILCE-7RM3 (helpguide.sony.net/ilc/1710/v1, en + zh-cn), List of MENU items",
+ "internal_roots": 456,
+ "groups": [
+  {
+   "en": "Using MENU items",
+   "zh": "使用MENU项目"
+  },
+  {
+   "en": "Camera Settings1",
+   "zh": "拍摄设置1"
+  },
+  {
+   "en": "Camera Settings2",
+   "zh": "拍摄设置2"
+  },
+  {
+   "en": "Network",
+   "zh": "网络"
+  },
+  {
+   "en": "Playback",
+   "zh": "播放"
+  },
+  {
+   "en": "Setup",
+   "zh": "设置"
+  },
+  {
+   "en": "My Menu",
+   "zh": "我的菜单"
+  }
+ ],
+ "items": [
+  {
+   "path": [],
+   "en": "Using MENU items",
+   "zh": "使用MENU项目",
+   "tp": "TP0001653096",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "File Format (still image)",
+   "zh": "文件格式（静止影像）",
+   "tp": "TP0001667676",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "RAW File Type (still image)",
+   "zh": "RAW文件类型（静止影像）",
+   "tp": "TP0001661967",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "JPEG Quality (still image)",
+   "zh": "JPEG影像质量（静止影像）",
+   "tp": "TP0001667677",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "JPEG Image Size (still image)",
+   "zh": "JPEG影像尺寸（静止影像）",
+   "tp": "TP0001667675",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Aspect Ratio (still image)",
+   "zh": "纵横比（静止影像）",
+   "tp": "TP0001653121",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "APS-C/Super 35mm",
+   "zh": "APS-C/Super 35mm",
+   "tp": "TP0001629736",
+   "root": "APSCSuper35mm"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Long Exposure NR (still image)",
+   "zh": "长时曝光降噪（静止影像）",
+   "tp": "TP0001629724",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "High ISO NR (still image)",
+   "zh": "高ISO降噪（静止影像）",
+   "tp": "TP0001653164",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Color Space (still image)",
+   "zh": "色彩空间（静止影像）",
+   "tp": "TP0001629727",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Lens Comp.",
+   "zh": "镜头补偿",
+   "tp": "TP0001667697",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Drive Mode",
+   "zh": "拍摄模式",
+   "tp": "TP0001653138",
+   "root": "DriveMode"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Bracket Settings",
+   "zh": "阶段曝光设置",
+   "tp": "TP0001653143",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Shooting still images with a higher resolution (Px. Shift Multi Shoot.)",
+   "zh": "拍摄更高分辨率的静止影像（像素转换多重拍摄）",
+   "tp": "TP0001667682",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Recall (Camera Settings1/Camera Settings2)",
+   "zh": "调出（拍摄设置1/拍摄设置2）",
+   "tp": "TP0001629634",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Memory (Camera Settings1/Camera Settings2)",
+   "zh": "存储（拍摄设置1/拍摄设置2）",
+   "tp": "TP0001629705",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Select Media (Memory recall)",
+   "zh": "选择媒体（调出存储）",
+   "tp": "TP0001667686",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Registering shooting settings to a custom key (Reg Cust Shoot Set)",
+   "zh": "将拍摄设置注册到自定义键（注册自定义拍摄设置）",
+   "tp": "TP0001666494",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Intvl. Shoot. Func.",
+   "zh": "间隔拍摄功能",
+   "tp": "TP0002287116",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Focus Mode",
+   "zh": "对焦模式",
+   "tp": "TP0001661940",
+   "root": "FocusMode"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Priority Set in AF-S",
+   "zh": "AF-S优先级设置",
+   "tp": "TP0001653133",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Priority Set in AF-C",
+   "zh": "AF-C优先级设置",
+   "tp": "TP0001653134",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Focus Area",
+   "zh": "对焦区域",
+   "tp": "TP0001653124",
+   "root": "FocusArea"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Focus Settings",
+   "zh": "对焦设置",
+   "tp": "TP0001629664",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Adjusting the focus area settings to the camera’s orientation (horizontal/vertical) (Swt. V/H AF Area)",
+   "zh": "根据相机朝向（水平/垂直）调整对焦区域设置（换垂直和水平AF区）",
+   "tp": "TP0001666483",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF Illuminator (still image)",
+   "zh": "AF辅助照明（静止影像）",
+   "tp": "TP0001653129",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Center Lock-on AF",
+   "zh": "中央锁定AF",
+   "tp": "TP0001653126",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Face/Eye AF Set.",
+   "zh": "人脸/眼部AF设置",
+   "tp": "TP0001667680",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF Track Sens (still image)",
+   "zh": "AF跟踪灵敏度（静止影像）",
+   "tp": "TP0001661956",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF System (still image)",
+   "zh": "AF系统（静止影像）",
+   "tp": "TP0001662005",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Aperture Drive in AF (still image)",
+   "zh": "AF光圈驱动（静止影像）",
+   "tp": "TP0001979556",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF w/ shutter (still image)",
+   "zh": "半按快门AF（静止影像）",
+   "tp": "TP0001629667",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Pre-AF (still image)",
+   "zh": "预先AF（静止影像）",
+   "tp": "TP0001653128",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Eye-Start AF (still image)",
+   "zh": "Eye-Start AF（静止影像）",
+   "tp": "TP0001629731",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Registering the current focus area (AF Area Regist.) (still image)",
+   "zh": "注册当前的对焦区域（AF区域注册功能）（静止影像）",
+   "tp": "TP0001666484",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Deleting a registered AF Area (Del. Reg. AF Area)",
+   "zh": "删除所注册的自动对焦区域（删除注册的AF区域）",
+   "tp": "TP0001666485",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF Area Auto Clear",
+   "zh": "AF区域自动清除",
+   "tp": "TP0001661974",
+   "root": "AfAreaAutoClear"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Disp. cont. AF area",
+   "zh": "显示连续AF区域",
+   "tp": "TP0001653130",
+   "root": "DispContAFArea"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Phase Detect. Area",
+   "zh": "相位检测区域",
+   "tp": "TP0001630439",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF Micro Adj.",
+   "zh": "AF 微调",
+   "tp": "TP0001629663",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Exposure Comp.",
+   "zh": "曝光补偿",
+   "tp": "TP0001653135",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Reset EV Comp.",
+   "zh": "重置EV补偿",
+   "tp": "TP0001653137",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "ISO",
+   "zh": "ISO",
+   "tp": "TP0001653145",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "ISO AUTO Min. SS",
+   "zh": "ISO AUTO最小速度",
+   "tp": "TP0001653146",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Metering Mode",
+   "zh": "测光模式",
+   "tp": "TP0001629671",
+   "root": "MeteringMode"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Face Prty in Mlti Mtr",
+   "zh": "多重测光时人脸优先",
+   "tp": "TP0001667678",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Spot Metering Point",
+   "zh": "点测光点",
+   "tp": "TP0001661957",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Exposure step",
+   "zh": "曝光步级",
+   "tp": "TP0001629677",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AEL w/ shutter (still image)",
+   "zh": "快门AEL（静止影像）",
+   "tp": "TP0001629673",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Exposure Std. Adjust",
+   "zh": "曝光标准调整",
+   "tp": "TP0001661958",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Flash Mode",
+   "zh": "闪光模式",
+   "tp": "TP0001653114",
+   "root": "FlashMode"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Flash Comp.",
+   "zh": "闪光补偿",
+   "tp": "TP0001653115",
+   "root": "FlashComp"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Exp.comp.set",
+   "zh": "曝光补偿设置",
+   "tp": "TP0001629674",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Wireless Flash",
+   "zh": "无线闪光灯",
+   "tp": "TP0001661930",
+   "root": "WirelessFlash"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Red Eye Reduction",
+   "zh": "减轻红眼闪光",
+   "tp": "TP0001629721",
+   "root": "RedEyeReduction"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "External Flash Set.",
+   "zh": "外置闪光灯设置",
+   "tp": "TP0002287117",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "White Balance",
+   "zh": "白平衡模式",
+   "tp": "TP0001653149",
+   "root": "WhiteBalance"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Priority Set in AWB",
+   "zh": "AWB优先级设置",
+   "tp": "TP0001661950",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "D-Range Opt. (DRO)",
+   "zh": "动态范围优化 (DRO)",
+   "tp": "TP0001653147",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Auto HDR",
+   "zh": "自动HDR",
+   "tp": "TP0001653148",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Creative Style",
+   "zh": "创意风格",
+   "tp": "TP0001653152",
+   "root": "CreativeStyle"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Picture Effect",
+   "zh": "照片效果",
+   "tp": "TP0001653151",
+   "root": "PictureEffect"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Picture Profile",
+   "zh": "图片配置文件",
+   "tp": "TP0001661955",
+   "root": "PictureProfile"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Focus Magnifier",
+   "zh": "放大对焦",
+   "tp": "TP0001629665",
+   "root": "FocusMagnifier"
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Focus Magnif. Time",
+   "zh": "对焦放大时间",
+   "tp": "TP0001629656",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Initial Focus Mag. (still image)",
+   "zh": "初始对焦放大倍率（静止影像）",
+   "tp": "TP0001661937",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "AF in Focus Mag. (still image)",
+   "zh": "放大对焦中AF（静止影像）",
+   "tp": "TP0001662004",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "MF Assist (still image)",
+   "zh": "MF帮助（静止影像）",
+   "tp": "TP0001653127",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Peaking Setting",
+   "zh": "峰值设定",
+   "tp": "TP0001667673",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Anti-flicker Shoot. (still image)",
+   "zh": "防闪烁拍摄（静止影像）",
+   "tp": "TP0001661945",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Face Registration (New Registration)",
+   "zh": "人脸登记（新登记）",
+   "tp": "TP0001629718",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Face Registration (Order Exchanging)",
+   "zh": "人脸登记 （交换顺序）",
+   "tp": "TP0001629719",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Face Registration (Delete)",
+   "zh": "人脸登记 （删除）",
+   "tp": "TP0001653163",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings1"
+   ],
+   "en": "Regist. Faces Priority",
+   "zh": "登记的人脸优先",
+   "tp": "TP0001667681",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Movie: Exposure Mode",
+   "zh": "动态影像：曝光模式",
+   "tp": "TP0001653107",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "S&Q Motion: Exposure Mode",
+   "zh": "慢和快动作: 曝光模式",
+   "tp": "TP0001666488",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "File Format (movie)",
+   "zh": "文件格式（动态影像）",
+   "tp": "TP0001653154",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Record Setting (movie)",
+   "zh": "记录设置（动态影像）",
+   "tp": "TP0001653155",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "S&Q Settings",
+   "zh": "慢和快设置",
+   "tp": "TP0001661952",
+   "root": "SQSettings"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Proxy Recording",
+   "zh": "Proxy录制",
+   "tp": "TP0001667428",
+   "root": "ProxyRecording"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "AF drive speed (movie)",
+   "zh": "AF驱动速度（动态影像）",
+   "tp": "TP0001662014",
+   "root": "AFDriveSpeedMovie"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "AF Track Sens (movie)",
+   "zh": "AF跟踪灵敏度（动态影像）",
+   "tp": "TP0001661964",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Auto Slow Shut. (movie)",
+   "zh": "自动低速快门（动态影像）",
+   "tp": "TP0001629702",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Audio Recording",
+   "zh": "录音",
+   "tp": "TP0001629698",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Audio Rec Level",
+   "zh": "录音音量",
+   "tp": "TP0001629699",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Audio Level Display",
+   "zh": "音频等级显示",
+   "tp": "TP0001653160",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Audio Out Timing",
+   "zh": "音频输出时刻",
+   "tp": "TP0001629700",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Wind Noise Reduct.",
+   "zh": "减少风噪声",
+   "tp": "TP0001629701",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Marker Display (movie)",
+   "zh": "标记显示（动态影像）",
+   "tp": "TP0001653157",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Marker Settings (movie)",
+   "zh": "标记设置（动态影像）",
+   "tp": "TP0001653158",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Video Light Mode",
+   "zh": "视频灯模式",
+   "tp": "TP0001661978",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Movie w/ shutter",
+   "zh": "快门录制动态影像",
+   "tp": "TP0001666492",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Silent Shooting (still image)",
+   "zh": "静音拍摄（静止影像）",
+   "tp": "TP0001661969",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "e-Front Curtain Shut.",
+   "zh": "电子前帘快门",
+   "tp": "TP0001629734",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Release w/o Lens",
+   "zh": "无镜头时释放快门",
+   "tp": "TP0001629733",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Release w/o Card",
+   "zh": "无存储卡时释放快门",
+   "tp": "TP0001653167",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "SteadyShot",
+   "zh": "SteadyShot",
+   "tp": "TP0001661981",
+   "root": "SteadyShot"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "SteadyShot Settings",
+   "zh": "SteadyShot设置",
+   "tp": "TP0001661980",
+   "root": "SteadyShotSettings"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Clear Image Zoom/Digital Zoom (Zoom)",
+   "zh": "清晰影像缩放/数字变焦（变焦）",
+   "tp": "TP0001661985",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Zoom Setting",
+   "zh": "变焦设置",
+   "tp": "TP0001629637",
+   "root": "ZoomSetting"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Zoom Ring Rotate",
+   "zh": "变焦环旋转",
+   "tp": "TP0001662013",
+   "root": "ZoomRingRotate"
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "DISP Button (Monitor/Finder)",
+   "zh": "DISP按钮 （显示屏/取景器）",
+   "tp": "TP0001653118",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "FINDER/MONITOR",
+   "zh": "FINDER/MONITOR",
+   "tp": "TP0001629732",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Finder Frame Rate (still image)",
+   "zh": "取景器帧速率（静止影像）",
+   "tp": "TP0001662017",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Zebra Setting",
+   "zh": "斑马线设定",
+   "tp": "TP0001667679",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Grid Line",
+   "zh": "网格线",
+   "tp": "TP0001653165",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Exposure Set. Guide",
+   "zh": "曝光设置指南",
+   "tp": "TP0001653136",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Live View Display",
+   "zh": "实时取景显示",
+   "tp": "TP0001629730",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Displaying continuous shooting remaining time indicator (Cont. Shoot. Length)",
+   "zh": "显示连拍剩余时间指示（连拍长度）",
+   "tp": "TP0001666486",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Auto Review",
+   "zh": "自动检视",
+   "tp": "TP0001629729",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Custom Key (still image/movie/playback)",
+   "zh": "自定义键（静止影像/动态影像/播放）",
+   "tp": "TP0001667687",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Function Menu Set.",
+   "zh": "功能菜单设置",
+   "tp": "TP0001629706",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Dial Setup",
+   "zh": "转盘设置",
+   "tp": "TP0001629711",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Av/Tv Rotate",
+   "zh": "Av/Tv旋转",
+   "tp": "TP0001667688",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Dial Ev Comp",
+   "zh": "转盘Ev补偿",
+   "tp": "TP0001629678",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "MOVIE Button",
+   "zh": "MOVIE按钮",
+   "tp": "TP0001629703",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Lock Operation Parts",
+   "zh": "锁定操作的部件",
+   "tp": "TP0001666495",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Audio signals",
+   "zh": "音频信号",
+   "tp": "TP0001662018",
+   "root": null
+  },
+  {
+   "path": [
+    "Camera Settings2"
+   ],
+   "en": "Function Ring(Lens)",
+   "zh": "功能环(镜头)",
+   "tp": "TP0001979557",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Snd to Smrtphn Func: Send to Smartphone",
+   "zh": "发送到智能手机功能：发送到智能手机",
+   "tp": "TP0001653186",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Snd to Smrtphn Func: Sending Target (proxy movies)",
+   "zh": "发送到智能手机功能：发送目标（proxy动态影像）",
+   "tp": "TP0001667431",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Send to Computer",
+   "zh": "发送至电脑",
+   "tp": "TP0001653188",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "FTP Transfer Func.",
+   "zh": "FTP传输功能",
+   "tp": "TP0001666502",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "View on TV",
+   "zh": "在电视上观看",
+   "tp": "TP0001653189",
+   "root": "ViewOnTv"
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Ctrl w/ Smartphone",
+   "zh": "使用智能手机控制",
+   "tp": "TP0001661963",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Airplane Mode",
+   "zh": "飞行模式",
+   "tp": "TP0001629799",
+   "root": "AirplaneMode"
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Wi-Fi Settings: WPS Push",
+   "zh": "Wi-Fi设置：WPS按压",
+   "tp": "TP0001629800",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Wi-Fi Settings: Access Point Set.",
+   "zh": "Wi-Fi设置：访问点手动设置",
+   "tp": "TP0001629801",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Wi-Fi Settings: Disp MAC Address",
+   "zh": "Wi-Fi设置：显示MAC地址",
+   "tp": "TP0001629803",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Wi-Fi Settings: SSID/PW Reset",
+   "zh": "Wi-Fi设置: SSID/密码复位",
+   "tp": "TP0001629804",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Bluetooth Settings",
+   "zh": "Bluetooth设置",
+   "tp": "TP0001661982",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Loc. Info. Link Set.",
+   "zh": "位置信息链接设置",
+   "tp": "TP0001662032",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Bluetooth Rmt Ctrl",
+   "zh": "Bluetooth遥控",
+   "tp": "TP0002287120",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Edit Device Name",
+   "zh": "编辑装置名称",
+   "tp": "TP0001629802",
+   "root": "EditDeviceName"
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Importing root certification to the camera (Imp Root Certificate)",
+   "zh": "将根证书导入相机（导入根证书）",
+   "tp": "TP0001666505",
+   "root": null
+  },
+  {
+   "path": [
+    "Network"
+   ],
+   "en": "Reset Network Set.",
+   "zh": "复位网络设置",
+   "tp": "TP0001662019",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Protecting images (Protect)",
+   "zh": "保护影像（保护）",
+   "tp": "TP0001629757",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Rotating an image (Rotate)",
+   "zh": "旋转影像（旋转）",
+   "tp": "TP0001629756",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Deleting multiple selected images (Delete)",
+   "zh": "删除多张所选影像（删除）",
+   "tp": "TP0001629749",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Rating",
+   "zh": "分级",
+   "tp": "TP0001667684",
+   "root": "Rating"
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Rating Set(Cust Key)",
+   "zh": "分级设置(自定义键)",
+   "tp": "TP0001667685",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Specifying images to be printed (Specify Printing)",
+   "zh": "指定要打印的影像（指定打印）",
+   "tp": "TP0001629752",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Copying images from one memory card to another (Copy)",
+   "zh": "将影像从一张存储卡复制到另一张（复制）",
+   "tp": "TP0001661947",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Photo Capture",
+   "zh": "照片捕获",
+   "tp": "TP0001661932",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Enlarging an image being played back (Enlarge Image)",
+   "zh": "放大正在播放的影像（放大）",
+   "tp": "TP0001653169",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Enlarge Init. Mag.",
+   "zh": "放大初始放大倍率",
+   "tp": "TP0001661936",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Enlarge Initial Pos.",
+   "zh": "放大初始位置",
+   "tp": "TP0001661939",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Playing back images using slideshow (Slide Show)",
+   "zh": "使用幻灯片播放播放影像（幻灯片播放）",
+   "tp": "TP0001629755",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Selecting which memory card to play back (Select PB Media)",
+   "zh": "选择要播放的存储卡（选择播放媒体）",
+   "tp": "TP0001661949",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Switching between still images and movies (View Mode)",
+   "zh": "在静止影像和动态影像之间切换（观看模式）",
+   "tp": "TP0001629753",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Playing back images on the image index screen (Image Index)",
+   "zh": "在影像索引画面上播放影像（影像索引）",
+   "tp": "TP0001629746",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Display as Group",
+   "zh": "以组显示",
+   "tp": "TP0001667430",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Rotating recorded images automatically (Display Rotation)",
+   "zh": "自动旋转所记录的影像（显示旋转）",
+   "tp": "TP0001629754",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Setting the method for jumping between images (Image Jump Setting)",
+   "zh": "设定在影像之间跳转的方式（影像跳转设置）",
+   "tp": "TP0001667683",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "Cont. PB for Intvl.",
+   "zh": "间隔连续播放",
+   "tp": "TP0002287118",
+   "root": null
+  },
+  {
+   "path": [
+    "Playback"
+   ],
+   "en": "PB Speed for Intvl",
+   "zh": "间隔播放速度",
+   "tp": "TP0002287119",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Monitor Brightness",
+   "zh": "显示屏亮度",
+   "tp": "TP0001653173",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Viewfinder Bright.",
+   "zh": "取景器亮度",
+   "tp": "TP0001653174",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Finder Color Temp.",
+   "zh": "取景器色温",
+   "tp": "TP0001662016",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Gamma Disp. Assist",
+   "zh": "伽玛显示辅助",
+   "tp": "TP0001661991",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Volume Settings",
+   "zh": "音量设置",
+   "tp": "TP0001629763",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Delete confirm.",
+   "zh": "删除确认画面",
+   "tp": "TP0001629768",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Display Quality",
+   "zh": "显示质量",
+   "tp": "TP0001629769",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Pwr Save Start Time",
+   "zh": "自动关机开始时间",
+   "tp": "TP0001653176",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Auto Pwr OFF Temp.",
+   "zh": "自动关机温度",
+   "tp": "TP0001666501",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "NTSC/PAL Selector",
+   "zh": "NTSC/PAL选择器",
+   "tp": "TP0001630222",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Cleaning Mode",
+   "zh": "清洁模式",
+   "tp": "TP0001629771",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Touch Operation",
+   "zh": "触摸操作",
+   "tp": "TP0001662006",
+   "root": "TouchOperation"
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Touch Panel/Pad",
+   "zh": "触摸屏/触摸板",
+   "tp": "TP0001667674",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Touch Pad Settings",
+   "zh": "触摸板设置",
+   "tp": "TP0001667426",
+   "root": "TouchPadSettings"
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Demo Mode",
+   "zh": "演示模式",
+   "tp": "TP0001629772",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "TC/UB Settings",
+   "zh": "TC/UB设置",
+   "tp": "TP0001661960",
+   "root": "TCUBSettings"
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "IR Remote Ctrl",
+   "zh": "IR遥控",
+   "tp": "TP0001661931",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "HDMI Settings: HDMI Resolution",
+   "zh": "HDMI设置： HDMI分辨率",
+   "tp": "TP0001629773",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "HDMI Settings: 24p/60p Output (movie) (Only for 1080 60i compatible models)",
+   "zh": "HDMI设置：24p/60p输出切换（动态影像）（仅限于兼容1080 60i的型号）",
+   "tp": "TP0001653177",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "HDMI Settings: HDMI Info. Display",
+   "zh": "HDMI设置：HDMI信息显示",
+   "tp": "TP0001629777",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "HDMI Settings: TC Output (movie)",
+   "zh": "HDMI设置：TC输出（动态影像）",
+   "tp": "TP0001661959",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "HDMI Settings: REC Control (movie)",
+   "zh": "HDMI设置：REC控制（动态影像）",
+   "tp": "TP0001661934",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "HDMI Settings: CTRL FOR HDMI",
+   "zh": "HDMI设置： HDMI控制",
+   "tp": "TP0001629774",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "4K Output Sel. (movie)",
+   "zh": "4K输出选择（动态影像）",
+   "tp": "TP0001661928",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "USB Connection",
+   "zh": "USB连接",
+   "tp": "TP0001629775",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "USB LUN Setting",
+   "zh": "USB LUN设定",
+   "tp": "TP0001629776",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "USB Power Supply",
+   "zh": "USB电源供给",
+   "tp": "TP0001653178",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "PC Remote Settings: Still Img. Save Dest.",
+   "zh": "电脑遥控设置: 静态影像保存目的地",
+   "tp": "TP0001661953",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "PC Remote Settings: RAW+J PC Save Img",
+   "zh": "电脑遥控设置: RAW+J电脑保存影像",
+   "tp": "TP0001661944",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Language",
+   "zh": "语言",
+   "tp": "TP0001630221",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Date/Time Setup",
+   "zh": "日期时间设置",
+   "tp": "TP0001629778",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Area Setting",
+   "zh": "区域设置",
+   "tp": "TP0001629779",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Copyright Info",
+   "zh": "版权信息",
+   "tp": "TP0001653179",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Format",
+   "zh": "格式化",
+   "tp": "TP0001629780",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "File Number",
+   "zh": "文件序号",
+   "tp": "TP0001661961",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Set File Name",
+   "zh": "设置文件名",
+   "tp": "TP0001661970",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Rec. Media Settings: Prioritize Rec. Media",
+   "zh": "摄像媒体设置: 优先摄像媒体",
+   "tp": "TP0001667689",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Rec. Media Settings: Recording Mode",
+   "zh": "摄像媒体设置：记录模式",
+   "tp": "TP0001667690",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Rec. Media Settings: Auto Switch Media",
+   "zh": "摄像媒体设置：自动切换摄像媒体",
+   "tp": "TP0001667691",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Select REC Folder",
+   "zh": "选择REC文件夹",
+   "tp": "TP0001629782",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "New Folder",
+   "zh": "新文件夹",
+   "tp": "TP0001629783",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Folder Name",
+   "zh": "文件夹名",
+   "tp": "TP0001629784",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Recover Image DB",
+   "zh": "修复影像数据库",
+   "tp": "TP0001629785",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Display Media Info.",
+   "zh": "显示媒体信息",
+   "tp": "TP0001629786",
+   "root": null
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Version",
+   "zh": "版本",
+   "tp": "TP0001629787",
+   "root": "Version"
+  },
+  {
+   "path": [
+    "Setup"
+   ],
+   "en": "Setting Reset",
+   "zh": "出厂重置",
+   "tp": "TP0001629789",
+   "root": null
+  },
+  {
+   "path": [
+    "My Menu"
+   ],
+   "en": "Add Item",
+   "zh": "添加项目",
+   "tp": "TP0001666496",
+   "root": "AddItem"
+  },
+  {
+   "path": [
+    "My Menu"
+   ],
+   "en": "Sort Item",
+   "zh": "排序项目",
+   "tp": "TP0001666497",
+   "root": null
+  },
+  {
+   "path": [
+    "My Menu"
+   ],
+   "en": "Delete Item",
+   "zh": "删除项目",
+   "tp": "TP0001666498",
+   "root": "DeleteItem"
+  },
+  {
+   "path": [
+    "My Menu"
+   ],
+   "en": "Delete Page",
+   "zh": "删除页面",
+   "tp": "TP0001666499",
+   "root": null
+  },
+  {
+   "path": [
+    "My Menu"
+   ],
+   "en": "Delete All",
+   "zh": "全部删除",
+   "tp": "TP0001666500",
+   "root": null
+  }
+ ]
+}

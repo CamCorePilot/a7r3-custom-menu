@@ -1,0 +1,13 @@
+{
+ "外置闪光灯设置": "view/EXT_FLASH_MENU_SETTING",
+ "存储（拍摄设置1/拍摄设置2）": "view/SETTING_SAVE",
+ "动态范围优化 (DRO)": "view/DRO",
+ "自动HDR": "view/DRO",
+ "斑马线设定": "view/CUSTOMZEBRA",
+ "慢和快设置": "view/SLOWQUICK_FRAMERATE",
+ "人脸登记（新登记）": "view/IRLAUNCHER",
+ "人脸登记 （交换顺序）": "view/IRLAUNCHER",
+ "人脸登记 （删除）": "view/IRLAUNCHER",
+ "设定在影像之间跳转的方式（影像跳转设置）": "view/GROUP_SELECTION_CALENDAR",
+ "分级设置(自定义键)": "view/RATINGLIMITSETTING"
+}

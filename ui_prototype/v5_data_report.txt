@@ -1,0 +1,87 @@
+links exact: 119
+links ambiguous resolved: 10
+links skipped leaf: 69
+links none: 8
+settings in S: 128
+curated resolved: DriveMode, FocusMode, FocusArea, MeteringMode, ISOSensitivity, WhiteBalance, CreativeStyle, DRO_Auto_HDR, StlImageRecordFormat, RawFileType, StlImageJPEGQuality, StillImageSize, StlImageAspectRatio, FlashMode, SilentShutter, StillSteadyShot, CustomPeakingLevel, CustomPeakingColor, Zebra, CustomGridLine, CustomAutoReview, CustomStillShutterType, CustomFrontCurtainShutter, CustomFinderLCD, SetupLCDBrightness, SetupAudioSignals, AirplaneMode, StillAFIlluminator
+curated unresolved: FaceAFSettings, BracketSetting
+total options: 676
+JSON size KB: 35.7
+unlinked items (gi.ii):
+0.5
+0.9
+0.11
+0.13
+0.14
+0.16
+0.22
+0.26
+0.33
+0.34
+0.48
+0.54
+0.57
+0.58
+0.62
+0.67
+0.69
+0.70
+0.71
+1.4
+1.15
+1.23
+1.24
+1.27
+1.30
+2.0
+2.1
+2.2
+2.3
+2.4
+2.5
+2.7
+2.8
+2.9
+2.10
+2.11
+2.12
+2.14
+2.15
+2.16
+3.0
+3.1
+3.2
+3.3
+3.4
+3.5
+3.6
+3.7
+3.8
+3.11
+3.13
+3.14
+3.17
+3.18
+4.9
+4.10
+4.13
+4.18
+4.20
+4.21
+4.30
+4.31
+4.32
+4.33
+4.35
+4.38
+4.39
+4.40
+4.42
+4.43
+4.44
+4.45
+5.0
+5.1
+5.2
+5.3
+5.4

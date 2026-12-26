@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <EditText android:id="@+id/host" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="camera IP" android:text="192.168.122.1" android:inputType="text" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <EditText android:id="@+id/frames" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:hint="frames" android:text="8" android:inputType="number" />
+        <EditText android:id="@+id/step" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:hint="step +/-1/3/7" android:text="3" android:inputType="numberSigned" />
+        <EditText android:id="@+id/interval" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:hint="interval s" android:text="0" android:inputType="numberDecimal" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <CheckBox android:id="@+id/rewind" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="rewind" />
+        <CheckBox android:id="@+id/dry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="dry-run" />
+        <CheckBox android:id="@+id/stop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="auto-stop" />
+        <CheckBox android:id="@+id/usb" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="USB" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <EditText android:id="@+id/symm" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:hint="symmetric K (0=off)" android:text="2" android:inputType="number" />
+        <CheckBox android:id="@+id/dl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="download" android:checked="true" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/connect" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Connect" />
+        <Button android:id="@+id/start" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Start" />
+        <Button android:id="@+id/close" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Close" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <TextView android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:typeface="monospace" android:textSize="12sp" />
+    </ScrollView>
+</LinearLayout>

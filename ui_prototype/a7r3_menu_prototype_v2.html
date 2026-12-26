@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>α7R III 菜单原型 v2 · 静默仪表 · 640×480</title>
+<style>
+/* ============ 设计令牌（全部颜色只在这里定义；暗红模式 = 换一套令牌） ============ */
+:root{
+  --k0:#000;                         /* 屏幕黑 */
+  --k2:#141415;                      /* 按下/悬停底 */
+  --ln:rgba(255,255,255,.15);        /* 发丝线 1px */
+  --ln2:rgba(255,255,255,.34);       /* 强线 / 刻度 */
+  --t1:#F3F2EF; --t2:#ABAAA6; --t3:#7E7D79;   /* 文字三级（对黑底 ≥ 4.5:1） */
+  --ac:#FF6A1F;                      /* 唯一强调色：只表示"在哪里 / 开着" */
+  --ui:"Noto Sans SC","Microsoft YaHei UI","Yu Gothic UI",system-ui,sans-serif;
+  --num:"Bahnschrift","Segoe UI Variable Display","Noto Sans SC",system-ui,sans-serif;
+}
+.screen.red{ --t1:#FF7A6C; --t2:#E8645A; --t3:#CC5046; --ac:#FF3B2A;
+  --ln:rgba(255,80,60,.20); --ln2:rgba(255,80,60,.44); }
+
+/* ============ 页面外壳（不属于相机屏幕） ============ */
+*{box-sizing:border-box}
+html,body{margin:0;background:#070707;color:#cfcfcc;font-family:var(--ui)}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 16px 56px}
+.chrome{width:min(100%,900px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.chrome .ttl b{color:#fff;font-weight:500;font-size:16px}
+.chrome .ttl span{color:#8f8f8b;font-size:13px;margin-left:10px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+.cg{display:flex;border:1px solid #333}
+.cg button{all:unset;cursor:pointer;padding:5px 11px;font-size:13px;color:#9a9a96;border-left:1px solid #2a2a2a}
+.cg button:first-child{border-left:0}
+.cg button.on{background:#e9e8e4;color:#000}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.device{zoom:var(--z,1)}
+.device .bezel{padding:14px;background:#0d0d0e;border:1px solid #1d1d1f}
+.legend,.spec{width:min(100%,900px);font-size:13px;line-height:1.65;color:#9d9d99}
+.legend h3,.spec h3{margin:0 0 8px;font-size:13px;font-weight:500;color:#e9e8e4;letter-spacing:.04em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.legend p,.spec p{margin:0 0 4px}
+.k{display:inline-block;padding:0 5px;border:1px solid #3a3a3a;font-family:var(--num);font-size:12px;color:#e9e8e4}
+.spec{border-top:1px solid #222;padding-top:18px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.sw div{width:104px}
+.sw i{display:block;height:30px;border:1px solid #333}
+.sw span{display:block;font-size:12px;color:#8f8f8b;margin-top:3px}
+table.sp{border-collapse:collapse;width:100%;margin:4px 0 14px}
+table.sp td,table.sp th{border-bottom:1px solid #222;padding:4px 8px 4px 0;text-align:left;font-weight:400;font-size:12.5px;vertical-align:top}
+table.sp th{color:#e9e8e4}
+body.shot{padding:0;gap:0;background:#000}
+body.shot .chrome,body.shot .legend,body.shot .spec{display:none}
+body.shot .device{zoom:1!important}
+body.shot .device .bezel{padding:0;border:0;background:none}
+
+/* ============ 相机屏幕 640×480 ============ */
+.screen{position:relative;width:640px;height:480px;overflow:hidden;background:var(--k0);color:var(--t1);
+  font:400 18px/1.2 var(--ui);user-select:none;-webkit-user-select:none;cursor:default}
+.screen *{box-sizing:border-box;margin:0;padding:0}
+.screen svg{display:block}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.mi{font-family:var(--num);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+
+/* 对焦框：四角括号（AF 框隐喻）。用 8 个矩形绘制 = 机内 8 次矩形填充 */
+.fx{position:absolute;inset:-1px;pointer-events:none;--c:var(--ac);--l:14px;--w:2px;background-repeat:no-repeat;
+  background-image:
+   linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+   linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+   linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),
+   linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));
+  background-position:left top,left top,right top,right top,left bottom,left bottom,right bottom,right bottom;
+  background-size:var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l),
+                  var(--l) var(--w),var(--w) var(--l),var(--l) var(--w),var(--w) var(--l)}
+.fx.dim{--c:var(--t3)}
+
+.led{display:inline-block;width:10px;height:10px;border:1px solid var(--t3);flex:none}
+.led.on{background:var(--ac);border-color:var(--ac)}
+
+/* 顶栏 */
+.top{position:absolute;left:0;top:0;width:640px;height:40px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top .g{display:flex;align-items:center;gap:14px;font-family:var(--num);font-size:17px;color:var(--t2);white-space:nowrap}
+.top b{font-weight:500;color:var(--t1);letter-spacing:.04em}
+.top .mod{display:flex;align-items:center;gap:6px}
+.bat{display:inline-flex;gap:2px}.bat i{width:6px;height:13px;border:1px solid var(--t2)}
+.bat i.on{background:var(--t1);border-color:var(--t1)}
+
+/* 左栏 */
+.rail{position:absolute;left:0;top:40px;width:76px;height:404px;border-right:1px solid var(--ln);padding-top:8px}
+.tab{position:relative;width:75px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;color:var(--t3);font-size:16px;cursor:pointer}
+.tab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter}
+.tab.on{color:var(--t1)}
+.tab.on::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;background:var(--ac)}
+
+
+/* 主区 */
+.main{position:absolute;left:76px;top:40px;width:564px;height:292px;padding:0 20px 0 24px}
+.head{height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--ln)}
+.head h2{font-weight:300;font-size:30px;line-height:1;letter-spacing:.03em}
+.head .pg{display:flex;align-items:center;gap:12px;padding-bottom:3px}
+.pgbar{display:flex;gap:3px}.pgbar i{width:14px;height:4px;background:var(--ln2)}.pgbar i.on{background:var(--ac)}
+
+/* 速调：3×2 发丝格 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:120px 120px;height:240px}
+.cell{position:relative;padding:12px 14px 10px;display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);cursor:pointer;min-width:0}
+.cell:nth-child(3n){border-right:0}.cell:nth-child(n+4){border-bottom:0}
+.cell .t{display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--t2)}
+.cell .v{font-size:26px;line-height:1.15;color:var(--t1);white-space:nowrap}
+.cell .s{font-size:18px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:22px}
+
+/* 列表 */
+.list{height:240px}
+.row{position:relative;height:60px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--ln);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .l{min-width:0}
+.row .lab{font-size:24px;line-height:1.15;color:var(--t1);white-space:nowrap}
+.row .desc{display:none;font-size:18px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;margin-top:1px}
+.row .val{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:100%;min-width:64px;padding-left:16px;font-family:var(--num);font-size:24px;
+  color:var(--t1);white-space:nowrap}
+.row.sel .val{color:var(--ac)}
+
+/* 底部调节坞：固定位置的"当前项调节器" */
+.dock{position:absolute;left:100px;top:332px;width:520px;height:112px;border-top:1px solid var(--ln2);padding-top:10px}
+.dock .dd{height:22px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--t2)}
+.dock .dsc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}
+.dock .ins{position:relative;margin-top:8px;height:52px}
+.seg{display:flex;height:52px;border:1px solid var(--ln2)}
+.sg{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;color:var(--t2);
+  border-left:1px solid var(--ln);cursor:pointer;white-space:nowrap}
+.sg:first-child{border-left:0}
+.sg.on{background:var(--t1);color:#000;font-weight:500}
+.sg.off{color:var(--t3);cursor:default}
+.seg.one{width:200px}
+.fr{display:inline-block;border:1.5px solid currentColor;flex:none}
+.note{height:52px;display:flex;align-items:center;gap:10px;font-size:20px;color:var(--t1)}
+.rul{display:flex;gap:8px;height:52px}
+.rul .b{width:52px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);
+  font-family:var(--num);font-size:28px;color:var(--t1);cursor:pointer}
+.rul .sc{flex:1;min-width:0;cursor:ew-resize;touch-action:none}
+.rul svg{width:100%;height:52px}
+.rul line{stroke:var(--ln2);stroke-width:1}.rul line.mj{stroke:var(--t2)}
+.rul text{fill:var(--t3);font:16px var(--num)}
+.rul .pt{fill:var(--ac)}.rul .pl{stroke:var(--ac);stroke-width:2}
+
+/* 底栏 */
+.foot{position:absolute;left:0;top:444px;width:640px;height:36px;border-top:1px solid var(--ln);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:17px;color:var(--t2)}
+.hints{display:flex;gap:16px;align-items:center}
+.hint{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.key{display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:22px;padding:0 5px;
+  border:1px solid var(--ln2);font-family:var(--num);font-size:16px;color:var(--t1)}
+.msg{font-family:var(--num);color:var(--ac);white-space:nowrap}
+
+/* 聚焦 = 整块强调色实心 + 黑字（哈苏/索尼/富士/OM 的选中样式）；调节坞内用四角括号表示"已锁定调节" */
+.row.act,.cell.act,.tab.act{background:var(--ac);color:#000}
+.row.act .lab,.row.act .val,.row.act .desc,.cell.act .t,.cell.act .v,.cell.act .s{color:#000}
+.row.act .led,.cell.act .led{border-color:#000}
+.row.act .led.on,.cell.act .led.on{background:#000;border-color:#000}
+.tab.act::before{background:#000}
+.cell.sel::after{content:"";position:absolute;inset:0;border:1px solid var(--ac);pointer-events:none}
+
+/* ===== 信息密度：静谧 / 均衡 / 仪表 ===== */
+.screen[data-d="calm"] .micro,.screen[data-d="calm"] .cell .s,.screen[data-d="calm"] .dsc,
+.screen[data-d="calm"] .top .x,.screen[data-d="calm"] .md{display:none}
+.screen[data-d="inst"] .row .desc{display:block}
+.screen[data-d="inst"] .dsc{visibility:hidden}
+.screen:not([data-d="inst"]) .data{display:none}
+
+/* ===== 取景 HUD（概念预览：叠加层） ===== */
+.hv{position:absolute;inset:0}
+.hv .scene{position:absolute;inset:0;width:640px;height:480px}
+.screen.red .scene{filter:grayscale(1) sepia(1) hue-rotate(-45deg) saturate(5) brightness(.75)}
+.mk{position:absolute;background:rgba(0,0,0,.78)}
+.mk.h{left:0;right:0}.mk.t{top:0;border-bottom:1px solid var(--ac)}.mk.b{bottom:0;border-top:1px solid var(--ac)}
+.mk.v{top:0;bottom:0}.mk.l{left:0;border-right:1px solid var(--ac)}.mk.r{right:0;border-left:1px solid var(--ac)}
+.mk .mi{position:absolute;left:12px;bottom:6px;color:var(--ac)}
+.mk.v .mi{left:auto;right:8px;top:8px;bottom:auto}
+.chips{position:absolute;left:16px;top:12px;display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 10px;border:1px solid var(--ln2);background:rgba(0,0,0,.55);
+  font-family:var(--num);font-size:17px;color:var(--t1);white-space:nowrap}
+.chip b{font-weight:500;background:var(--t1);color:#000;margin:0 -10px;padding:0 10px;height:100%;display:inline-flex;align-items:center}
+.menubtn{position:absolute;right:16px;top:8px;width:52px;height:52px;border:1px solid var(--ln2);background:rgba(0,0,0,.55);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menubtn i{display:block;width:22px;height:2px;background:var(--t1)}
+.xp{position:absolute;left:24px;bottom:20px;display:flex;gap:30px;align-items:flex-end}
+.xv .u{display:block;margin-bottom:2px}
+.xv .n{font:300 44px/1 var(--num);color:var(--t1);letter-spacing:.01em}
+.xv .n small{font-size:26px;font-weight:400;color:var(--t2)}
+.ev{position:absolute;left:24px;bottom:84px;width:372px;height:34px}
+.ev svg{width:372px;height:34px}.ev line{stroke:var(--ln2);stroke-width:1}.ev line.mj{stroke:var(--t1)}
+.ev text{fill:var(--t2);font:16px var(--num)}.ev .pt{fill:var(--ac)}
+.hg{position:absolute;right:20px;bottom:22px;width:136px;height:64px;border:1px solid var(--ln2);background:rgba(0,0,0,.55)}
+.hg svg{width:134px;height:62px}.hg rect{fill:var(--t2)}
+.tr{position:absolute;right:20px;bottom:96px;text-align:right;font-family:var(--num);font-size:17px;color:var(--t2);line-height:1.35}
+.lvl{position:absolute;left:260px;top:228px;width:120px;height:24px}
+.lvl svg{width:120px;height:24px}.lvl line{stroke:var(--t1);stroke-width:1.5}.lvl .z{stroke:var(--ac)}
+.rg{position:absolute;width:14px;height:14px}
+.rg::before,.rg::after{content:"";position:absolute;background:var(--t2)}
+.rg::before{left:6px;top:0;width:1px;height:14px}.rg::after{top:6px;left:0;height:1px;width:14px}
+.screen[data-d="calm"] .hv .x,.screen:not([data-d="inst"]) .hv .xi{display:none}
+.screen[data-d="calm"] .ev,.screen[data-d="calm"] .hg{display:none}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="ttl"><b>α7R III 菜单原型 v2</b><span>静默仪表 · Silent Instrument · 严格 640×480 · <a href="a7r3_menu_prototype.html" style="color:#8f8f8b">v1</a></span></div>
+  <div class="ctl">
+    <div class="cg" id="cgMode"><button data-m="menu">菜单</button><button data-m="hud">取景 HUD</button></div>
+    <div class="cg" id="cgDen"><button data-d="calm">静谧</button><button data-d="mix">均衡</button><button data-d="inst">仪表</button></div>
+    <div class="cg" id="cgRed"><button data-r="0">常规</button><button data-r="1">暗红</button></div>
+    <div class="cg" id="cgZoom"><button data-z="1">1×</button><button data-z="1.5">1.5×</button><button data-z="2">2×</button></div>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="device" id="device"><div class="bezel"><div class="screen" id="screen" data-d="mix"></div></div></div>
+</div>
+
+<section class="legend">
+  <h3>操作映射（提案，可改）· 键盘模拟：方向键 / Enter＝● / Esc＝MENU / 滚轮＝后拨轮 / Shift＋滚轮＝前拨轮</h3>
+  <div class="cols">
+    <div><p><b style="color:#e9e8e4">触控</b></p>
+      <p>点左栏切换栏目；点卡片／行＝聚焦（卡片同时切换）；点行右侧数值＝快速切换；点底部调节坞里的选项直接设值；拖动标尺设值，点 <span class="k">−</span><span class="k">＋</span> 微调。</p></div>
+    <div><p><b style="color:#e9e8e4">五维键</b></p>
+      <p><span class="k">↑↓←→</span> 移动；<span class="k">●</span> 快速切换；在行上按 <span class="k">→</span> 或在最后一行按 <span class="k">↓</span> 进入调节坞（<span class="k">←→</span> 调节，<span class="k">↑</span> 或 <span class="k">●</span> 返回）；<span class="k">MENU</span> 逐级返回，最后回到取景。</p></div>
+    <div><p><b style="color:#e9e8e4">拨轮</b></p>
+      <p>后拨轮：移动焦点（在调节坞内＝调节）。前拨轮：直接调节当前项（在左栏内＝换栏目）。</p></div>
+  </div>
+</section>
+
+<section class="spec">
+  <h3>设计规范（给 Step 3 落地用）</h3>
+  <div class="sw" id="sw"></div>
+  <table class="sp">
+    <tr><th>字号 (px@640×480)</th><td>HUD 大数字 44 Light · 标题 30 Light · 行标签/数值 24 · 卡片值 26 · 调节坞 20 · 正文 18 · 装饰微标 16（仅非关键信息）。功能文字 ≥ 18，任何文字 ≥ 16。</td></tr>
+    <tr><th>热区</th><td>左栏 76×76 · 行 520×60 · 卡片 173×120 · 分段/标尺/±按钮高 52 · 一律 ≥ 52 px（约 5 mm）。</td></tr>
+    <tr><th>线与间距</th><td>发丝线 1 px · 强线/刻度 1 px · 对焦框/强调 2 px · 间距 4/8/10/12/16/24 · 圆角 0 · 无阴影 · 无渐变 · 无模糊 · 无动画（对焦移动只重绘 ≤ 2 个区域）。</td></tr>
+    <tr><th>状态</th><td>默认 / 聚焦（整块橙色实心 + 黑字）/ 记忆焦点（橙色细框或橙色数值）/ 调节中（调节坞四角括号）/ 开（橙色方块 LED）/ 关（空心方块）/ 选中项（反白块）/ 禁用（灰字，不可点，如快门音槽位 3 预留）。</td></tr>
+    <tr><th>绘制原语</th><td>矩形填充 · 1 px 线（刻度、发丝线）· 文字（机内字体）· 单色字形蒙版（图标、箭头，可随调色板/暗红换色）· 大号数字用自制位图字库。全部是矩形+文字，不需要预渲染圆角卡片。</td></tr>
+    <tr><th>暗红模式</th><td>只换令牌（文字/强调/线全部换成红色阶），不靠混合滤镜；取景画面本身的红色化是否能在取景层实现仍待实机验证。</td></tr>
+  </table>
+</section>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scr=$('#screen');
+
+/* ---------- 状态 ---------- */
+const LUTS=['原厂','暖调','清冷','自定义'];
+const SHUT=['关闭','机械','胶片','—'];
+const FREQ={36:'5.180',149:'5.745'};
+const MASKS={'0':'关','2.39':'2.39:1','65':'65:24','1':'1:1'};
+const S={mode:'menu',tab:0,zone:'items',focus:0,d:'mix',red:false,
+  lut:1,w5:true,ch:149,shut:2,raw14:true,steps:15,last:15,ssz:4,touch:true,mask:'2.39',nodim:true,pinch:true,msg:''};
+
+/* ---------- 条目（速调卡片与各栏目行共用同一份定义） ---------- */
+const I={};
+const def=(id,o)=>{I[id]=Object.assign({id},o)};
+const OF=[[0,'关'],[1,'开']];
+def('lut',{type:'enum',title:'LUT 色彩',lab:'硬件 3D LUT',desc:'CamCore 5×9×9 · 8-Bank · 关机自动复位',
+  opts:[[0,'原厂'],[1,'暖调'],[2,'清冷'],[3,'自定义']],get:()=>S.lut,set:v=>{S.lut=v},
+  val:()=>LUTS[S.lut],sub:()=>S.lut?'5×9×9 硬件':'索尼原厂色彩',led:()=>S.lut!==0});
+def('w5',{type:'enum',title:'Wi-Fi',lab:'Wi-Fi 频段',desc:'BCM4339 · 802.11ac 5 GHz 热点',
+  opts:[[0,'2.4 GHz'],[1,'5 GHz']],get:()=>S.w5?1:0,set:v=>{S.w5=!!v},
+  val:()=>S.w5?'5 GHz':'2.4 GHz',sub:()=>S.w5?`CH${S.ch} · ${FREQ[S.ch]}G`:'原厂',led:()=>S.w5});
+def('ch',{type:'enum',lab:'5 GHz 信道',desc:'非 DFS · 国内优先 149',
+  opts:[[36,'CH 36 · 5.180 GHz'],[149,'CH 149 · 5.745 GHz']],get:()=>S.ch,set:v=>{S.ch=v},val:()=>'CH '+S.ch});
+def('shut',{type:'enum',title:'快门音',lab:'电子快门音',desc:'SD 卡加载 · 16 ms 同步 · 连拍抢占',
+  opts:[[0,'关闭'],[1,'1 机械'],[2,'2 胶片'],[3,'3 未配置',true]],get:()=>S.shut,set:v=>{S.shut=v},
+  val:()=>SHUT[S.shut],sub:()=>S.shut?'SD · 16 ms':'静音',led:()=>S.shut!==0});
+def('raw14',{type:'toggle',title:'RAW 位深',lab:'长曝 14-bit RAW',desc:'B 门 / 长曝不再降为 12-bit',
+  opts:OF,get:()=>S.raw14?1:0,set:v=>{S.raw14=!!v},
+  val:()=>S.raw14?'14-bit':'12-bit',sub:()=>S.raw14?'B 门 · 长曝':'索尼原厂策略',led:()=>S.raw14});
+def('steps',{type:'ruler',title:'景深合成',lab:'景深合成 · 张数',desc:'自动步进对焦连拍 · 0＝关闭',
+  min:0,max:50,major:t=>t%5===0,label:t=>t%10===0,fmt:t=>t===0?'OFF':t,
+  get:()=>S.steps,set:v=>{S.steps=v;if(v)S.last=v},
+  val:()=>S.steps?`${S.steps} 张`:'关闭',sub:()=>S.steps?`步长 ${S.ssz}`:'未启用',led:()=>S.steps>0});
+def('ssz',{type:'ruler',lab:'景深合成 · 步长',desc:'1 极细微距 — 10 大景深',
+  min:1,max:10,major:t=>t===1||t===5||t===10,label:t=>t===1||t===5||t===10,
+  get:()=>S.ssz,set:v=>{S.ssz=v},val:()=>String(S.ssz)});
+def('touch',{type:'toggle',title:'触控',lab:'全界面触控',desc:'菜单 · Fn · 回放双指捏合',
+  opts:OF,get:()=>S.touch?1:0,set:v=>{S.touch=!!v},
+  val:()=>S.touch?'全界面':'原厂',sub:()=>S.touch?'含回放捏合':'仅原厂局部',led:()=>S.touch});
+def('mask',{type:'enum',lab:'取景遮幅线',desc:'只叠加参考线，不影响 RAW 记录',
+  opts:[['0','关'],['2.39','2.39:1'],['65','65:24'],['1','1:1']],get:()=>S.mask,set:v=>{S.mask=v},
+  val:()=>MASKS[S.mask],
+  glyph:v=>({'2.39':'<i class="fr" style="width:28px;height:12px"></i>','65':'<i class="fr" style="width:30px;height:11px"></i>','1':'<i class="fr" style="width:16px;height:16px"></i>'}[v]||'')});
+def('red',{type:'toggle',lab:'星空暗红',desc:'暗视觉保护 · 全界面红色调色板',
+  opts:OF,get:()=>S.red?1:0,set:v=>{S.red=!!v},val:()=>S.red?'开':'关',led:()=>S.red});
+def('nodim',{type:'toggle',lab:'解除自动降亮',desc:'录影 / 强光下保持屏幕亮度',
+  opts:OF,get:()=>S.nodim?1:0,set:v=>{S.nodim=!!v},val:()=>S.nodim?'开':'关',led:()=>S.nodim});
+def('pinch',{type:'toggle',lab:'回放双指缩放',desc:'JPEG / RAW 双指捏合',
+  opts:OF,get:()=>S.pinch?1:0,set:v=>{S.pinch=!!v},val:()=>S.pinch?'开':'关',led:()=>S.pinch});
+def('wr',{type:'action',lab:'重启 Wi-Fi 服务',desc:'切换频段后免关机生效',btn:'执行',val:()=>'执行 ›',say:'Wi-Fi 服务已重载'});
+def('ws',{type:'action',lab:'原厂网络设置',desc:'FTP / 蓝牙配对 / 手机连接',btn:'打开',val:()=>'原厂 ›',say:'已跳转原厂网络页'});
+def('rs',{type:'action',lab:'重新扫描 SD 资产',desc:'动态盘符 · SHA-256 校验',btn:'扫描',val:()=>'扫描 ›',say:'SD 资产已重新扫描'});
+def('bg',{type:'info',lab:'启动守护 Boot-Guard',desc:'SD 根目录放 DISABLE_MODS 空文件即跳过全部魔改',val:()=>'就绪'});
+def('so',{type:'action',lab:'打开原厂菜单',desc:'自定义键 / 格式化等冷门项',btn:'打开',val:()=>'原厂 ›',say:'已跳转原厂菜单'});
+
+const IC={
+ q:'<svg viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8"/><rect x="16" y="4" width="8" height="8"/><rect x="4" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/></svg>',
+ i:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="7"/><path d="M14 2v5M14 21v5M2 14h5M21 14h5"/></svg>',
+ d:'<svg viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16"/><path d="M3 11h22M3 17h22"/></svg>',
+ c:'<svg viewBox="0 0 28 28"><path d="M3 11c6-6 16-6 22 0"/><path d="M7 15c4-4 10-4 14 0"/><rect x="12.5" y="19" width="3" height="3"/></svg>',
+ s:'<svg viewBox="0 0 28 28"><path d="M14 3l9 5v12l-9 5-9-5V8z"/><circle cx="14" cy="14" r="3.5"/></svg>'};
+const TABS=[
+ {name:'速调',code:'QUICK',layout:'grid',icon:IC.q,items:[I.lut,I.w5,I.shut,I.raw14,I.steps,I.touch]},
+ {name:'影像',code:'IMAGING',layout:'list',icon:IC.i,items:[I.lut,I.raw14,I.steps,I.ssz]},
+ {name:'显示',code:'DISPLAY',layout:'list',icon:IC.d,items:[I.mask,I.red,I.nodim,I.pinch]},
+ {name:'连接',code:'CONNECT',layout:'list',icon:IC.c,items:[I.w5,I.ch,I.wr,I.ws]},
+ {name:'系统',code:'SYSTEM',layout:'list',icon:IC.s,items:[I.shut,I.rs,I.bg,I.so]}];
+const cur=()=>TABS[S.tab].items[S.focus];
+
+/* ---------- 动作 ---------- */
+let msgTimer=0;
+function say(t){S.msg=t;clearTimeout(msgTimer);msgTimer=setTimeout(()=>{S.msg='';const m=$('#msg');if(m)m.textContent=''},2400)}
+const enabled=it=>it.opts.filter(o=>!o[2]);
+function quick(it){
+  if(it.type==='toggle') it.set(it.get()?0:1);
+  else if(it.type==='enum'){const o=enabled(it);const i=o.findIndex(x=>x[0]===it.get());it.set(o[(i+1)%o.length][0])}
+  else if(it.type==='ruler'){ if(it.min===0){ if(it.get()) it.set(0); else it.set(S.last||15) } else {S.zone='dock';return} }
+  else if(it.type==='action'){say(it.say);return}
+  else return;
+  say(`${it.lab} → ${it.val()}`);
+}
+function adjust(it,d){
+  if(it.type==='ruler'){const v=clamp(it.get()+d,it.min,it.max);if(v!==it.get())it.set(v)}
+  else if(it.type==='toggle') it.set(d>0?1:0);
+  else if(it.type==='enum'){const o=enabled(it);let i=o.findIndex(x=>x[0]===it.get());i=clamp(i+d,0,o.length-1);it.set(o[i][0])}
+  else return;
+  say(`${it.lab} → ${it.val()}`);
+}
+function tabStep(d){S.tab=(S.tab+d+TABS.length)%TABS.length;S.focus=0}
+
+/* ---------- 渲染：顶栏 / 左栏 / 主区 / 调节坞 / 底栏 ---------- */
+const topHtml=()=>`<div class="top"><div class="g"><b>ILCE-7RM3</b><span class="x">FW 3.10</span><span class="mod x"><i class="led on"></i>MOD</span></div>
+ <div class="g"><span>${S.w5?'5G·'+S.ch:'2.4G'}</span><span class="micro x">RAW ${S.raw14?14:12}</span><span>SD1 1,842</span>
+ <span class="bat"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>92%</span></div></div>`;
+const railHtml=()=>`<div class="rail">${TABS.map((t,i)=>`<div class="tab${S.tab===i?' on':''}${S.zone==='rail'&&S.tab===i?' act':''}" data-a="tab:${i}">${t.icon}<span>${t.name}</span></div>`).join('')}</div>`;
+
+const cellHtml=(it,i)=>`<div class="cell${S.focus===i?' sel':''}${S.zone==='items'&&S.focus===i?' act':''}" data-a="quick:${i}"><div class="t"><span>${it.title}</span><i class="led${it.led()?' on':''}"></i></div>
+ <div class="v">${it.val()}</div><div class="s">${it.sub()}</div></div>`;
+const rowHtml=(it,i)=>`<div class="row${S.focus===i?' sel':''}${S.zone==='items'&&S.focus===i?' act':''}" data-a="item:${i}"><div class="l"><div class="lab">${it.lab}</div><div class="desc">${it.desc}</div></div>
+ <div class="val" data-a="quick:${i}"><span>${it.val()}</span>${it.type==='toggle'?`<i class="led${it.led()?' on':''}"></i>`:''}</div></div>`;
+function segHtml(it){const c=it.get();
+  return `<div class="seg">${it.opts.map(([v,t,off])=>`<div class="sg${v===c?' on':''}${off?' off':''}"${off?'':` data-a="opt:${it.id}:${v}"`}>${it.glyph?it.glyph(v):''}${t}</div>`).join('')}</div>`}
+function rulerHtml(it){
+  const W=400,P=8,U=W-2*P,n=it.max-it.min,v=it.get(),x=t=>P+(t-it.min)/n*U;let g=`<line x1="0" x2="${W}" y1="30.5" y2="30.5"/>`;
+  for(let t=it.min;t<=it.max;t++){const X=Math.round(x(t))+.5,mj=it.major(t);
+    g+=`<line class="${mj?'mj':''}" x1="${X}" x2="${X}" y1="${mj?16:22}" y2="30"/>`;
+    if(it.label(t)){const e=t===it.min?0:t===it.max?2:1;g+=`<text x="${[2,X,W-2][e]}" y="49" text-anchor="${['start','middle','end'][e]}">${it.fmt?it.fmt(t):t}</text>`}}
+  const px=Math.round(x(v))+.5;
+  return `<div class="rul"><div class="b" data-a="step:${it.id}:-1">−</div><div class="sc" data-id="${it.id}"><svg viewBox="0 0 ${W} 52" shape-rendering="crispEdges">${g}<path class="pt" d="M${px-6} 3H${px+6}L${px} 13Z"/><line class="pl" x1="${px}" x2="${px}" y1="13" y2="34"/></svg></div><div class="b" data-a="step:${it.id}:1">+</div></div>`}
+function dockHtml(it){
+  let ins;
+  if(it.type==='ruler') ins=rulerHtml(it);
+  else if(it.type==='action') ins=`<div class="seg one"><div class="sg on" data-a="run:${it.id}">${it.btn}</div></div>`;
+  else if(it.type==='info') ins=`<div class="note"><i class="led on"></i>${it.val()}</div>`;
+  else ins=segHtml(it);
+  const tag=it.type==='action'?'EXEC':it.type==='info'?'STATUS':S.zone==='dock'?'ADJUST':'SET';
+  return `<div class="dock"><div class="dd"><span class="dsc">${it.desc}</span><span class="mi md">${tag}</span></div><div class="ins">${ins}${S.zone==='dock'?'<i class="fx"></i>':''}</div></div>`}
+function mainHtml(){
+  const T=TABS[S.tab],it=cur();
+  const head=`<div class="head"><h2>${T.name}</h2><div class="pg"><span class="mi micro">${String(S.tab+1).padStart(2,'0')} / 05 · ${T.code}</span><span class="pgbar">${TABS.map((_,i)=>`<i class="${i===S.tab?'on':''}"></i>`).join('')}</span></div></div>`;
+  const body=T.layout==='grid'?`<div class="grid">${T.items.map(cellHtml).join('')}</div>`:`<div class="list">${T.items.map(rowHtml).join('')}</div>`;
+  return `<div class="main">${head}${body}</div>${dockHtml(it)}`}
+function footHtml(){
+  const H={rail:[['▲▼','选栏目'],['●','进入'],['MENU','取景']],items:[['◀▶▲▼','移动'],['●','切换'],['MENU','返回']],dock:[['◀▶','调节'],['▲','返回'],['MENU','返回']]}[S.zone];
+  return `<div class="foot"><div class="hints">${H.map(([k,t])=>`<span class="hint"><span class="key">${k}</span>${t}</span>`).join('')}</div><span class="msg" id="msg">${S.msg||''}</span></div>`}
+
+/* ---------- 取景 HUD ---------- */
+function hist(){let r='';for(let i=0;i<32;i++){const h=6+34*Math.exp(-(((i-9)/6)**2))+26*Math.exp(-(((i-21)/5)**2))+9*Math.exp(-(((i-29)/2.5)**2));r+=`<rect x="${1+i*4}" y="${62-Math.round(h)}" width="3" height="${Math.round(h)}"/>`}return r}
+function evScale(){let g='<line x1="0" x2="372" y1="14.5" y2="14.5"/>';
+  for(let k=-9;k<=9;k++){const X=Math.round(186+k*(172/9))+.5,mj=k%3===0;g+=`<line class="${mj?'mj':''}" x1="${X}" x2="${X}" y1="${mj?4:8}" y2="14"/>`;
+    if(mj)g+=`<text x="${X}" y="32" text-anchor="middle">${k===0?'0':(k>0?'+':'−')+Math.abs(k/3)}</text>`}
+  const px=Math.round(186+(0.3*3)*(172/9))+.5;return g+`<path class="pt" d="M${px-5} 0H${px+5}L${px} 8Z"/>`}
+function hudHtml(){
+  const m=S.mask,mh=m==='2.39'?106:m==='65'?122:0,mw=m==='1'?80:0,lab=MASKS[m];
+  const masks=mh?`<div class="mk h t" style="height:${mh}px"><span class="mi">${lab} · 640×${480-2*mh}</span></div><div class="mk h b" style="height:${mh}px"></div>`
+    :mw?`<div class="mk v l" style="width:${mw}px"></div><div class="mk v r" style="width:${mw}px"><span class="mi">${lab}</span></div>`:'';
+  const rg=mh?[[10,mh+6],[616,mh+6],[10,480-mh-20],[616,480-mh-20]]:mw?[[mw+6,10],[640-mw-20,10],[mw+6,456],[640-mw-20,456]]:[];
+  return `<div class="hv"><svg class="scene" viewBox="0 0 640 480"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2530"/><stop offset=".62" stop-color="#3a3f45"/><stop offset=".62" stop-color="#0c0e11"/><stop offset="1" stop-color="#050607"/></linearGradient></defs>
+   <rect width="640" height="480" fill="url(#sk)"/><path d="M0 300L90 236 160 282 250 214 340 290 430 232 520 292 640 246V300Z" fill="#12161b"/><rect x="236" y="196" width="168" height="112" fill="none" stroke="#6c7480" stroke-width="1" stroke-dasharray="3 4"/></svg>
+   ${masks}${rg.map(([x,y])=>`<i class="rg xi" style="left:${x}px;top:${y}px"></i>`).join('')}
+   <div class="chips"><span class="chip"><b>M</b></span><span class="chip">AF-C</span>${S.lut?`<span class="chip">LUT ${LUTS[S.lut]}</span>`:''}${m!=='0'?`<span class="chip x">${MASKS[m]}</span>`:''}${S.shut?`<span class="chip x">SND ${S.shut}</span>`:''}${S.steps?`<span class="chip x">BKT ${S.steps}</span>`:''}</div>
+   <div class="menubtn" data-a="mode:menu"><i></i><i></i><i></i></div>
+   <div class="ev"><svg viewBox="0 0 372 34" shape-rendering="crispEdges">${evScale()}</svg></div>
+   <div class="xp"><div class="xv"><span class="mi u">Shutter</span><span class="n">1/250</span></div><div class="xv"><span class="mi u">Aperture</span><span class="n"><small>F</small>1.4</span></div><div class="xv"><span class="mi u">ISO</span><span class="n">400</span></div><div class="xv"><span class="mi u">EV</span><span class="n">+0.3</span></div></div>
+   <div class="hg"><svg viewBox="0 0 134 62" shape-rendering="crispEdges">${hist()}</svg></div>
+   <div class="tr xi"><div>WB 5500K · DRIVE H</div><div>${S.raw14?'RAW 14-bit':'RAW 12-bit'} · SD1</div></div>
+   <div class="lvl xi"><svg viewBox="0 0 120 24" shape-rendering="crispEdges"><line x1="0" x2="48" y1="12.5" y2="12.5"/><line x1="72" x2="120" y1="12.5" y2="12.5"/><line class="z" x1="60.5" x2="60.5" y1="2" y2="22"/></svg></div>
+  </div>`}
+
+/* ---------- 总渲染 ---------- */
+function render(){
+  scr.dataset.d=S.d;scr.classList.toggle('red',S.red);
+  scr.innerHTML=S.mode==='hud'?hudHtml():topHtml()+railHtml()+mainHtml()+footHtml();
+  $$('#cgMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  $$('#cgDen button').forEach(b=>b.classList.toggle('on',b.dataset.d===S.d));
+  $$('#cgRed button').forEach(b=>b.classList.toggle('on',(b.dataset.r==='1')===S.red));
+}
+
+/* ---------- 输入 ---------- */
+function key(k){
+  const T=TABS[S.tab],n=T.items.length,grid=T.layout==='grid',it=cur();
+  if(S.mode==='hud'){if(k==='Enter'||k==='Escape')S.mode='menu';return}
+  if(S.zone==='rail'){
+    if(k==='ArrowUp')tabStep(-1);else if(k==='ArrowDown')tabStep(1);
+    else if(k==='ArrowRight'||k==='Enter')S.zone='items';else if(k==='Escape')S.mode='hud';return}
+  if(S.zone==='items'){
+    const c=S.focus%3,r=Math.floor(S.focus/3);
+    if(grid){
+      if(k==='ArrowRight'&&c<2)S.focus++;
+      else if(k==='ArrowLeft'){if(c>0)S.focus--;else S.zone='rail'}
+      else if(k==='ArrowDown'){if(r<1)S.focus+=3;else S.zone='dock'}
+      else if(k==='ArrowUp'&&r>0)S.focus-=3;
+    }else{
+      if(k==='ArrowDown'){if(S.focus<n-1)S.focus++;else S.zone='dock'}
+      else if(k==='ArrowUp'&&S.focus>0)S.focus--;
+      else if(k==='ArrowRight')S.zone='dock';
+      else if(k==='ArrowLeft')S.zone='rail';
+    }
+    if(k==='Enter')quick(it);
+    if(k==='Escape')S.zone='rail';return}
+  if(S.zone==='dock'){
+    if(k==='ArrowLeft')adjust(it,-1);else if(k==='ArrowRight')adjust(it,1);
+    else if(k==='ArrowUp')S.zone='items';
+    else if(k==='Enter'){if(it.type==='action')say(it.say);else S.zone='items'}
+    else if(k==='Escape')S.zone='items'}}
+document.addEventListener('keydown',e=>{
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter','Escape'].includes(e.key))return;
+  e.preventDefault();key(e.key);render()});
+scr.addEventListener('wheel',e=>{
+  e.preventDefault();if(S.mode==='hud')return;const d=e.deltaY>0?1:-1,it=cur(),n=TABS[S.tab].items.length;
+  if(e.shiftKey){ if(S.zone==='rail')tabStep(d);else adjust(it,d) }                       // 前拨轮
+  else{ if(S.zone==='rail')tabStep(d);else if(S.zone==='items')S.focus=clamp(S.focus+d,0,n-1);else adjust(it,d) } // 后拨轮
+  render()},{passive:false});
+scr.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;const [k,a,b]=el.dataset.a.split(':');
+  if(k==='tab'){S.tab=+a;S.focus=0;S.zone='rail'}
+  else if(k==='item'){S.zone='items';S.focus=+a}
+  else if(k==='quick'){S.zone='items';S.focus=+a;quick(cur())}
+  else if(k==='opt'){const it=I[a],o=it.opts.find(x=>String(x[0])===b);it.set(o[0]);S.zone='dock';say(`${it.lab} → ${it.val()}`)}
+  else if(k==='step'){const it=I[a];S.zone='dock';adjust(it,+b)}
+  else if(k==='run'){S.zone='dock';say(I[a].say)}
+  else if(k==='mode'){S.mode=a}
+  render()});
+let drag=null;
+function rulSet(e){const sc=$('.rul .sc',scr);if(!sc||!drag)return;const it=I[drag],r=sc.getBoundingClientRect(),W=400,P=8;
+  const f=clamp((e.clientX-r.left)/r.width,0,1),v=clamp(Math.round(it.min+((f*W-P)/(W-2*P))*(it.max-it.min)),it.min,it.max);
+  if(v!==it.get()){it.set(v);S.zone='dock';say(`${it.lab} → ${it.val()}`);render()}}
+scr.addEventListener('pointerdown',e=>{const sc=e.target.closest('.rul .sc');if(!sc)return;drag=sc.dataset.id;rulSet(e)});
+document.addEventListener('pointermove',e=>{if(drag)rulSet(e)});
+document.addEventListener('pointerup',()=>{drag=null});
+
+/* ---------- 页面外壳 ---------- */
+$('#cgMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.m;render()}});
+$('#cgDen').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.d=b.dataset.d;render()}});
+$('#cgRed').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.red=b.dataset.r==='1';render()}});
+function zoom(z){$('#device').style.setProperty('--z',z);$$('#cgZoom button').forEach(b=>b.classList.toggle('on',b.dataset.z==String(z)))}
+$('#cgZoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+$('#sw').innerHTML=[['#000000','屏幕黑'],['#F3F2EF','文字 1'],['#ABAAA6','文字 2'],['#7E7D79','文字 3 / 装饰'],['#FF6A1F','强调（唯一）'],['#FF3B2A','暗红强调'],['rgba(255,255,255,.15)','发丝线'],['rgba(255,255,255,.34)','强线 / 刻度']]
+  .map(([c,t])=>`<div><i style="background:${c}"></i><span>${c.startsWith('rgba')?'1px 线':c} · ${t}</span></div>`).join('');
+
+/* ---------- 启动：支持 #t=&f=&z=&d=&m=&r=&k=&shot=1&audit=1 ---------- */
+const H=new URLSearchParams(location.hash.slice(1));
+if(H.has('t'))S.tab=clamp(+H.get('t'),0,4);
+if(H.has('f'))S.focus=clamp(+H.get('f'),0,TABS[S.tab].items.length-1);
+if(H.has('z'))S.zone=H.get('z');
+if(H.has('d'))S.d=H.get('d');
+if(H.has('m'))S.mode=H.get('m');
+if(H.get('r')==='1')S.red=true;
+if(H.has('k'))S.mask=H.get('k');
+if(H.get('shot')==='1')document.body.classList.add('shot');
+zoom(+(H.get('zoom')||1));
+render();
+
+/* ---------- 自检（#audit=1 时把结果写进页面，供无头浏览器读取） ---------- */
+function lum(c){const m=c.match(/\w\w/g).map(h=>parseInt(h,16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*m[0]+.7152*m[1]+.0722*m[2]}
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+function audit(){
+  const out={fonts:{},small:[],hits:[],contrast:{}},keep={...S};
+  const st=[];TABS.forEach((_,t)=>['mix','inst'].forEach(d=>st.push({mode:'menu',tab:t,d})));st.push({mode:'hud',tab:0,d:'mix'},{mode:'hud',tab:0,d:'inst'});
+  for(const s of st){Object.assign(S,s,{zone:'items',focus:0});render();
+    $$('*',scr).forEach(el=>{if(!el.getClientRects().length)return;
+      if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){const fs=parseFloat(getComputedStyle(el).fontSize);out.fonts[fs]=(out.fonts[fs]||0)+1;if(fs<16)out.small.push(`${s.mode}/${s.tab}/${s.d}: "${el.textContent.trim().slice(0,16)}" ${fs}px`)}
+      if(el.dataset&&el.dataset.a){const r=el.getBoundingClientRect();if(r.width<48||r.height<48)out.hits.push(`${s.mode}/${s.tab}/${s.d}: ${el.dataset.a} ${Math.round(r.width)}x${Math.round(r.height)}`)}})}
+  Object.assign(S,keep);render();
+  [['#F3F2EF','#000000','文字1/黑'],['#ABAAA6','#000000','文字2/黑'],['#7E7D79','#000000','文字3/黑'],['#FF6A1F','#000000','强调/黑'],['#000000','#F3F2EF','反白块'],['#FF3B2A','#000000','暗红强调/黑'],['#E8645A','#000000','暗红文字2/黑'],['#CC5046','#000000','暗红文字3/黑']].forEach(([a,b,n])=>out.contrast[n]=cr(a,b));
+  return out}
+window.audit=audit;
+if(H.get('audit')==='1'){const p=document.createElement('pre');p.id='audit';p.textContent=JSON.stringify(audit());document.body.appendChild(p)}
+})();
+</script>
+</body>
+</html>

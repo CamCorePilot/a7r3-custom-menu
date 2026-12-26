@@ -1,0 +1,8 @@
+{
+  global:
+    commandFA00;
+  local:
+    *;
+};
+
+

@@ -1,0 +1,7 @@
+{
+  global:
+    commandA700;
+  local:
+    *;
+};
+
