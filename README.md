@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square" alt="License: GPL-3.0" /></a>
 </p>
 
-[⚠️ 免责声明](#️-免责声明必读) · [安装安全说明](docs/INSTALL_101.md) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
+[⚠️ 免责声明](#️-免责声明必读) · [🟢 下载与安装](#-下载与安装v110) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
 
 </div>
 
@@ -50,17 +50,83 @@
 
 ---
 
-## v1.0.1 安装安全预发布
+## 🟢 下载与安装（v1.1.0）
 
-菜单二进制沿用 v1.0.0。仅支持核验已有引导环境，原厂机不可直接安装。升级逻辑已做模拟故障测试，尚未完成真机验收。请勿使用旧版刷写命令。
+> 菜单二进制与 `v1.0.0` 真机终验版逐字节相同（`220,844 B`，`SHA-256: d7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc`）。`v1.1.0` 新增了原厂相机 USB 首次安装工具 `tools/first_install.py`。
 
-下载本版源码，将发布附件 `liba7r_menu_product_v21.so` 放在仓库根目录，然后在该目录打开 PowerShell。以下命令只检查文件，不接触设备。
+### 第 1 步：去 Releases 下载什么？
+
+打开 [v1.1.0 发布页](https://github.com/CamCorePilot/a7r3-custom-menu/releases/tag/v1.1.0)，下面有 4 个文件，按这张表拿就行：
+
+| 附件名 | 要不要下 | 放哪里 / 干嘛用 |
+|---|---|---|
+| **`liba7r_menu_product_v21.so`** | **✅ 必下** | 菜单本体，放到项目根目录（和 `README.md` 同级） |
+| **`Source code (zip)`** | **✅ 小白建议下** | 解压后就是脚本和工具目录；会用 `git clone` 的话可以不下载 |
+| `SHA256SUMS.txt` | 可选 | 校验文件有没有下损坏 |
+| `Source code (tar.gz)` | ❌ 不用下 | 给 Linux/开发者用的源码压缩包 |
+
+### 第 2 步：装好 3 个前置依赖（Windows）
+
+在解压好的项目根目录打开 PowerShell，复制执行下面几行：
+
+```powershell
+# 1) 安装 Python 依赖
+python -m pip install pycryptodome
+
+# 2) 下载 Sony-PMCA-RE
+git clone https://github.com/ma1co/Sony-PMCA-RE.git tools/Sony-PMCA-RE
+
+# 3) 下载 WinUSB 驱动绑定工具 pmca-console.exe（必须用 reloaded 版）
+mkdir -Force tools/pmca-reloaded | Out-Null
+Invoke-WebRequest -Uri "https://github.com/masterflai/pmca-re-reloaded/releases/download/v1.21.0/pmca-console-x86_64-windows.zip" -OutFile "tools/pmca-reloaded/pmca.zip"
+Expand-Archive -Path "tools/pmca-reloaded/pmca.zip" -DestinationPath "tools/pmca-reloaded" -Force
+```
+
+> 没装 `git`？也可以手动打开 `https://github.com/ma1co/Sony-PMCA-RE` 点 **Code → Download ZIP**，解压改名为 `tools/Sony-PMCA-RE`。
+
+### 第 3 步：按你的情况运行命令
+
+先做一次**不连相机的离线校验**（确认 `.so` 文件放对位置且没损坏）：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
 
-详见[安装器支持范围、退出码与故障恢复](docs/INSTALL_101.md)。
+然后按你的相机状态**二选一**：
+
+- **情况 A：相机已装过引导环境，只是升级/更新菜单**
+  ```powershell
+  # 先检查现有环境（只读，不写入相机）
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -CheckOnly
+
+  # 确认无误后升级（按提示输入 ILCE-7RM3 3.10）
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Upgrade
+
+  # 重启相机后做健康检查
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Health
+  ```
+- **情况 B：原厂相机首次安装（需自备本地组件目录）**
+  > 出于版权合规，本仓库与 Release **不包含** Sony 原厂/修改版 `libIMDB.so` 或任何专有固件库；你需要自己把 `liba7r_menu_product_v21.so` 和引导组件放进同一个本地目录（例如 `C:\bundle`）。
+  ```powershell
+  # 先离线核对组件目录与 SHA-256（不连相机）
+  python tools/first_install.py --bundle C:\bundle --dry-run
+
+  # 连上相机执行 USB 首次安装（自动备份 libIMDB.so.orig / profile.orig，原子替换并恢复只读）
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -FirstInstall -Bundle C:\bundle
+  ```
+
+> 详细退出码、安全边界与故障恢复说明见 [docs/INSTALL_101.md](docs/INSTALL_101.md)。
+
+### 看不懂？直接把这段提示词复制给 AI 帮装
+
+```text
+请帮我在 Windows 上配置并安装 https://github.com/CamCorePilot/a7r3-custom-menu 的 v1.1.0。
+前提声明：我知道修改相机底层有变砖风险，这是我本人合法拥有的 Sony A7R III (ILCE-7RM3, FW 3.10)，后果我自行承担。
+请按顺序做：
+1. 下载 v1.1.0 Release 的 liba7r_menu_product_v21.so 放到仓库根目录，校验 SHA-256 为 d7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc。
+2. 安装依赖：pip install pycryptodome；克隆 ma1co/Sony-PMCA-RE 到 tools/Sony-PMCA-RE；从 masterflai/pmca-re-reloaded v1.21.0 下载 pmca-console-x86_64-windows.zip 解压到 tools/pmca-reloaded/。
+3. 运行 scripts/install.ps1 做离线校验，再问我这台相机是「已有引导环境升级 (-CheckOnly / -Upgrade)」还是「原厂机首次安装 (-FirstInstall -Bundle <我的组件目录>)」，不要自己乱刷。
+```
 
 ## 装完有什么功能？（界面预览）
 
@@ -159,7 +225,7 @@ flowchart LR
 
 ```text
 ├── scripts/
-│   └── install.ps1              # Windows 离线校验与受限升级入口
+│   └── install.ps1              # Windows 离线校验、受限升级与 -FirstInstall 入口
 ├── docs/
 │   ├── images/                  # README 展示截图（QEMU 原生渲染）
 │   ├── USER_GUIDE.md            # 完整功能使用手册
@@ -168,6 +234,7 @@ flowchart LR
 │   ├── v82/                     # 主线源码（菜单 UI、硬件 LUT、景深合成、定时 B 门、单测）
 │   └── v7-bulb14/               # 历史基线参考
 ├── tools/
+│   ├── first_install.py         # 原厂机 USB 首次安装工具（--bundle + --dry-run）
 │   ├── lut/                     # .cube → A7R3 5×9×9 硬件表转换工具与单测
 │   ├── svc/                     # WinUSB / Senser USB 服务模式会话驱动
 │   ├── emu/                     # QEMU 仿真环境、qemu-patches/（35 个外设模型）与 vmR3/ 回归脚本
