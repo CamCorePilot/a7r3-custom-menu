@@ -2,6 +2,8 @@
 param(
     [string]$SoPath = "liba7r_menu_product_v21.so",
     [string]$ExpectedSha256 = "",
+    [string]$Bundle = "",
+    [switch]$FirstInstall,
     [switch]$CheckOnly,
     [switch]$Health,
     [switch]$Upgrade
@@ -9,6 +11,13 @@ param(
 $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $RepoRoot
+
+if ($FirstInstall) {
+    if (-not $Bundle) { throw "使用 -FirstInstall 时必须指定 -Bundle <组件目录>" }
+    $Python = if (Test-Path ".venv\Scripts\python.exe") { ".venv\Scripts\python.exe" } else { "python" }
+    & $Python 'tools/first_install.py' --bundle $Bundle
+    exit $LASTEXITCODE
+}
 
 if (-not (Test-Path $SoPath)) {
     throw "找不到模块文件: $SoPath 。请先从 GitHub Releases 下载 liba7r_menu_product_v21.so 或自行编译。"
