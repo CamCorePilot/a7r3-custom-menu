@@ -4,7 +4,7 @@
 
 ## 基线
 - 源码：src/a7r3-native-ui（含前4阶段 audio/wifi/persist/menu 全部实现）
-- 构建参数（HANDOFF_CODEX_2026-12-20.md v8 参数）：A7_LUT_MENU、LB_RESIDENT、LB_WATCH、A7_DOF_SWH、DS_ARG1=4、DS_REPS=1u、DS_WAIT2_TICKS=0u、DS_S1_TICKS=1u、A7_WIFI5G（DS_WALL_TICKS 用源码默认 6u，与 v7 定稿一致）
+- 构建参数（v8 参数）：A7_LUT_MENU、LB_RESIDENT、LB_WATCH、A7_DOF_SWH、DS_ARG1=4、DS_REPS=1u、DS_WAIT2_TICKS=0u、DS_S1_TICKS=1u、A7_WIFI5G（DS_WALL_TICKS 用源码默认 6u，与 v7 定稿一致）
 - 输出目录：build/dof-swh-v8.1（新目录，未覆盖 v7/v4/v8-w5g）
 
 ## 本次修复（前4阶段遗漏）

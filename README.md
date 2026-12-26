@@ -20,6 +20,8 @@
 
 ---
 
+📊 [真机实测、模拟器验证与技术报告](docs/results/README.md)
+
 ## ⚠️ 免责声明（必读）
 
 > [!CAUTION]

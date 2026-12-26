@@ -1,4 +1,4 @@
-﻿# v8.1-fix1 离线复核 · ILCE-7RM3 FW 3.10
+# v8.1-fix1 离线复核 · ILCE-7RM3 FW 3.10
 
 基于 dof-swh-v8.1 的 Wi-Fi 解析修复。候选文件 build/dof-swh-v8.1-fix1/liba7r_menu_product_v21.so，169584 B，SHA256 418e8f6a2c4127f381db71187f1b181c3a9ca8ed6a08fb79fce5ed56859fad3b。未部署。
 

@@ -1,4 +1,4 @@
-﻿# A7R III FW 3.10｜dof-swh-v8-w5g 离线审查
+# A7R III FW 3.10｜dof-swh-v8-w5g 离线审查
 
 审查对象为当前主源码和本地原厂库。构建产物 SHA256 为 07bb4fa534c6fe262ecd02446417418e1f6f8b1ac9be07c8b605e7046d64adbc。没有连接相机、重新构建 ARM 产物或部署。以下源码路径默认相对 src/a7r3-native-ui。建议保留 v7，先修复前四项，再分别验证两项新功能。
 
@@ -35,4 +35,3 @@ menu-ui/product.c:1264–1282。先截断 /setting/a7r_wifi5g_opt 再写一个�
 ## 已验证范围
 
 原厂 libNetService.so 中五个签名各唯一匹配；七个 R_ARM_JUMP_SLOT 与目标符号一致。菜单索引 48、154 的 proc 均为 -1；CH36、CH149 映射为 5180、5745 MHz，音频 0/2/3/1 映射与事务层一致。WSL gcc 运行 tests/run_all_tests.py 及独立 test_v7_menu_data 均通过。现有单测不覆盖以上动态加载和菜单集成故障。未验证实际无线连接、设备允许的信道、传图速率、重启保持、音频资源读取或声音播放。
-

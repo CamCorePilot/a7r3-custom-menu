@@ -108,7 +108,7 @@
 ### 8.4 fx218 实验（进行中）
 - 设计：qoder_focus.sh 最小启动（无菜单导航、无包围），RM3_FOCUSLOG=1+RM3_NATIVE_PROBE=1，QODER_2623_CLEAR=0，无 RM3_R8B，watch32.so，inputs-fxdmf14。liveview 后被动观察 25s，再依次 3 次单次 spc（B/C/D 相位）取 NEAR/FAR 交替驱动。
 - 目的：验证无按键桥默认 r[10]=1 路径下双向驱动复现；为反馈实验（fx219 候选：lens.c 放开 cyc 推送 env 门 + RM3_CYCLIC=1）建立对照基线。
-- 编译基线：~/emu/rm3lab/build/qemu-system-arm sha256 前 16 位 f7154c0a954d50c4（与交接一致）；r10_link.py 用 compdb 替换 hw_arm_sony_a6400.c.o→rm3.o 重链。
+- 编译基线：~/emu/rm3lab/build/qemu-system-arm sha256 前 16 位 f7154c0a954d50c4；r10_link.py 用 compdb 替换 hw_arm_sony_a6400.c.o→rm3.o 重链。
 
 ### 8.5 遗留核查：固件 0x41 消费点静态定位（本轮尝试，结论=静态阻塞）
 - 0xA26200/0xA2D200 区域实测为 16 字节步长指针表：条目 `{0x7ff98fXX, 0x7fc326XX, 0x80b0b0b0, 0x7fc326XX}`——重定位式查找表，非平铺代码；0xA26306 等“dispatch 区 movw 命中”位于表内数据字节，属 7.1 已警示的编码假阳性同类（表值 0x7fc3269a 内含 0x26/0x9a 片段）。

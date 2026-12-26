@@ -7,7 +7,7 @@
 | 对象 | 结果 | 证据路径 |
 | --- | --- | --- |
 | a7r3_fl4.ko | **本地不存在**。全盘 *.ko 检索仅命中固件原厂模块；文件名与文件内容均无 fl4 记录 | unpacked/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked/kmod/、nflasha7_unpacked/kmod/ |
-| a7r3_fl4.ko 的描述来源 | 仅两处提及，均为本项目文档，无模块本体、无内核版本说明 | HANDOFF_CODEX_2026-12-20.md:43,108（「社区依赖内核模块 a7r3_fl4.ko；内核版本匹配性与安全风险未确认」）；night_v81/tasks.py jobs['raw'] |
+| a7r3_fl4.ko 的描述来源 | 仅两处提及，均为本项目文档，无模块本体、无内核版本说明 | 早期内部记录，未独立验证 |
 | tools/raw14* | 阶段开始时不存在；本阶段新增 tools/raw14_research/（8 个只读分析脚本） | tools/raw14_research/ |
 | 本地固件 | Update_ILCE7RM3V310.exe（313 MB）+ 已解包树 | unpacked/firmware.tar_unpacked/、unpacked/updater.img_unpacked/、dumps/usr_img*.img |
 | 本地 ARW 样本 | 33 个（dumps/ptp_shots、ptp_shots9、ptp_dl、photos/） | 见 §2 |

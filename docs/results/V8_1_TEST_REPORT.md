@@ -19,7 +19,7 @@
 2. wifi5g_persist.c 依赖 <string.h>（zig arm 目标无 libc 头，实测 fatal error）→ 改本地静态 w5gp_strlen/w5gp_memcpy；test_wifi5g_persist 仍全过，语义不变。
 
 ## 3. 独立构建（build/dof-swh-v8.1）
-参数：A7_LUT_MENU、LB_RESIDENT、LB_WATCH、A7_DOF_SWH、DS_ARG1=4、DS_REPS=1u、DS_WAIT2_TICKS=0u、DS_S1_TICKS=1u、A7_WIFI5G。DS_WALL_TICKS 用源码默认 6u（HANDOFF 未显式传，与 v7 定稿一致）。
+参数：A7_LUT_MENU、LB_RESIDENT、LB_WATCH、A7_DOF_SWH、DS_ARG1=4、DS_REPS=1u、DS_WAIT2_TICKS=0u、DS_S1_TICKS=1u、A7_WIFI5G。DS_WALL_TICKS 用源码默认 6u（与 v7 定稿一致）。
 产物 4 个（见 V8_1_CHANGELOG.md 哈希表）。主 .so 168528 B。
 
 ## 4. ELF 依赖 / 导入 / 导出（readelf 实测）

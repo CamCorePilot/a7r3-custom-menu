@@ -1,11 +1,4 @@
-# Sony A7R III (FW 3.10) 景深包围原厂直驱闭环版定稿归档
-
-- **归档日期**：2026-12-20
-- **当前真机在线版本**：`build/dof-swh-v7/liba7r_menu_product_v21.so`（最终定稿）
-- **真机最近核验状态**（拉取 `trace_dof_swh_v7.txt` 时）：
-  - `/usr` 挂载：`/dev/nflasha15 on /usr type ext2 (ro,relatime,errors=continue)`
-  - `/usr/lib/liba7r_menu_product_v21.so` SHA1：`0a8c7a76541cdfc7d7b5799967c66f8eb52b498a`
-  - `/usr/lib/liba7r_menu_product_v21.so.good` SHA1：`91a8826d273274cae7026530df0ee67ce2b0b45b`（完好未动）
+# 景深包围原厂直驱与真机实测（2026-12-20）
 
 ## 1. 核心技术方案
 
@@ -48,50 +41,7 @@
 ### `dof-swh-v1` 实拍照片核对
 目录 `景深合成/` 中留有 `dof-swh-v1` 拍摄的 `DSC00936`–`DSC00942`（ARW+JPG 共 7 对，EXIF `15:37:15` → `15:37:38`）：中心 `DSC00936.JPG` 为 `18.25 MB`，近1/远1 `16.32` vs `16.38 MB`（`+0.40%`），近2/远2 `13.66` vs `13.70 MB`（`+0.24%`），近3/远3 `12.62` vs `12.98 MB`（`+2.86%`）。
 
-## 3. 保留产物与哈希（2026-12-20 本机复核）
-
-| 文件 | 大小 | SHA1 | SHA256（前 16 位） |
-| --- | --- | --- | --- |
-| `build/dofstep25/liba7r_menu_product_v21.so` | 158,536 B | `fcc4d25261f02cc5aab724b51c89591751384818` | `b5127218b5e49201...` |
-| `build/dofstep26/liba7r_menu_product_v21.so` | 158,956 B | `9b52c381f821f6c173c8329ac53df6464a99afd5` | `3ba3d69e6352f9ba...` |
-| `build/swh-probe/liba7r_menu_product_v21.so` | 157,028 B | `3312966f7bcef44a9cced471bf10137f33064420` | `7a579dd8d03cceab...` |
-| `build/dof-swh-v1/liba7r_menu_product_v21.so` | 159,960 B | `9afb8c79fe63ff588508b9e5a8c42690da639325` | `cb27f20b4fa3e7d6...` |
-| `build/dof-swh-v2/liba7r_menu_product_v21.so` | 159,912 B | `c38192e9ffe308a447f59ecc9a33edbe7a830346` | `6ba3dd1caa7b4ed8...` |
-| `build/dof-swh-v3/liba7r_menu_product_v21.so` | 159,912 B | `6fd7865c5dc2b46f7f19216c226c0462939aba3b` | `a4f8ebe4b839b87c...` |
-| `build/dof-swh-v4/liba7r_menu_product_v21.so` | 159,912 B | `5c4d08407afdfd91c02a7bd9388a3709767a8fa9` | `db658bb32db5b79f...` |
-| `build/dof-swh-v5/liba7r_menu_product_v21.so` | 160,152 B | `c76a836ede02f85769379a419e61548079c00834` | `0c9d9980eefd48c2...` |
-| `build/dof-swh-v6/liba7r_menu_product_v21.so` | 160,296 B | `9b3b042a8032b7e18a46e1cb4b7635c05536f579` | `7ba293ed15205cc5...` |
-| **`build/dof-swh-v7/liba7r_menu_product_v21.so`** | **160,392 B** | **`0a8c7a76541cdfc7d7b5799967c66f8eb52b498a`** | **`56d1c65f7adfe755...`** |
-| `dumps/s1/trace_swh_probe.txt` | 144,724 B | `33b0f3b2cc46f0e73d4aa6e1d41d2deecc65e67d` | `7702da72cc3a4fef...` |
-| `dumps/s1/trace_dof_swh_v1.txt` | 184,453 B | `4302648a4d3b677ef1a300ec8bc28ffee9158327` | `60a0855eaf0311b8...` |
-| `dumps/s1/trace_dof_swh_v2.txt` | 28,682 B | `be8ed8909c816c2d273274cae7026530df0ee67b` | `51afec7c01c789e6...` |
-| `dumps/s1/trace_dof_swh_v3.txt` | 54,641 B | `c71c385e4824c6d0006dc6a717d82c646af2ba10` | `f0651f8e887cf1e7...` |
-| `dumps/s1/trace_dof_swh_v4.txt` | 93,480 B | `86fc8918248a3ae01bcb707b66c1667a46623941` | `a80bfd72fce1beaf...` |
-| `dumps/s1/trace_dof_swh_v5.txt` | 32,831 B | `2db62f2a2b8b7a3e90b6700efd45170d8ef22b56` | `f7e28d5cdd09bdff...` |
-| `dumps/s1/trace_dof_swh_v5_ok.txt` | 102,666 B | `fd1201f118a508802fc66c2d9cc53879daa2f149` | `12c93bb29ff20fd9...` |
-| `dumps/s1/trace_dof_swh_v6.txt` | 135,175 B | `ae9b22ba0327350f1d4d0d578d5b0dff16f664fc` | `7c9e0e9aa5a9c812...` |
-| `dumps/s1/trace_dof_swh_v7.txt` | 424 B | `c1d8f7179a28724aed66edacaa819e422c21c6c1` | `07444959c9ac77d1...` |
-
-## 4. 复现编译命令与运维要点
-
-```powershell
-python "c:\Antigravity document\a7r3_fw_v310\build\dof-swh-v7-src\scripts\build_ui_artifacts.py" `
-  --fw-root "c:\Antigravity document\a7r3_fw_v310\unpacked\firmware.tar_unpacked\0700_part_image\dev\nflasha7_unpacked" `
-  --zig "c:\Antigravity document\a7r3_fw_v310\tools\zig\zig-x86_64-windows-0.17.1\zig.exe" `
-  --out-dir "c:\Antigravity document\a7r3_fw_v310\build\dof-swh-v7" `
-  --define A7_LUT_MENU --define LB_RESIDENT --define LB_WATCH --define A7_DOF_SWH `
-  --define DS_ARG1=4 --define DS_REPS=1u --define DS_WAIT2_TICKS=0u --define DS_S1_TICKS=1u
-```
-
-- **不可刷写目录**：`build/fxmenu14/`、`build/fx-src/`（含模拟器自动触发补丁）、`build/camera-dof-ready/`（误漏 LUT/RESIDENT 宏）。
-- **干净源码基线**：`src/a7r3-native-ui/` 未改动；本定稿源码位于 `build/dof-swh-v7-src/`（`v4` 保存在 `build/dof-swh-v4/` 与 `build/dof-swh-v2-src/`）。
-- **快速部署与拉日志经验**：
-  - WinUSB 已绑定时优先直接 `open_camera(device_path(...))`，避免重复调用 `pmca-console driver bind` 触发 UAC 与超时。
-  - 部署校验（两次 `sha1sum` + `echo 1 > /tmp/a7r_menu_ok` + 多次 `sync`）后可直接 `sync; reboot` 免拔电池，重启后实测 `/usr` 干净恢复为 `ro`。
-  - 切服务模式偶发 USB limbo（`pnputil` 看不到 `VID_054C`）时直接物理拔插一次 USB，避免触发软件 `Disable/Enable` 导致设备节点停留在 `Disabled`。
-- **回滚方式**：如未来需切回保守版，原子刷写 `build/dof-swh-v4/liba7r_menu_product_v21.so`（`arg1=4 × 1`、`WAIT2=2/S1=2`）、`build/dof-swh-v1/liba7r_menu_product_v21.so`（`arg1=3 × 2`）或 `build/dofstep25/liba7r_menu_product_v21.so`（定时法），或恢复机内 `.good`（`91a8826d273274cae7026530df0ee67ce2b0b45b`）。
-
-## 5. 已知边界与后续可选方向
+## 已知边界
 - 仅在单一镜头下验证了 `arg1=4`（含 `0.30 m` 正常组、各 5 张撞墙组及贴墙 `250` 爬出成功）；无穷远端、`各 10 张` 长序列及其他镜头尚未实测。
 - `remount,rw /usr` 时内核提示 `EXT2-fs (nflasha15): warning: mounting unchecked fs, running e2fsck is recommended`，当前未执行 `e2fsck`。
 - `trace_dof_swh_v7.txt` 本次因 `/tmp/a7r_trace.txt` 超过 `150 KB` 自动轮转截断，未保留 `dswrty` 实际重试次数；若需精细统计不同镜头的限位死区重试次数，可清空 `/tmp/a7r_trace.txt` 后重测一次。
