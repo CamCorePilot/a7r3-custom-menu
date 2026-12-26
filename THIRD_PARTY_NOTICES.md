@@ -12,7 +12,8 @@
 |---|---|---|---|
 | [`sony-a7r3-research`](https://github.com/sony-a7r3-research) contributors (`a7r3-native-ui` 等) | MIT | 机身原生 `View 0xFFC` 框架、菜单路由、`WidgetServer` 渲染与离线测试基线 | `src/v82/`、`src/v7-bulb14/`（已完整保留原 `LICENSE` 与 `DISCLAIMER.md`） |
 | [`a7r3-ram-extension-menu`](https://github.com/search?q=a7r3-ram-extension-menu)（`a7r3_bulb14_data.h`） | **GPL-3.0** | B 门 14 位 RAW 的 `av-cam` 96 字节补丁窗口位置与字节定义 | `src/v82/menu-ui/bulb14.{c,h}`、`src/v7-bulb14/menu-ui/bulb14.{c,h}` |
-| [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | MIT | Senser USB 服务模式认证与会话协议参考 | `tools/svc/`（上游本体目录已通过 `.gitignore` 排除） |
+| [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | MIT | Senser USB 服务模式认证与会话协议参考 | `tools/svc/`（上游本体目录未入库，安装时自克隆） |
+| [`masterflai/pmca-re-reloaded`](https://github.com/masterflai/pmca-re-reloaded) | 见上游 | Windows WinUSB 驱动绑定工具 `pmca-console.exe` | 安装时自官方 Releases 下载至 `tools/pmca-reloaded/` |
 | [`AlphaPrism-dev/prism-research`](https://github.com/AlphaPrism-dev/prism-research) | MIT | QEMU 仿真脚本依赖的外部环境仓库，及 PTP/IP 容器帧格式参考 | `tools/emu/`、`tools/ptp/`（上游本体目录未入库） |
 | [QEMU 11.1.3](https://gitlab.com/qemu-project/qemu) | **GPL-2.0-or-later** | A7R III 硬件仿真器补丁基线与新增 CXD90014/CXD90045 模型源码 | `tools/emu/qemu-patches/`（与仓库根 GPL-3.0 兼容） |
 | `alpha-fairy` | 见上游 | PTP/IP wire format 协议格式参考 | `tools/ptp/android/.../PtpIp.kt` |

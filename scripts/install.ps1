@@ -39,7 +39,7 @@ if (-not (Test-Path "tools\Sony-PMCA-RE\pmca\usb\sony.py")) {
     $Missing += "缺少 tools\Sony-PMCA-RE -> 请运行: git clone https://github.com/ma1co/Sony-PMCA-RE.git tools/Sony-PMCA-RE"
 }
 if (-not (Test-Path "tools\pmca-reloaded\pmca-console.exe")) {
-    $Missing += "缺少 tools\pmca-reloaded\pmca-console.exe -> 请从 Sony-PMCA-RE Releases 下载 pmca-console.exe 放到 tools\pmca-reloaded\"
+    $Missing += "缺少 tools\pmca-reloaded\pmca-console.exe -> 请从 https://github.com/masterflai/pmca-re-reloaded/releases/latest 下载 pmca-console-x86_64-windows.zip 解压放到 tools\pmca-reloaded\"
 }
 & $Python -c "import importlib.util, sys; ok = importlib.util.find_spec('Cryptodome') or importlib.util.find_spec('Crypto'); sys.exit(0 if ok else 1)" 2>$null
 if ($LASTEXITCODE -ne 0) {

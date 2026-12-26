@@ -52,9 +52,12 @@
 - **最新稳定版**：前往 [GitHub Releases (`v1.0.0`)](https://github.com/CamCorePilot/a7r3-custom-menu/releases/tag/v1.0.0) 下载 `liba7r_menu_product_v21.so` 与 `SHA256SUMS.txt`（附完整校验值与对应 GPL-3.0 源码 tag）。
 - **首次安装前准备外部依赖**（因版权与体积未随仓库分发）：
   ```powershell
-  git clone https://github.com/ma1co/Sony-PMCA-RE.git tools/Sony-PMCA-RE
+  git clone --depth 1 https://github.com/ma1co/Sony-PMCA-RE.git tools/Sony-PMCA-RE
   python -m pip install pycryptodome
-  # 并从 Sony-PMCA-RE Releases 下载 pmca-console.exe 放入 tools\pmca-reloaded\
+  # 下载并解压 pmca-re-reloaded 的 pmca-console.exe 到 tools\pmca-reloaded\
+  New-Item -ItemType Directory -Force -Path tools\pmca-reloaded | Out-Null
+  Invoke-WebRequest -Uri "https://github.com/masterflai/pmca-re-reloaded/releases/download/v1.21.0/pmca-console-x86_64-windows.zip" -OutFile tools\pmca-reloaded\pmca-console.zip
+  Expand-Archive -Path tools\pmca-reloaded\pmca-console.zip -DestinationPath tools\pmca-reloaded -Force
   ```
 - **Windows 一键安装 / 校验脚本**（封装自 [scripts/install.ps1](scripts/install.ps1) → `tools/deploy_so.py`，自动校验依赖、`SHA-256` 并走原子替换）：
 
