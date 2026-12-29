@@ -7,9 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cube_to_bin import Cube, build_table, apply_table, rgb_to_ycbcr  # noqa: E402
-from sony_lut.camcore_lut import decode_lut_405, build_parity_permutation  # noqa: E402
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "a7r3-creative-look-lut" / "src"))
+from camcore_lut import decode_lut_405, build_parity_permutation  # noqa: E402
 
 
 def cube_text(n, fn, domain=None):

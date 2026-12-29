@@ -7,9 +7,9 @@ Prints one line per record (non-zero points, value ranges, points that differ fr
 import argparse, json, struct, sys
 from pathlib import Path
 
+import camcore_lut as C
+
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src/a7r3-creative-look-lut/src"))
-from sony_lut import camcore_lut as C  # noqa: E402
 
 AVCAM = ROOT / "unpacked/firmware.tar_unpacked/0700_part_image/dev/nflasha3_unpacked/av-cam.bin"
 

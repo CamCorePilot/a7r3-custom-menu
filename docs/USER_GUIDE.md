@@ -33,7 +33,7 @@ python3 tools/lut/cube_to_bin.py my_look.cube --out custom.bin
 # Cineon Log 输入胶片 LUT（例如自行从本地 DaVinci Resolve 获取的 Kodak 2383）
 python3 tools/lut/cube_to_bin.py kodak_2383_d65_rec709.cube --cineon --out custom.bin
 
-# 附带实拍样张预览对比
+# 附带实拍样张预览对比（需先 pip install pillow）
 python3 tools/lut/cube_to_bin.py my_look.cube --photo sample.jpg --preview preview.png
 ```
 

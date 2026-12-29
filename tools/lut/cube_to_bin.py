@@ -18,9 +18,9 @@ import struct
 import sys
 from pathlib import Path
 
+from camcore_lut import build_parity_permutation, decode_lut_405, pack_sample
+
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src" / "a7r3-creative-look-lut" / "src"))
-from sony_lut.camcore_lut import build_parity_permutation, decode_lut_405, pack_sample  # noqa: E402
 
 Ycbcr = tuple[float, float, float]
 # What one step of a table entry does on the camera: a level of Y, but only a third of a level of Cb/Cr

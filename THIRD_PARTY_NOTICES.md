@@ -11,6 +11,7 @@
 | 项目 / 作者 | 许可证 | 本项目借鉴 / 复用内容 | 仓库位置 |
 |---|---|---|---|
 | [`sony-a7r3-research`](https://github.com/sony-a7r3-research) contributors (`a7r3-native-ui` 等) | MIT | 机身原生 `View 0xFFC` 框架、菜单路由、`WidgetServer` 渲染与离线测试基线 | `src/v82/`、`src/v7-bulb14/`（已完整保留原 `LICENSE` 与 `DISCLAIMER.md`） |
+| [`a7r3-creative-look-lut`](https://github.com/sony-a7r3-research/a7r3-creative-look-lut) | MIT | CamCore LUT 的 405 点打包与解包 | `tools/lut/camcore_lut.py`（代码未改动，许可全文见 `src/v82/LICENSE`） |
 | [`a7r3-ram-extension-menu`](https://github.com/search?q=a7r3-ram-extension-menu)（`a7r3_bulb14_data.h`） | **GPL-3.0** | B 门 14 位 RAW 的 `av-cam` 96 字节补丁窗口位置与字节定义 | `src/v82/menu-ui/bulb14.{c,h}`、`src/v7-bulb14/menu-ui/bulb14.{c,h}` |
 | [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | MIT | Senser USB 服务模式认证与会话协议参考 | `tools/svc/`（上游本体目录未入库，安装时自克隆） |
 | [`masterflai/pmca-re-reloaded`](https://github.com/masterflai/pmca-re-reloaded) | 见上游 | Windows WinUSB 驱动绑定工具 `pmca-console.exe` | 安装时自官方 Releases 下载至 `tools/pmca-reloaded/` |
