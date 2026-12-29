@@ -27,6 +27,7 @@
 | `eh-golden-hour.cube` | [EditorHub Originals](https://editor-hub.com) | **CC0**（公共领域） | 保留于仓库，可自由使用 |
 | `3D LUT/kodak_portra_400.cube`（内置槽位：`柯达Portra`） | [G'MIC](https://gmic.eu) Film Emulation LUT | G'MIC / CeCILL（以官方站点说明为准） | 保留于仓库并明确署名 |
 | `3D LUT/fuji_provia_400f.cube`（内置槽位：`富士Provia`） | [G'MIC](https://gmic.eu) Film Emulation LUT | G'MIC / CeCILL（以官方站点说明为准） | 保留于仓库并明确署名 |
+| `3D LUT/fuji_velvia_100_generic.cube`（内置槽位：`富士Velvia`） | [G'MIC](https://gmic.eu) Film Emulation LUT | G'MIC / CeCILL（以官方站点说明为准） | 保留于仓库并明确署名 |
 | `3D LUT/fuji_3513_constlclip.cube`（内置槽位：`富士3513`） | [G'MIC](https://gmic.eu) Film Emulation LUT | G'MIC / CeCILL（以官方站点说明为准） | 保留于仓库并明确署名 |
 | `kodak_2383_d65_rec709.cube`（内置槽位：`柯达2383`） | **Blackmagic Design DaVinci Resolve** 内置专有胶片 LUT | **专有软件附带资源（禁止再分发）** | **已从 Git 仓库移除**；用户请自行从本地 DaVinci Resolve 获取并使用 `tools/lut/cube_to_bin.py --cineon` 转换 |
 
@@ -37,4 +38,4 @@
 1. **零官方固件二进制**：本仓库不包含任何 Sony 官方固件安装包、解包镜像、共享库（`.so`）、内核模块或个人实拍照片（`.ARW` / `.JPG`）。
 2. **已移除的大体量固件元数据导出**：如原厂 `SettingNode` 节点树与多语种菜单字符串表（`tools/menu/*.json`、`ui_prototype/catalog/settings_schema.json`）已从版本控制中移除；仓库仅保留解析脚本。
 3. **屏幕调试参考图**：`tools/preview/ref/quick.png` 与 `tools/preview/ref/wifi.png` 为研究者本人相机 LCD 屏幕实拍矫直图，仅用于离屏预览对齐校验，其中显示的原厂界面元素知识产权仍归 Sony Group Corporation 所有。
-4. **商标说明**：`Sony`、`Alpha`、`ILCE-7RM3`、`A7R III`、`BIONZ X`、`DaVinci Resolve`、`Kodak`、`Portra`、`2383`、`Fujifilm`、`Provia` 等名称及商标均归各自合法权利人所有，仅用于客观描述兼容目标与胶片色彩参考，本项目与上述权利人无任何隶属、授权或背书关系。
+4. **商标说明**：`Sony`、`Alpha`、`ILCE-7RM3`、`A7R III`、`BIONZ X`、`DaVinci Resolve`、`Kodak`、`Portra`、`2383`、`Fujifilm`、`Provia`、`Velvia` 等名称及商标均归各自合法权利人所有，仅用于客观描述兼容目标与胶片色彩参考，本项目与上述权利人无任何隶属、授权或背书关系。

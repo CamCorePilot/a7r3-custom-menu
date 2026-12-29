@@ -195,13 +195,15 @@ static void label_geom(unsigned k, float pos[2], float *pw, float *ph) {
     *pw = w; *ph = h;
 }
 
-/* geometry cache: label_position/label_size run only when a value changes (the setters flag the label dirty every time) */
+/* geometry & font cache: setters run only when a value changes (they flag the label dirty every time) */
 static float g_geo[A7_GFX_LABELS][4];
+static uint32_t g_font[A7_GFX_LABELS];
 static void geo_reset(void) {
     for (unsigned k = 0; k < A7_GFX_LABELS; k++) {
         float p[2];
         label_geom(k, p, &g_geo[k][2], &g_geo[k][3]);
         g_geo[k][0] = p[0]; g_geo[k][1] = p[1];
+        g_font[k] = 0xffffffffu;
     }
 }
 static void place(struct a7_gfx_context *c, unsigned k, float x, float y, float w, float h) {
@@ -275,7 +277,9 @@ int a7_gfx_create(struct a7_gfx_context *c) {
         a->label_layer(p, &layer_id);
         a->label_position(p, pos);
         a->label_size(p, w, h);
-        a->label_font(p, c->font_ids[(k == L_TITLE) ? F24W : F16W]);
+        uint32_t init_fid = c->font_ids[(k == L_TITLE) ? F24W : F16W];
+        a->label_font(p, init_fid);
+        g_font[k] = init_fid;
         label_style(a, p);
         c->text[k][0] = 0;
         a->label_text(p, c->text[k]);
@@ -403,7 +407,8 @@ static void put_text(struct a7_gfx_context *c, unsigned k, float ax, float ay, f
 }
 static int set_font_text(struct a7_gfx_context *c, unsigned k, const char *t, unsigned font) {
     if (!set_text(c, k, t)) return 0;
-    c->api.label_font(c->labels[k], c->font_ids[font]);
+    uint32_t fid = c->font_ids[font];
+    if (g_font[k] != fid) { c->api.label_font(c->labels[k], fid); g_font[k] = fid; }
     return 1;
 }
 static void join3(char *dst, const char *a, const char *b, const char *c) {   /* a + b + c, clipped at 63 bytes */

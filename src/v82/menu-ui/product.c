@@ -11,6 +11,7 @@
 #include "lut_blind.h"
 #endif
 #ifdef A7_LUT_MENU
+#define LUT_OPT_CUSTOM 6u   /* 0=原厂, 1=柯达Portra, 2=富士Provia, 3=富士Velvia, 4=富士3513, 5=柯达2383, 6=自定义 */
 static uint32_t lut_item(void);   /* defined with the LUT machinery below; the option commit hook is above it */
 static unsigned lb_menu_set(unsigned opt);
 #endif
@@ -45,6 +46,9 @@ static uint32_t tb_sec_item(void);
 static unsigned tb_menu_set(unsigned opt);
 static void tb_tick(void);
 static void tb_hook_poll(void);
+#ifdef LB_WATCH
+static int lb_is_on(void);
+#endif
 static unsigned tb_msg_ticks;
 static const char *tb_msg_text;
 #endif
@@ -97,7 +101,22 @@ static void tr_line(const char*tag,uint32_t a,uint32_t b,uint32_t c,uint32_t n,i
  }
  tsc(4,fd,(long)(uintptr_t)buf,(long)(p-buf));if(sync)tsc(118,fd,0,0);tsc(6,fd,0,0);
 }
+#ifndef A7_TRACE_ENABLE
+#define A7_TRACE_ENABLE 0   /* 日常自用默认关：避免同步 open/write/fsync 写 /dev/nflasha10(vfat) 造成 UI 抖动与闪存磨损；排查时加 --define A7_TRACE_ENABLE=1 */
+#endif
+#ifdef LB_WATCH
+static void lb_watch_kick(void);
+static void lb_shutter(unsigned held);
+static void lb_fault_stop(void);
+#else
+#define lb_watch_kick() ((void)0)
+#define lb_shutter(x) ((void)0)
+#define lb_fault_stop() ((void)0)
+#endif
 static void tr_do(const char*tag,uint32_t a,uint32_t b,uint32_t c,int force){   /* force: 0 limited, 1 always+fsync, 2 always */
+#if !A7_TRACE_ENABLE
+ (void)tag;(void)a;(void)b;(void)c;(void)force;return;
+#else
  if(tr.lines>=3000||__atomic_test_and_set(&tr.lock,__ATOMIC_ACQUIRE))return;
  uint32_t k=a*2654435761u;for(const char*q=tag;*q;q++)k=k*31u+(uint8_t)*q;if(!k)k=1;
  unsigned idx=160;for(unsigned i=0;i<160;i++)if(tr.key[i]==k){idx=i;break;}
@@ -105,6 +124,7 @@ static void tr_do(const char*tag,uint32_t a,uint32_t b,uint32_t c,int force){   
  uint32_t n=idx<160?++tr.cnt[idx]:++tr.over;   /* table full: unseen keys are logged every 64th call */
  if(force||(idx<160?(n<=3u||(n&255u)==0):(n&63u)==0)){tr.lines++;tr_line(tag,a,b,c,n,force==1);}
  __atomic_clear(&tr.lock,__ATOMIC_RELEASE);
+#endif
 }
 void mp_trace(const char*tag,uint32_t a,uint32_t b,uint32_t c){tr_do(tag,a,b,c,0);}
 void mp_trace_f(const char*tag,uint32_t a,uint32_t b,uint32_t c){tr_do(tag,a,b,c,1);}
@@ -143,7 +163,7 @@ static int row_clear(void){uint32_t m[10],row[39],slot[4],mode;
  return 1;
 }
 static int own_live(void){uint32_t vm,m[10],slot[4],vp;if(!s.r.view_live||!s.r.object||!s.a.reader(0,s.a.view_manager_global,&vm,4)||vm!=s.vm||!s.a.reader(0,vm,m,40))return 0;for(unsigned b=0;b<2;b++){if(!m[8+b]||m[8+b]>0xffffffffu-39*16||!s.a.reader(0,m[8+b]+24*16,slot,16)||slot[1]!=s.r.object||(slot[2]!=0xffc&&slot[2]!=0xaa))return 0;}return s.a.reader(0,s.r.object,&vp,4)&&vp==s.r.vptr;}
-static void hold(uint32_t error){mp_trace_f("hold",error,s.r.phase,s.r.view_live);lp_fault(&s.power,error);s.r.phase=MP_HOLD_PINNED;s.r.error=error;s.admission=0;}
+static void hold(uint32_t error){lb_fault_stop();mp_trace_f("hold",error,s.r.phase,s.r.view_live);lp_fault(&s.power,error);s.r.phase=MP_HOLD_PINNED;s.r.error=error;s.admission=0;}
 static void uninstall_input_hook(void);
 static int install_input_hook(void);
 static int schedule(void);
@@ -325,7 +345,7 @@ extern int dl_iterate_phdr(int(*)(void*,unsigned,void*),void*);
 #define DS_S1_TICKS 2u          /* S1 -> S2 lead time (0.2s) */
 #endif
 #ifndef DS_S2_TICKS
-#define DS_S2_TICKS 5u          /* S2 queue window (0.5s, verified 0 drops) */
+#define DS_S2_TICKS 3u  /* retain the verified shutter queue window */
 #endif
 #ifndef DS_POLL_MAX
 #define DS_POLL_MAX 12u         /* max wait per SWH call (1.2s) */
@@ -455,8 +475,17 @@ static void ds_request(unsigned opt){
   mp_trace_f("dsgo",ds_total,ds_kk,(ds_cur_arg1()<<8)|(ds_far_only<<4)|DS_REPS);
   s1_exit();
 }
+static void ds_issue_step(void){
+  ds_d0=ds_dist?ds_dist():-1;
+  ds_dprev=ds_d0;ds_moved=0;ds_same=0;
+  unsigned arg1=ds_cur_arg1();
+  int rc=ds_swh((signed char)arg1,ds_dir);
+  mp_trace_f("dsd0",(uint32_t)ds_leg,(uint32_t)ds_d0,arg1);
+  mp_trace_f("dscall",(uint32_t)ds_leg,(uint32_t)ds_dir,(uint32_t)rc);
+}
 static void ds_start_move(int dir,unsigned reps,unsigned shoot){
   ds_dir=dir;ds_rep=reps;ds_shoot=shoot;ds_t=0;ds_d0=-1;ds_dprev=-1;ds_moved=0;ds_same=0;ds_wmiss=0;ds_phase=10;
+  ds_issue_step();   /* 立即下发 SWH，避免每步白等 1 个 tick */
 }
 static void ds_tick(void){
   if(!ds_phase)return;
@@ -503,25 +532,15 @@ static void ds_tick(void){
     if(ds_t>=6000u)ds_finish(10);
     break;
    case 5:
-    if(cg_pending(&gate)){if(ds_t>=300u)ds_finish(12);break;}
     if(ds_leg==0u){
       if(ds_k)ds_start_move(DS_NEAR_ARG2,DS_REPS,1u);
       else{ds_leg=1;ds_ret_max=ds_kk*DS_REPS+2u;ds_ret_n=0;ds_stuck=0;ds_phase=11;ds_t=0;}
     }else if(ds_leg==2u){
       if(ds_k)ds_start_move(DS_FAR_ARG2,DS_REPS,1u);
       else{ds_leg=3;ds_ret_max=ds_kk*DS_REPS+2u;ds_ret_n=0;ds_stuck=0;ds_phase=11;ds_t=0;}
-    }else{ds_finish(0);}
+    }else{if(cg_pending(&gate)){if(ds_t>=300u)ds_finish(12);break;}ds_finish(0);}
     break;
    case 10: {
-    if(ds_t==1u){
-      ds_d0=ds_dist?ds_dist():-1;
-      ds_dprev=ds_d0;ds_moved=0;ds_same=0;
-      unsigned arg1=ds_cur_arg1();
-      int rc=ds_swh((signed char)arg1,ds_dir);
-      mp_trace_f("dsd0",(uint32_t)ds_leg,(uint32_t)ds_d0,arg1);
-      mp_trace_f("dscall",(uint32_t)ds_leg,(uint32_t)ds_dir,(uint32_t)rc);
-      break;
-    }
     int d=ds_dist?ds_dist():-1;
     int done=0;
     if(ds_d0>=0&&d>=0){
@@ -546,7 +565,7 @@ static void ds_tick(void){
           if(ds_wmiss<lim){
             /* 近端撞墙后从限位起步往远：最多重试 5 次以爬出 250 死区 */
             mp_trace_f("dswrty",(uint32_t)ds_leg,(uint32_t)d,ds_wmiss);
-            ds_t=0;break;
+            ds_t=0;ds_issue_step();break;
           }
           /* 达到上限：确认真撞墙，本张不拍，跳过本侧剩余张数，直接进入回中心 */
           if(ds_leg==0u)ds_near_wall=1u;
@@ -556,7 +575,7 @@ static void ds_tick(void){
         ds_wmiss=0;
         if(ds_leg==2u)ds_near_wall=0;
       }
-      if(ds_rep>1u){ds_rep--;ds_t=0;break;}
+      if(ds_rep>1u){ds_rep--;ds_t=0;ds_issue_step();break;}
       if(ds_shoot){ds_phase=2;ds_t=0;}
       else{ds_phase=11;ds_t=0;}
     }
@@ -574,6 +593,7 @@ static void ds_tick(void){
       if(ds_ret_n>=ds_kk*DS_REPS)at_center=1;
     }
     if(at_center){
+      if(ds_leg!=1u&&cg_pending(&gate)){if(ds_t>=300u)ds_finish(12);break;}   /* 结束事务前确认尾帧改名完毕，防 DN_BUSY */
       mp_trace_f("dsret",ds_leg,(uint32_t)d,ds_ret_n);
       if(ds_leg==1u){ds_leg=2;ds_k=ds_kk;ds_phase=5;ds_t=0;}
       else{ds_finish(0);}
@@ -583,7 +603,7 @@ static void ds_tick(void){
     }
     break;
    }
-   case 2: if(ds_t>=DS_WAIT2_TICKS){if(cg_next(&gate)){ds_finish(11);break;}if(ds_key(DS_KEY_S1,1)){ds_finish(5);break;}ds_phase=3;ds_t=0;}break;
+   case 2: if(ds_t>=DS_WAIT2_TICKS){if(cg_pending(&gate)){if(ds_t>=300u)ds_finish(12);break;}if(cg_next(&gate)){ds_finish(11);break;}if(ds_key(DS_KEY_S1,1)){ds_finish(5);break;}ds_phase=3;ds_t=0;}break;
    case 3: if(ds_t>=DS_S1_TICKS){if(ds_key(DS_KEY_S2,1)){ds_finish(6);break;}ds_phase=4;ds_t=0;}break;
    case 4: if(ds_t>=DS_S2_TICKS){ds_key(DS_KEY_S2,0);ds_key(DS_KEY_S1,0);ds_rem--;ds_k--;mp_trace_f("dssh",ds_total-ds_rem,ds_rem,ds_leg);ds_phase=5;ds_t=0;}break;
    default: ds_finish(8);break;
@@ -850,8 +870,11 @@ static int tb_osal_rcv_hook(unsigned qid,void**msg_out,int timeout){
   if(!__atomic_load_n(&tb_got_on,__ATOMIC_ACQUIRE)||rc||!msg_out||!*msg_out)return rc;
   unsigned*w=(unsigned*)*msg_out;
   if(w[3]==TB_KEY_PASS_TAG){w[3]=0u;return rc;}
+  if((w[0]==TB_KEY_S1||w[0]==0x1c000004u)&&!w[2])lb_shutter(0);
+  if(w[0]==TB_KEY_S1||w[0]==TB_KEY_S2||w[0]==0x1c000004u||w[0]==0x1c000005u)lb_watch_kick();
   if(w[0]==TB_KEY_S2||w[0]==0x1c000005u){
    unsigned st=w[2]?1u:0u;
+   lb_shutter(st);
    unsigned gs=gate.state;
    if(gs==CG_DOF){
     if(w[0]==TB_KEY_S2){
@@ -911,7 +934,11 @@ static void tb_idle_cleanup(void){
  __atomic_store_n(&tb_start_evt,0u,__ATOMIC_RELEASE);
  __atomic_store_n(&tb_start_ms,0u,__ATOMIC_RELEASE);
  tb_bad_ticks=0;
+ #if defined(A7_LUT_MENU) && defined(LB_WATCH)
+ if(__atomic_load_n(&tb_got_on,__ATOMIC_ACQUIRE)&&!lb_is_on())tb_hook_remove();
+ #else
  if(__atomic_load_n(&tb_got_on,__ATOMIC_ACQUIRE))tb_hook_remove();
+ #endif
  if(__atomic_load_n(&tb_ds_ok,__ATOMIC_ACQUIRE))tb_ds_remove();
  if(tb_ble_shot){tb_ble_shot=0;ds_key(0x1c000005u,0);ds_key(0x1c000004u,0);}
 }
@@ -1506,7 +1533,6 @@ static unsigned fmem_menu_set(unsigned opt){
 #ifdef A7_LUT_MENU
 static uint32_t lut_item(void);
 static unsigned lb_menu_set(unsigned opt);
-static unsigned g_lut_opt;
 #endif
 #ifdef A7_BULB14
 static uint32_t b14_item(void);
@@ -1523,16 +1549,13 @@ static uint32_t scene_item(void){
 }
 static unsigned scene_apply(unsigned opt){
  if(!opt||opt>3u)return 0;
- if(opt==1u){   /* 星空模式：先切原厂(RAW&JPEG/关防抖/关长曝降噪/MF/静音开)，再开14位RAW与星空暗红LUT */
+ if(opt==1u){   /* 星空模式：先切原厂(RAW&JPEG/关防抖/关长曝降噪/MF/静音开)，再开14位RAW；胶片保持不变 */
   if(pm_ready()){pm_set(469,1);pm_set(279,1);pm_set(42,1);pm_set(17,6);pm_set(55,0);}
 #ifdef A7_BULB14
   {uint32_t bi=b14_item();unsigned v=b14_menu_set(1);if(bi<V7_ITEM_COUNT)a7_v7_value[bi]=(int16_t)v;}
 #endif
-#ifdef A7_LUT_MENU
-  {uint32_t li=lut_item();unsigned v=lb_menu_set(3);if(li<V7_ITEM_COUNT)a7_v7_value[li]=(int16_t)v;}
-#endif
 #ifdef A7_TIMED_BULB
-  tb_msg_text="已切星空：14位RAW/暗红/MF/关防抖";tb_msg_ticks=35u;
+  tb_msg_text="已切星空：14位RAW/MF/关防抖";tb_msg_ticks=35u;
 #endif
  }else if(opt==2u){   /* 景深微距：RAW&JPEG + 精细步幅(2) + 景深前缀命名 + 关14位RAW + 关静音 */
   if(pm_ready()){pm_set(469,1);pm_set(55,1);}
@@ -1550,11 +1573,7 @@ static unsigned scene_apply(unsigned opt){
   ext_prefs_save();
   tb_msg_text="已切微距：RAW/精细步幅/关静音";tb_msg_ticks=35u;
 #endif
- }else if(opt==3u){   /* 扫街人文：关14位RAW + 防抖开 + AF-C + 关静音 + B门归单张；仅在星空暗红时退回原厂色，不误杀胶片LUT */
-  unsigned clr_astro=0u;
-#ifdef A7_LUT_MENU
-  if(g_lut_opt==3u){uint32_t li=lut_item();unsigned v=lb_menu_set(0);if(li<V7_ITEM_COUNT)a7_v7_value[li]=(int16_t)v;clr_astro=1u;}
-#endif
+ }else if(opt==3u){   /* 扫街人文：关14位RAW + 防抖开 + AF-C + 关静音 + B门归单张；胶片保持不变 */
 #ifdef A7_BULB14
   {uint32_t bi=b14_item();unsigned v=b14_menu_set(0);if(bi<V7_ITEM_COUNT)a7_v7_value[bi]=(int16_t)v;}
 #endif
@@ -1563,9 +1582,7 @@ static unsigned scene_apply(unsigned opt){
   tb_cont_mode=0u;tb_seq_abort();
   {uint32_t ci=tb_cont_item();if(ci<V7_ITEM_COUNT)a7_v7_value[ci]=0;}
   ext_prefs_save();
-  tb_msg_text=clr_astro?"已切扫街：AF-C/防抖开/退暗红":"已切扫街：AF-C/防抖开";tb_msg_ticks=35u;
-#else
-  (void)clr_astro;
+  tb_msg_text="已切扫街：AF-C/防抖开";tb_msg_ticks=35u;
 #endif
  }
  v7_load_visible();
@@ -1657,6 +1674,10 @@ static void pick_open(uint32_t idx){
 static void pick_cancel(void){pk_close();draw(0,s.v7_selected,0xffffffffu,0);mp_trace_f("pkcan",0,0,0);}
 static void pick_choose(void){   /* the highlighted option; the current one again is only a way back */
  uint32_t idx=a7_pick.item;unsigned cand=a7_pick.cur;int same=cand==(unsigned)a7_v7_value[idx];
+#ifdef A7_LUT_MENU
+ /* Selecting Custom again is the command to switch to the other slot. */
+ if(same&&cand==LUT_OPT_CUSTOM&&idx==lut_item())same=0;
+#endif
  if(!same&&item_proc(idx)>=0&&pm_ready()&&opt_wr(idx,cand)<0){mp_trace("pkno",idx,cand,0);return;}   /* marked 不可选: stay in the list */
  pk_close();mp_trace_f("pkok",idx,cand,same);
  if(same)draw(0,s.v7_selected,0xffffffffu,0);else v7_write_opt(idx,s.v7_selected,cand);
@@ -1763,7 +1784,8 @@ static struct lut_blind g_lb;static int g_lb_on;
 static volatile uint32_t*lb_map(unsigned bi,int rw){   /* child only */
  long fd=tsc(5,(long)"/dev/mem",rw?0x101002:0x101000,0);   /* O_RDWR or O_RDONLY, plus O_SYNC */
  if(fd<0)tsc(248,2,0,0);
- volatile uint32_t*m=(volatile uint32_t*)tsc6(192,0,0x3000,rw?3:1,1,fd,(long)(((bi?LB_BASE1:LB_BASE0)+0x15000u)>>12));   /* mmap2 of base+0x15000 .. +0x18000, MAP_SHARED */
+ volatile uint32_t*m=(volatile uint32_t*)tsc6(192,0,0x3000,rw?3:1,1,fd,(long)(((bi?LB_BASE1:LB_BASE0)+0x15000u)>>12));
+ tsc(6,fd,0,0);
  if((unsigned long)m>=0xfffff000ul)tsc(248,3,0,0);
  return m;
 }
@@ -1819,52 +1841,42 @@ static const uint32_t*lb_keep_table(void){return g_lb.tint_table?g_lb.tint_table
  * own LUT update holds it at 1 while it copies; when it falls back to 0 the child writes the cast again at once. A rewrite every LB_FB_US is the safety net. Events go through a shared page
  * and are traced by the timer tick (lutwt). Uses nanosleep(10ms) between polls (was sched_yield spin before 2026-12-14 optimization). */
 #ifndef LB_FB_US
-#define LB_FB_US 20000u   /* 纯色度胶片(ΔY=0) 20ms 保底：RC2 实机证实 100% 吃进静态 JPEG 且白墙零横纹 */
+#define LB_FB_US 2000000u   /* 方案A已有 S1/S2 0µs 门控紧盯，保底放宽至 2s，避免 20ms 盲写撞进 42MP ISP 读表撕裂出 1-2px 红线 */
 #endif
 #ifndef LB_FB_LUMA_US
-#define LB_FB_LUMA_US 3000000u   /* 带亮度偏移表(如星空暗红 ΔY=-50) 3s 稀少保底：RC3 实机证实取景深红护眼零扫描线且成片零白横纹 */
+#define LB_FB_LUMA_US 3000000u   /* 相机不能自己抄表时，带亮度偏移的表 3s 稀少保底：RC3 用当时的星空暗红表(ΔY=-50)实机证实取景零扫描线且成片零白横纹 */
 #endif
-#ifndef LB_WATCH_SLEEP_US
-#define LB_WATCH_SLEEP_US 0u   /* sched_yield 零延迟紧盯门控(nice 19)：10ms 休眠会 100% 睡过原厂快门 ~0.2ms 覆写窗口导致 JPEG 吃回原厂色 */
+#ifndef LB_WATCH_IDLE_US
+#define LB_WATCH_IDLE_US 10000u /* nominal 10 ms; actual rate depends on kernel ticks */
+#endif
+#ifndef LB_WATCH_HOT_US
+#define LB_WATCH_HOT_US 3000000u /* 半按 S1 / 按下 S2 / 门控跳变后 3s 内切回 0µs 零延迟紧盯 */
 #endif
 #ifndef LB_GATE_WAIT_US
 #define LB_GATE_WAIT_US 100000u
 #endif
-#define LB_WEV_N 96u
-struct lb_wev{uint32_t t_us,dur_us,n,b;};
-struct lb_wshare{volatile uint32_t head,polls,fb,wr_us,rb[4],started,stop,tab,fb_us;volatile struct lb_wev ev[LB_WEV_N];};
-static struct lb_wshare*g_ws;static unsigned g_ws_tail,g_ws_n;static int g_ws_tried;
+#include "lut_watch.h"
+static struct lb_wshare *g_ws;
+static long g_ws_pid;
+static unsigned g_ws_tail,g_ws_n,g_ws_failures,g_ws_neutral_error;
+static uint32_t g_ws_start;
 static uint32_t lb_fb_for_table(const uint32_t*t){
- if(t)for(unsigned i=0;i<405u;i++)if(t[i]&0x007f0000u)return LB_FB_LUMA_US>LB_FB_US?LB_FB_LUMA_US:LB_FB_US;
+ for(unsigned i=0;i<LB_POINTS;i++)if(t[i]&0x007f0000u)return LB_FB_LUMA_US>LB_FB_US?LB_FB_LUMA_US:LB_FB_US;
  return LB_FB_US;
 }
 static uint32_t lb_now_us(void){struct{long s,ns;}t={0,0};tsc(263,1,(long)&t,0);return (uint32_t)t.s*1000000u+(uint32_t)t.ns/1000u;}
-static void lb_w_write(volatile uint32_t*m,const uint32_t*t){lb_write_banks(m,t);}
-static void lb_watch_child(long ppid){
- volatile uint32_t*m[2];tsc(97,0,0,19);
- m[0]=lb_map(0,1);m[1]=lb_map(1,1);
- for(unsigned b=0;b<2;b++){m[b][0xd40/4]=1;g_ws->rb[b*2]=m[b][0xd40/4];m[b][0xd40/4]=0;g_ws->rb[b*2+1]=m[b][0xd40/4];}   /* can the gate be read back at all? */
- const uint32_t*tab=(const uint32_t*)(uintptr_t)g_ws->tab;
- lb_w_write(m[0],tab);lb_w_write(m[1],tab);
- g_ws->started=lb_now_us()|1u;
- uint32_t last=lb_now_us();unsigned tick=0;
- for(;;){
-  if(g_ws->stop)tsc(248,0,0,0);
-  tab=(const uint32_t*)(uintptr_t)g_ws->tab;   /* the menu may swap the table while the child runs */
-  g_ws->polls++;
-  for(unsigned b=0;b<2;b++)if(m[b][0xd40/4]&1u){
-   uint32_t t=lb_now_us(),n=0;while(m[b][0xd40/4]&1u){if((++n&255u)==0&&lb_now_us()-t>LB_GATE_WAIT_US)break;}   /* the camera's copy is short; the limit only guards against a stuck gate */
-   uint32_t d=lb_now_us()-t;lb_w_write(m[0],tab);lb_w_write(m[1],tab);
-   uint32_t h=g_ws->head;if(h<LB_WEV_N){g_ws->ev[h].t_us=t;g_ws->ev[h].dur_us=d;g_ws->ev[h].n=n;g_ws->ev[h].b=b;}g_ws->head=h+1;
-  }
-  if((++tick&15u)==0){uint32_t now=lb_now_us(),fbu=g_ws->fb_us?g_ws->fb_us:LB_FB_US;if(now-last>=fbu){last=now;lb_w_write(m[0],tab);lb_w_write(m[1],tab);uint32_t w=lb_now_us()-now;if(w>g_ws->wr_us)g_ws->wr_us=w;g_ws->fb++;}
-   if(tsc(64,0,0,0)!=ppid)tsc(248,0,0,0);}
-#if LB_WATCH_SLEEP_US
-  {struct{long s,ns;}ts={0,(long)LB_WATCH_SLEEP_US*1000L};tsc(162,(long)&ts,0,0);}
-#else
-  tsc(158,0,0,0);
-#endif
- }
+static int lb_is_on(void){return g_lb_on?1:0;}
+static void lb_fault_stop(void){
+ struct lb_wshare *w=LW_GET(&g_ws);
+ if(w)LW_SET(&w->stop,LB_STOP);
+}
+static void lb_watch_kick(void){
+ struct lb_wshare *w=LW_GET(&g_ws);
+ if(w)__atomic_fetch_add(&w->kicks,1u,__ATOMIC_RELEASE);
+}
+static void lb_shutter(unsigned held){
+ struct lb_wshare *w=LW_GET(&g_ws);
+ if(w)LW_SET(&w->shutter,held);
 }
 #ifdef LB_WATCH_SELFTEST   /* emulator only: play the camera's update (gate held for 20 ms, then zeros) and read window 0 back */
 static void lb_child_camsim(int wfd,unsigned bi,const uint32_t*unused){
@@ -1878,32 +1890,7 @@ static void lb_child_peek(int wfd,unsigned bi,const uint32_t*unused){
  tsc(4,wfd,(long)o,12);tsc(248,0,0,0);
 }
 #endif
-static void lb_watch_tick(void){
- if(!g_ws_tried){
-  g_ws_tried=1;long pp=tsc(20,0,0,0);
-  if(!g_ws){long mm=tsc6(192,0,4096,3,0x21,-1,0);   /* one shared anonymous page, reused across watcher restarts */
-   if((unsigned long)mm>=0xfffff000ul){mp_trace_f("lutwk",0xdead0001u,0,0);return;}
-   g_ws=(struct lb_wshare*)mm;}
-  const uint32_t*kt=lb_keep_table();
-  g_ws->tab=(uint32_t)(uintptr_t)kt;
-  g_ws->fb_us=lb_fb_for_table(kt);
-  long pid=tsc(2,0,0,0);
-  if(pid<0){mp_trace_f("lutwk",0xdead0002u,(uint32_t)(-pid),0);return;}
-  if(pid==0){lb_watch_child(pp);tsc(248,0,0,0);for(;;);}
-  struct{long s,ns;}rt={0,0};tsc(263,0,(long)&rt,0);
-  mp_trace_f("lutwk",(uint32_t)pid,lb_now_us(),(uint32_t)rt.s);   /* child pid, parent's clock (same one as the events), wall clock seconds */
-  return;
- }
- if(!g_ws)return;
- g_ws_n++;
- if(g_ws_n==5)mp_trace_f("lutwg",g_ws->rb[0]|(g_ws->rb[1]<<8),g_ws->rb[2]|(g_ws->rb[3]<<8),g_ws->started);   /* gate read back after write 1 / write 0, per instance */
- while(g_ws_tail<g_ws->head&&g_ws_tail<LB_WEV_N){volatile struct lb_wev*e=&g_ws->ev[g_ws_tail++];mp_trace_f("lutwt",e->t_us,e->dur_us,(e->b<<28)|(e->n&0x0fffffffu));}
- if(g_ws_n%100u==0)mp_trace_f("lutwh",g_ws->polls,g_ws->fb,(g_ws->head&0xffffu)|(g_ws->wr_us<<16));   /* polls, safety-net writes, events | longest write of both tables (us) */
-#ifdef LB_WATCH_SELFTEST
- if(g_ws_n==150){uint32_t o[3]={0,0,0};lb_run(lb_child_camsim,0,0,o);mp_trace_f("lutst1",o[0],0,0);}
- if(g_ws_n==170){uint32_t o[3]={0xdead,0xdead,0xdead};lb_run(lb_child_peek,0,0,o);mp_trace_f("lutpk",o[0],o[1],o[2]);}   /* red again (0x28) = the watcher restored it */
-#endif
-}
+#include "lut_worker.inc"
 #endif
 #ifdef LB_RESIDENT
 /* resident rewrite (build flag LB_RESIDENT): after the script has ended the cast is written again on every timer tick (100 ms), also when the menu page is closed, so that
@@ -1919,8 +1906,22 @@ static void lb_pm_open(void){
 static void lb_pm_write(unsigned b,const uint32_t*t){volatile uint32_t*m=g_lb_pm[b];if(m)lb_write_banks(m,t);}
 #define LB_KEEPING() (g_lb_on&&lut_blind_done(&g_lb))
 static void lb_keep(void){
- if(!LB_KEEPING()||lp_closed(&s.power))return;
 #ifdef LB_WATCH
+ if(!LB_KEEPING()||lp_closed(&s.power)||s.r.phase!=MP_RESIDENT||LW_GET(&s.stop_requested)){
+  if(s.r.phase==MP_HOLD_PINNED)lr_set(0);
+  if(lp_closed(&s.power)||s.r.phase==MP_HOLD_PINNED)lb_stop_watch(LB_STOP);
+  else lb_reap();
+  return;
+ }
+#else
+ if(!LB_KEEPING()||lp_closed(&s.power))return;
+#endif
+#ifdef LB_WATCH
+#ifdef A7_TIMED_BULB
+ /* Focus stacking and noise reduction remove the input hook; the keeper needs it for the
+  * next shutter press. A release may have passed unseen meanwhile. */
+ if(gate.state!=CG_RELEASING&&!__atomic_load_n(&tb_got_on,__ATOMIC_ACQUIRE)&&!tb_hook_install())lb_shutter(0);
+#endif
  lb_watch_tick();
 #else
  if(++g_lb_div%5u)return;
@@ -1931,16 +1932,16 @@ static void lb_keep(void){
 #endif
 #ifdef A7_LUT_MENU
 /* menu-driven LUT (build flag A7_LUT_MENU with LB_RESIDENT, optionally LB_WATCH): the 硬件LUT色彩 item writes the chosen table and the keeper holds it against the
- * camera's own rewrites; 原厂 stops the keeper and leaves a neutral table. Sleep/shutdown resets to 原厂 (power_ui_step). The choice is not persisted: a boot starts at 原厂. */
+ * camera's own rewrites; 原厂 stops the keeper and leaves a neutral table. Sleep/shutdown resets to 原厂 (power_ui_step). Only explicit user changes persist. */
 #ifndef LB_RESIDENT
 #error "A7_LUT_MENU needs LB_RESIDENT (the keeper is what holds the table after the write)"
 #endif
-#define LUT_OPT_CUSTOM 6u   /* 0=原厂, 1=柯达Portra, 2=富士Provia, 3=星空暗红, 4=富士3513, 5=柯达2383, 6=自定义 */
 static unsigned g_lut_opt;
 static unsigned lut_boot_done;
 static unsigned g_lut_slot;   /* 0 or 1: which custom LUT file slot is loaded (only meaningful when g_lut_opt==LUT_OPT_CUSTOM) */
 static uint32_t g_lut_item=0xffffffffu;
-static uint32_t g_lut_custom[405];
+static uint32_t g_lut_custom_buf[2][405];   /* 双缓冲：防切换自定义双槽时子进程读到半更新表 */
+static unsigned g_lut_custom_idx;
 static unsigned g_lut_msg_ticks;
 static char g_lut_name[36];   /* description read from /setting/a7r_lutN.name */
 static unsigned g_lut_name_slot=0xffffffffu;   /* which slot's name is cached */
@@ -1949,17 +1950,24 @@ static unsigned g_lut_name_slot=0xffffffffu;   /* which slot's name is cached */
 #define LUT_CUSTOM0_PERSIST "/setting/a7r_lut0.bin"   /* slot 0 (new, preferred) */
 #define LUT_CUSTOM1_PERSIST "/setting/a7r_lut1.bin"   /* slot 1 (new) */
 #define LUT_OPT_PERSIST "/setting/a7r_lut_opt"
+#define LUT_IO tsc
+#include "lut_setting.h"
+#undef LUT_IO
+static unsigned lut_saved=~0u,lut_restoring,lut_save_error;
 static unsigned lb_menu_load_slot(unsigned slot){
  const char*path = slot ? LUT_CUSTOM1_PERSIST : LUT_CUSTOM0_PERSIST;
- uint8_t b[1620];long fd=tsc(5,(long)(uintptr_t)path,0,0);
+ uint8_t b[1621];long fd=tsc(5,(long)(uintptr_t)path,0,0);
  if(fd<0 && !slot){fd=tsc(5,(long)(uintptr_t)LUT_CUSTOM_PERSIST,0,0);}   /* slot 0 falls back to legacy path */
  if(fd<0 && !slot){fd=tsc(5,(long)(uintptr_t)LUT_CUSTOM_FILE,0,0);}      /* then /tmp session path */
  if(fd<0){mp_trace_f("lutmc",slot?4:0,0,0);g_lut_msg_ticks=30;return 0;}
  long n=tsc(3,fd,(long)(uintptr_t)b,sizeof b);tsc(6,fd,0,0);
  if(n!=1620){mp_trace_f("lutmc",slot?5:1,(uint32_t)n,0);g_lut_msg_ticks=30;return 0;}
- for(unsigned i=0;i<405;i++)g_lut_custom[i]=(uint32_t)b[i*4]|(uint32_t)b[i*4+1]<<8|(uint32_t)b[i*4+2]<<16|(uint32_t)b[i*4+3]<<24;
- if(!lut_custom_valid(g_lut_custom,405)){mp_trace_f("lutmc",slot?6:2,0,0);g_lut_msg_ticks=30;return 0;}
- mp_trace_f("lutmc",slot?7:3,g_lut_custom[0],0);
+ unsigned nxt=g_lut_custom_idx^1u;
+ uint32_t*dst=g_lut_custom_buf[nxt];
+ for(unsigned i=0;i<405;i++)dst[i]=(uint32_t)b[i*4]|(uint32_t)b[i*4+1]<<8|(uint32_t)b[i*4+2]<<16|(uint32_t)b[i*4+3]<<24;
+ if(!lut_custom_valid(dst,405)){mp_trace_f("lutmc",slot?6:2,0,0);g_lut_msg_ticks=30;return 0;}
+ g_lut_custom_idx=nxt;
+ mp_trace_f("lutmc",slot?7:3,dst[0],0);
  return LUT_OPT_CUSTOM;
 }
 static unsigned lb_menu_load_custom(void){
@@ -1990,28 +1998,39 @@ static uint32_t lut_item(void){
 }
 static void lb_menu_stop(void){
 #ifdef LB_WATCH
- if(g_ws)g_ws->stop=1;
+ lr_set(0);
+ lb_stop_watch(lp_closed(&s.power)?LB_STOP:LB_NEUTRAL);
 #endif
  g_lb_on=0;
+#ifdef A7_TIMED_BULB
+ if(gate.state==CG_IDLE&&__atomic_load_n(&tb_got_on,__ATOMIC_ACQUIRE))tb_hook_remove();
+#endif
+#ifndef LB_WATCH
  uint32_t rb[3];lb_write_table(0,lut_menu_table(0),rb);lb_write_table(1,lut_menu_table(0),rb);
+#endif
 }
 static unsigned lb_menu_set(unsigned opt){
  if(lut_item()>0xfffffffeu)return opt;
  if(opt==LUT_OPT_CUSTOM){opt=lb_menu_load_custom();if(opt!=LUT_OPT_CUSTOM)return g_lut_opt;}   /* no import yet: keep both hardware cast and UI value, say so in the hint row */
  g_lut_opt=opt;g_lut_slot=(opt==LUT_OPT_CUSTOM)?g_lut_slot:0u;
- {long f=tsc(5,(long)(uintptr_t)LUT_OPT_PERSIST,0x241,0644);   /* O_TRUNC + fsync: 防止切完胶片立即拔电池丢记忆 */if(f>=0){uint8_t o[2]={(uint8_t)opt,(uint8_t)g_lut_slot};tsc(4,f,(long)(uintptr_t)o,2);tsc(118,f,0,0);tsc(6,f,0,0);}}
+ unsigned key=opt|(g_lut_slot<<8);
+ if(!lut_restoring && key!=lut_saved){
+  if(lut_setting_save(opt,g_lut_slot)){lut_saved=key;lut_save_error=0;}
+  else{lut_saved=~0u;lut_save_error=30;}
+ }
  if(!opt){lb_menu_stop();mp_trace_f("lutmo",0,0,0);return 0;}
- const uint32_t*t=opt==LUT_OPT_CUSTOM?g_lut_custom:lut_menu_table(opt);
+ const uint32_t*t=opt==LUT_OPT_CUSTOM?g_lut_custom_buf[g_lut_custom_idx]:lut_menu_table(opt);
  lut_blind_adopt(&g_lb,t);g_lb_on=1;
 #ifdef LB_WATCH
- if(g_ws){
-  if(g_ws->stop){g_ws->stop=0;g_ws->head=0;g_ws->polls=0;g_ws->fb=0;g_ws->wr_us=0;g_ws->started=0;g_ws_tail=0;g_ws_n=0;g_ws_tried=0;}   /* the child ended at 原厂: fork a new one on the same page */
-  g_ws->tab=(uint32_t)(uintptr_t)t;
-  g_ws->fb_us=lb_fb_for_table(t);
+ g_ws_neutral_error=g_ws_failures=0;
+ if(g_ws_pid && LW_GET(&g_ws->stop)==LB_RUN){
+  lb_publish(t);
+  lb_watch_kick();
  }
-#endif
+#else
  uint32_t rb[3];lb_write_table(0,t,rb);lb_write_table(1,t,rb);
  mp_trace_f("lutmo",opt,rb[0],0);
+#endif
  return opt;
 }
 static void lb_menu_reset(void){
@@ -2026,7 +2045,12 @@ static void lb_menu_reset(void){
 #define LB_KEEPING() 0
 #endif
 #ifdef A7_LUT_MENU
-#define LUT_BOOT_ALIVE() (!lut_boot_done)   /* run the timer at boot until the persisted cast is applied */
+#ifdef LB_WATCH
+/* Keep the UI timer alive until a closing worker has actually been reaped. */
+#define LUT_BOOT_ALIVE() ((!lut_boot_done&&!lp_closed(&s.power)) || (g_ws_pid && !g_lb_on))
+#else
+#define LUT_BOOT_ALIVE() (!lut_boot_done&&!lp_closed(&s.power))
+#endif
 #else
 #define LUT_BOOT_ALIVE() 0
 #endif
@@ -2273,6 +2297,11 @@ static void qe_texts(void){   /* prompts of the pick modes: hint row (and, on th
  if(g_lb_on&&!a7_hint_text)a7_hint_text=lut_blind_label(&g_lb);   /* the blind-write test says which step is running */
 #endif
 #ifdef A7_LUT_MENU
+ if(lut_save_error&&!a7_hint_text){lut_save_error--;a7_hint_text="LUT 保存失败";}
+#ifdef LB_WATCH
+ if(!g_lb_on&&g_ws_neutral_error&&!a7_hint_text){g_ws_neutral_error--;a7_hint_text="LUT 恢复失败";}
+ if(g_lb_on && g_ws_failures>=2 && !a7_hint_text)a7_hint_text="LUT 启动失败";
+#endif
  if(g_lut_msg_ticks&&!a7_hint_text){g_lut_msg_ticks--;a7_hint_text="自定义：先连电脑导入 LUT";}
 	 if(g_lut_opt==LUT_OPT_CUSTOM&&!a7_hint_text){lb_menu_load_name(g_lut_slot);
 	  if(g_lut_name[0]){static char hb[64];unsigned k=0;const char*p=g_lut_slot?"槽2 ":"槽1 ";while(*p&&k<60)hb[k++]=*p++;for(unsigned j=0;g_lut_name[j]&&k<60;j++)hb[k++]=g_lut_name[j];hb[k]=0;a7_hint_text=hb;}
@@ -2431,7 +2460,25 @@ static void v7_press_tick(void){   /* every 100 ms: toast timers & default-reset
 }
 /* The stock keeps the touch digitizer's event switch off in menus (and turns it off again on view entry and on finder/LCD changes), so no touch
  * frame reaches the page. While the page is up on the LCD keep it on; the frames then arrive in input_hook (press -> highlight, release -> adjust). */
+static unsigned g_kr_key,g_kr_ticks;   /* 方向键/摇杆长按连发：按住 400ms 后每 100ms 自动连跳 */
+static void v7_nav_dir(unsigned k){
+ if(a7_pick.on){pick_key(k,2u);return;}
+ if(a7_rail==0){
+  uint32_t sel=s.v7_selected<V7_QUICK_COUNT?s.v7_selected:0u,col=sel%A7_QUICK_COLS,row=sel/A7_QUICK_COLS;
+  if(k==1u)row=(row+2u)%3u;else if(k==2u)row=(row+1u)%3u;else if(k==5u)col=(col+1u)%A7_QUICK_COLS;else col=(col+A7_QUICK_COLS-1u)%A7_QUICK_COLS;
+  v7_select(row*A7_QUICK_COLS+col);
+ }else{
+  if(k==1u)v7_move(-1);else if(k==2u)v7_move(1);
+  else if(k==5u)v7_group_step(1);else if(k==6u)v7_group_step(-1);
+ }
+}
+static void v7_key_repeat_tick(void){
+ if(!g_kr_key)return;
+ if(lp_closed(&s.power)||!s.page.report.active||!s.v7.status||!s.r.view_live||s.qe_mode||stock_page_up()){g_kr_key=0;g_kr_ticks=0;return;}
+ if(++g_kr_ticks>=4u)v7_nav_dir(g_kr_key);
+}
 static void touch_poll(void){
+ v7_key_repeat_tick();
  extern void*dlsym(void*,const char*);
  if(!s.ms_ready){s.ms_ready=1;
   s.ms_pos_fn=(uint32_t)(uintptr_t)dlsym(0,"_ZNK2ux6wgtsys12WidgetSystem24getMousePosInFramebufferEhRsS2_");
@@ -2467,7 +2514,11 @@ int mp_v7_key(uint32_t e){   /* v7 page input. Ids as noted on the camera (press
   if(st!=1u&&st!=2u&&st!=4u)return 0;
  }
  mp_trace("key",e,k,s.page.report.active);
- if(lp_closed(&s.power)||!s.page.report.active||!s.v7.status)return 1;
+ if(lp_closed(&s.power)||!s.page.report.active||!s.v7.status){g_kr_key=0;g_kr_ticks=0;return 1;}
+ if(k==1u||k==2u||k==5u||k==6u){
+  if(st==2u){g_kr_key=k;g_kr_ticks=0;}
+  else if(st==1u&&g_kr_key==k){g_kr_key=0;g_kr_ticks=0;}
+ }else if(st==2u){g_kr_key=0;g_kr_ticks=0;}
  if(s.qe_mode&&k==4u){if(st==2u)qe_cancel();return 1;}   /* MENU leaves a pick instead of the menu */
  if(a7_pick.on&&k<14u){pick_key(k,st);return 1;}   /* the option list takes dials, arrows, OK and MENU; the front dial still switches page (and closes it) */
  if(k==14u){v7_rail_set((a7_rail+6u)%7u);return 1;}   /* front dial CW = left (reversed per user) */
@@ -2585,6 +2636,9 @@ static void remove_step(void){uninstall_input_hook();hud_hide();
 #endif
  s.admission=0;s.r.phase=MP_REMOVING;
  if(++s.remove_ticks>240){hold(40);return;}
+#if defined(A7_LUT_MENU) && defined(LB_WATCH)
+ if(!lb_reap())return;
+#endif
  if(!s.a.refresh()){hold(41);return;}
  if(s.r.error==53){hold(53);return;}if(s.route.report.installed&&!mpr_restore(&s.route)){hold(42);return;}if(s.diagnostic.report.stage==MD_HOLD){hold(72);return;}
  if(s.r.view_live){if(!own_live()){hold(43);return;}if(!s.close_submitted&&!close_page(0)){hold(44);return;}return;}
@@ -2612,7 +2666,7 @@ static void power_ui_step(void){
  if(phase==LP_CLOSING){
   hud_hide();
 #if defined(A7_LUT_MENU) && defined(LB_WATCH)
-  if(g_ws&&!g_ws->stop)g_ws->stop=1;   /* 休眠断电前停掉守护子进程，避免写已掉电 CamCore 物理寄存器 */
+  if(!lb_stop_watch(LB_STOP))return;
 #endif
   __atomic_store_n(&s.diagnostic_requested,0,__ATOMIC_RELEASE);
   mat_cancel(&s.audio);if(mp_page_needs_tick(&s.page)&&!mp_page_tick(&s.page)){hold(82);return;}
@@ -2628,7 +2682,11 @@ static void power_ui_step(void){
   int rc=mat_power_observe(&s.audio);if(rc==MAT_BUSY)return;if(rc){hold(89);return;}
   if(!mpr_reinstall(&s.route)){hold(90);return;}
 #ifdef A7_LUT_MENU
-  if(g_lut_opt>=1u&&g_lut_opt<=LUT_OPT_CUSTOM){unsigned saved=g_lut_opt;g_lut_opt=0;lb_menu_set(saved);}   /* 唤醒后恢复原胶片/原自定义槽位，避免触发自定义槽翻转 */
+#ifdef LB_WATCH
+  g_ws_failures=0;lb_shutter(0); /* lb_keep resumes the selected table after wake */
+#else
+  if(g_lut_opt){unsigned saved=g_lut_opt;g_lut_opt=0;lut_restoring=1;lb_menu_set(saved);lut_restoring=0;}
+#endif
 #endif
   __atomic_store_n(&s.power_wake_epoch,epoch,__ATOMIC_RELEASE);
  }
@@ -2751,10 +2809,18 @@ static __attribute__((noinline))void timer_callback(void*record,struct cx_timesp
  }
  else if(s.r.phase==MP_RESIDENT){
 #ifdef A7_LUT_MENU
-  {if(!lut_boot_done){lut_boot_done=1;
-    long f=tsc(5,(long)(uintptr_t)LUT_OPT_PERSIST,0,0);
-    if(f>=0){uint8_t o[2]={0,0};tsc(3,f,(long)(uintptr_t)o,2);tsc(6,f,0,0);
-      if(o[0]>=1&&o[0]<=LUT_OPT_CUSTOM){g_lut_slot=o[1]?1u:0u;lb_menu_set(o[0]);uint32_t li=lut_item();if(li<V7_ITEM_COUNT)a7_v7_value[li]=(int16_t)o[0];mp_trace_f("lutboot",o[0],o[1],0);}}}}
+  if(!lut_boot_done&&!lp_closed(&s.power)&&!__atomic_load_n(&s.stop_requested,__ATOMIC_ACQUIRE)){
+   lut_boot_done=1;
+   unsigned opt=0,slot=0;
+   if(lut_setting_read(&opt,&slot)){
+    lut_saved=opt|(slot<<8);g_lut_slot=slot;
+    if(opt){
+     lut_restoring=1;unsigned actual=lb_menu_set(opt);lut_restoring=0;
+     uint32_t li=lut_item();if(li<V7_ITEM_COUNT)a7_v7_value[li]=(int16_t)actual;
+     if(s.page.report.active&&s.v7.status)lb_redraw();
+    }
+   }
+  }
 #endif
 #ifdef A7_NET_LOG
   netlog_start();   /* forked read-only /proc/net sampler: runs with the page closed and in stock remote modes */
@@ -2777,7 +2843,7 @@ static __attribute__((noinline))void timer_callback(void*record,struct cx_timesp
   else if(s.r.view_live){touch_poll();aud_poll();if(++s.tick_div%3u){}else if(!s.a.refresh()||!own_live()){if(++s.gone_n>=3u)soft_detach();}else if((s.gone_n=0)||!s.page.report.active||s.gfx.report.uncertain){if(!s.close_submitted&&!close_page(0))hold(57);}else if((s.draw_fail=mp_page_tick(&s.page)?0u:s.draw_fail+1u)>=30u)hold(58);   /* a single failed redraw no longer pins the module */else if(!s.gfx.report.post_valid&&s.obs_n<2u){s.obs_n++;a7_gfx_observe(&s.gfx);}}
   else if(mp_page_needs_tick(&s.page)){mp_page_tick(&s.page);aud_poll();}
   if(s.r.phase==MP_RESIDENT&&!lp_closed(&s.power)&&!__atomic_load_n(&s.stop_requested,__ATOMIC_ACQUIRE))diagnostic_step();
- wait4_(-1,(int*)0,1);   /* reap zombie fork children (WNOHANG) */
+
 	 lb_keep();
 #ifdef A7_DOF_PROBE
  dof_probe_tick();   /* resident: keeps running after the shutter closes the menu page */
@@ -2883,7 +2949,7 @@ static void input_hook(void*event){
 #ifdef A7_TIMED_BULB
  tb_hook_poll();   /* 调度失效保障：输入事件到达时也推进一次定时B门收口（仅非 CG_IDLE 时做事） */
 #endif
- if(event&&s.a.lean.event_id&&!s.v7.status)mp_trace("hk0",s.a.lean.event_id(event),tid(0),0);
+ if(event&&s.a.lean.event_id&&!s.v7.status){uint32_t eid0=s.a.lean.event_id(event);if(eid0==0x15010022u)lb_watch_kick();mp_trace("hk0",eid0,tid(0),0);}
  if(event&&s.a.lean.event_id&&s.v7.status){
   uint32_t eid=s.a.lean.event_id(event);mp_trace("hk",eid,tid(0),s.v7.status);
   if(eid!=0x11013008u)R->font_id=eid;            /* last non-touch event id (are keys visible here?) */
@@ -3057,7 +3123,12 @@ static int power_query(struct mp_power_report*out){
  out->control.abi=1;out->control.bytes=sizeof out->control;out->control.build=MP_BUILD;lp_report(&s.power,&out->control);
  out->control.local_drained=safe&&out->control.phase==LP_PARKED&&out->ui_epoch==out->control.epoch;
  out->control.resume_qualified=out->control.phase==LP_ACTIVE&&out->wake_epoch==out->control.epoch&&out->control.epoch&&!(out->control.word&3);
- s.a.unlock(mutex());__atomic_store_n(&s.host_busy,0,__ATOMIC_RELEASE);return LP_OK;
+ s.a.unlock(mutex());
+ /* lp_open needs an empty timer queue, so queue one tick per open here: it restores the
+  * saved film and the keeper without the menu. If busy, the owner's next 20 ms poll retries. */
+ static uint32_t ticked;
+ if(out->control.phase==LP_ACTIVE&&ticked!=out->control.epoch&&schedule())ticked=out->control.epoch;
+ __atomic_store_n(&s.host_busy,0,__ATOMIC_RELEASE);return LP_OK;
 }
 static const struct mp_power_api power_api={1,sizeof(struct mp_power_api),MP_BUILD,power_pause,power_resume,power_query};
 __attribute__((visibility("default")))const struct mp_power_api*a7r_menu_power_v21(void){return &power_api;}

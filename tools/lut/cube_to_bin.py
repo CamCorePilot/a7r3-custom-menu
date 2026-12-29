@@ -1,17 +1,18 @@
 """PC-side importer: .cube (RGB 3D LUT) -> the camera's 1620-byte CamCore table (hardware slot order).
 
-  python tools/lut/cube_to_bin.py LOOK.cube [-o a7r_lut.bin] [--preview out.png] [--scale 0.8]
+  python tools/lut/cube_to_bin.py LOOK.cube [-o a7r_lut.bin] [--preview out.png] [--scale 0.8] [--luma 0.7]
 
-The CamCore LUT works in Y/Cb/Cr with 5x9x9 points and signed-7-bit deltas, so each grid point is
-converted to RGB, sampled through the cube (trilinear), converted back, and stored as out-in.
+The CamCore LUT works in Y/Cb/Cr with 5x9x9 points and signed-7-bit deltas. The points are fitted so that the
+camera, which interpolates between them, shows the look as closely as 405 points allow.
 The menu's 自定义 option loads it; --push uploads it over USB to /tmp/a7r_lut.bin on the camera.
-Clipping is reported, not hidden: the hardware only has 405 points and +-63 of delta per axis.
-Luma deltas are dropped by default: restoring the table mid-frame tears as grey hairlines when Y changes
-(verified on camera 2026-12-12); --luma opts back into the full look.
+Clipping is reported, not hidden: 63 steps are 63 levels of Y but only 21 levels of Cb/Cr (see RESPONSE).
+Brightness changes are dropped by default, --luma 0.7 keeps 70 % of them. They need a menu build that lets the
+camera copy the table itself: a rewrite during a photo tears as grey hairlines when Y changes (seen 2026-12-12).
 """
 from __future__ import annotations
 
 import argparse
+import itertools
 import math
 import struct
 import sys
@@ -19,12 +20,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "a7r3-creative-look-lut" / "src"))
-from sony_lut.camcore_lut import (  # noqa: E402
-    CHROMA_AXIS, LUMA_AXIS, build_parity_permutation, clamp_luma_endpoint,
-    clamp_signed7, decode_lut_405, pack_sample,
-)
+from sony_lut.camcore_lut import build_parity_permutation, decode_lut_405, pack_sample  # noqa: E402
 
 Ycbcr = tuple[float, float, float]
+# What one step of a table entry does on the camera: a level of Y, but only a third of a level of Cb/Cr
+# (photos of 2026-12-11: +40 written to Cr, about +12 in the JPEG on neutral surfaces).
+RESPONSE = (1.0, 1 / 3, 1 / 3)
+LIMIT = 63   # A7R3 CamCore 硬件插值遇到 -64 (0x40) 会溢出出 1px 红线
 
 
 def ycbcr_to_rgb(y: float, cb: float, cr: float) -> Ycbcr:
@@ -101,55 +103,67 @@ class Cube:
         return (out[0], out[1], out[2])
 
 
-def build_table(cube: Cube, scale: float = 1.0, luma: bool = True, cineon: bool = False):
-    words = [0] * 405
-    perm = build_parity_permutation()
-    clipped = endpoint = 0
-    maxd = [0, 0, 0]
-    i = 0
-    for yi, y in enumerate(LUMA_AXIS):
-        for cb in CHROMA_AXIS:
-            for cr in CHROMA_AXIS:
-                r, g, b = (min(255.0, max(0.0, v)) / 255.0
-                           for v in ycbcr_to_rgb(y, cb, cr))
-                # reference is the gamut-clamped input: grid corners can lie outside RGB, and the
-                # clamp itself must not leak into the delta (only the look may)
-                y0, cb0, cr0 = rgb_to_ycbcr(r * 255.0, g * 255.0, b * 255.0)
-                if cineon:
-                    ro, go, bo = cube.sample(rec709_to_cineon(r), rec709_to_cineon(g), rec709_to_cineon(b))
-                else:
-                    ro, go, bo = cube.sample(r, g, b)
-                yo, cbo, cro = rgb_to_ycbcr(ro * 255.0, go * 255.0, bo * 255.0)
-                d = [round((yo - y0) * scale), round((cbo - cb0) * scale),
-                     round((cro - cr0) * scale)]
-                if not luma:
-                    d[0] = 0   # mid-frame restore tears show as luma hairlines; chroma-only looks avoid them
-                for k in range(3):
-                    maxd[k] = max(maxd[k], abs(d[k]))
-                    if abs(d[k]) > 63:
-                        clipped += 1
-                dy = clamp_luma_endpoint(yi, clamp_signed7(d[0]))
-                if dy != d[0]:
-                    endpoint += 1
-                words[perm[i]] = pack_sample((dy, clamp_signed7(d[1]), clamp_signed7(d[2])))
-                i += 1
-    return words, {"clipped": clipped, "endpoint": endpoint, "max_delta": maxd}
-
-
-def apply_table(samples, yv: int, cb: int, cr: int):
-    fy = min(4.0, max(0.0, yv / 64.0))
+def corners(y: float, cb: float, cr: float):
+    """The 8 grid points around a colour, with their trilinear weights."""
+    fy = min(4.0, max(0.0, y / 64.0))
     fc = min(8.0, max(0.0, (cb + 128) / 32.0))
     fr = min(8.0, max(0.0, (cr + 128) / 32.0))
     iy, ic, ir = min(3, int(fy)), min(7, int(fc)), min(7, int(fr))
     ty, tc, tr = fy - iy, fc - ic, fr - ir
+    return [(((iy + dy) * 9 + ic + dc) * 9 + ir + dr,
+             (ty if dy else 1 - ty) * (tc if dc else 1 - tc) * (tr if dr else 1 - tr))
+            for dy in (0, 1) for dc in (0, 1) for dr in (0, 1)]
+
+
+def build_table(cube: Cube, scale: float = 1.0, luma: float = 1.0, cineon: bool = False):
+    """Least-squares fit of the 405 points to the look. luma = share of its brightness change to keep, 0 = colours only."""
+    keep = (scale * luma, scale, scale)
+    near: list[dict[int, float]] = [{} for _ in range(405)]   # normal equations, point by point
+    want = [[0.0] * 3 for _ in range(405)]
+
+    def add(n, m, w):
+        near[n][m] = near[n].get(m, 0.0) + w
+
+    for n in range(405):   # a light pull between neighbours: no wild jumps, and points outside RGB follow them
+        for step, last in ((81, n // 81 == 4), (9, n // 9 % 9 == 8), (1, n % 9 == 8)):
+            if not last:
+                for i, j, w in ((n, n, 0.1), (n + step, n + step, 0.1), (n, n + step, -0.1), (n + step, n, -0.1)):
+                    add(i, j, w)
+    for r, g, b in itertools.product([i / 16 for i in range(17)], repeat=3):
+        src = rgb_to_ycbcr(r * 255.0, g * 255.0, b * 255.0)
+        look = cube.sample(*(map(rec709_to_cineon, (r, g, b)) if cineon else (r, g, b)))
+        out = rgb_to_ycbcr(*(v * 255.0 for v in look))
+        w = math.exp(-math.hypot(src[1], src[2]) / 20) + 0.02   # photos consist mostly of muted colours
+        around = corners(*src)
+        for n, a in around:
+            for k in range(3):
+                want[n][k] += w * a * (out[k] - src[k]) * keep[k] / RESPONSE[k]
+            for m, c in around:
+                add(n, m, w * a * c)
+    rows = [(row.pop(n), list(row.items())) for n, row in enumerate(near)]
+    table = []
+    for k in range(3):
+        x = [0.0] * 405
+        for _ in range(100):
+            for n, (own, others) in enumerate(rows):
+                at = (n // 81 * 2, n // 9 % 9, n % 9)[k]   # never push past the end of the scale (black, white, the
+                lo = 0 if at == 0 else -LIMIT              # purest colours): what the camera does there is not known
+                hi = 0 if at == 8 else LIMIT
+                x[n] = min(hi, max(lo, (want[n][k] - sum(w * x[m] for m, w in others)) / own))
+        table.append([round(v) for v in x])
+    words = [0] * 405
+    for slot, sample in zip(build_parity_permutation(), zip(*table)):
+        words[slot] = pack_sample(sample)
+    return words, {"clipped": sum(abs(v) == LIMIT for t in table for v in t),
+                   "max_delta": [max(map(abs, t)) for t in table]}
+
+
+def apply_table(samples, yv: int, cb: int, cr: int):
+    """What the camera makes of a colour."""
     d = [0.0, 0.0, 0.0]
-    for dy in (0, 1):
-        for dc in (0, 1):
-            for dr in (0, 1):
-                w = (ty if dy else 1 - ty) * (tc if dc else 1 - tc) * (tr if dr else 1 - tr)
-                s = samples[((iy + dy) * 9 + (ic + dc)) * 9 + (ir + dr)]
-                for k in range(3):
-                    d[k] += w * s[k]
+    for n, w in corners(yv, cb, cr):
+        for k in range(3):
+            d[k] += w * samples[n][k] * RESPONSE[k]
     return (max(0, min(255, yv + round(d[0]))),
             max(-128, min(127, cb + round(d[1]))),
             max(-128, min(127, cr + round(d[2]))))
@@ -216,8 +230,8 @@ def main() -> int:
                     help="upload the .bin to the camera over USB; camera must be on USB and awake")
     ap.add_argument("--slot", type=int, default=None, choices=[0, 1],
                     help="which persistent LUT slot to write: 0 -> /setting/a7r_lut0.bin, 1 -> /setting/a7r_lut1.bin (default: legacy /setting/a7r_lut.bin)")
-    ap.add_argument("--luma", action="store_true",
-                    help="keep luma deltas (full look, but mid-frame restore tears show as grey hairlines on the camera)")
+    ap.add_argument("--luma", type=float, nargs="?", const=1.0, default=0.0, metavar="SHARE",
+                    help="share of the look's brightness change to keep, e.g. 0.7 (default 0: colours only)")
     ap.add_argument("--cineon", action="store_true",
                     help="pre-map Rec.709 input into Cineon Film Log before sampling (for 2383/3513 print film LUTs)")
     a = ap.parse_args()
@@ -227,10 +241,10 @@ def main() -> int:
     decode_lut_405(payload)                      # raises if any packed word is invalid
     a.out.write_bytes(payload)
     print(f"{a.cube.name}: size {cube.size}^3, title {cube.title!r}")
-    print(f"wrote {a.out} ({len(payload)} B); clipped components {rep['clipped']}/1215, "
-          f"endpoint clamps {rep['endpoint']}, max |delta| Y/Cb/Cr {rep['max_delta']}")
+    print(f"wrote {a.out} ({len(payload)} B); entries at the limit {rep['clipped']}/1215, "
+          f"max |step| Y/Cb/Cr {rep['max_delta']}")
     if rep["clipped"]:
-        print("warning: look exceeds the signed-7-bit delta range; consider --scale < 1")
+        print("note: the most saturated colours change less than in the look, the table ends at 63 steps")
     if a.preview:
         samples = decode_lut_405(payload)
         if a.photo:

@@ -92,7 +92,7 @@ static unsigned my_menu_set(unsigned opt){
 
 1. **OSAL 邮箱消息头必清零**：向 `InfraInput` 队列 `0x007a0020` 投递消息时必须设置 `m[-1] = 0u`，否则原厂可能丢弃释放事件导致按键卡死。
 2. **AF-C + BLE 遥控快门防粘滞**：连续自动拍摄（如 HDR 第 2、3 张 / 星轨）务必先切 `MF`（`pm_set(17, 6)`），全部结束后再延迟恢复原对焦模式；否则在 AF-C 下可能触发原厂对焦锁存。
-3. **硬件 LUT 门控与横纹**：纯色度表（`ΔY = 0`）可用 `20ms` 守护保底使静态 JPEG 100% 变色；带亮度偏移表（如 `星空暗红`）必须降为 `3000ms` 稀少兜底，否则成片会出现水平白纹。
+3. **硬件 LUT 与横纹**：拍照途中改写颜色表会留下细红线（纯色度表）或水平白纹（带亮度的表）。所以由 `lr_set()` 改内存里的一条指令，让相机自己的 `CamCoreLutUpdate` 每次直接抄共享表，带亮度的表也走这条路。只有认不出固件代码时，才退回守护进程定时补写（纯色度 `2s`、带亮度 `3s`）。实测响应：亮度每格 1 级，`Cb/Cr` 每格约 1/3 级，`cube_to_bin.py` 已按此换算。
 4. **USB3 / WinUSB 稳定性**：不要在 Windows 后端初始化时对 A7R3 端点主动发 `WinUsb_ResetPipe` / `AUTO_CLEAR_STALL`，易触发 `Win32 error 433` 掉线；每次会话结束务必 `leave_service_mode=True` 退回 `PID_0BFF`。
 5. **Ext2 `/usr` 写入安全**：始终遵循 `/tmp_bt` → `cp *.new` → `sha1sum` → `sync` → `mv` → `sync` → `mount -o remount,ro /usr`，切勿原地 `cat >` 覆盖运行中的 `.so`。
 6. **标签长度限制**：原厂 `WidgetServer` 单个 `GEN_Label` 文本 ≤ 63 字节，超长会截断甚至破坏 UTF-8 多字节字符。

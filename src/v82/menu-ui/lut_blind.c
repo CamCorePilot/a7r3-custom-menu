@@ -194,14 +194,14 @@ void lut_blind_adopt(struct lut_blind *p, const uint32_t *table) {
 #ifdef A7_LUT_MENU
 #include "lut_warm_table.h"
 #include "lut_cool_table.h"
-#include "lut_astro_red_table.h"
+#include "lut_velvia_table.h"
 #include "lut_acros_table.h"
 #include "lut_film_nc_table.h"
 static const uint32_t lut_menu_zero[LB_WORDS];
 const uint32_t *lut_menu_table(unsigned opt) {
     if (opt == 1) return lut_warm_words;   /* if/else, not a ternary chain: zig cc 0.17.1 misfolds the chained form */
     if (opt == 2) return lut_cool_words;
-    if (opt == 3) return lut_astro_red_words;
+    if (opt == 3) return lut_velvia_words;
     if (opt == 4) return lut_acros_words;
     if (opt == 5) return lut_film_nc_words;
     return lut_menu_zero;

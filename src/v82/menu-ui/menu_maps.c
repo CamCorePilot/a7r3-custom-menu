@@ -26,9 +26,10 @@ static int library(const char *p,const char *e){
     (q+3==e||q[3]=='.'||q[3]==' '))return 1;
  return 0;
 }
-int a7_menu_parse_maps(const char *b,uint32_t n,struct a7_menu_maps *m){
+int a7_menu_append_maps(const char *b,uint32_t n,struct a7_menu_maps *m,uint32_t *last){
  if(!b||!m||!n||n>A7_MENU_MAP_TEXT_MAX||b[n-1]!='\n')return 0;
- m->count=0;m->lines=0;const char*p=b,*end=b+n;uint32_t previous=0;
+ if(!last||m->count>A7_MENU_MAP_RANGES_MAX||m->lines>A7_MENU_MAP_LINES_MAX)return 0;
+ const char*p=b,*end=b+n;uint32_t previous=*last;
  while(p<end){const char*e=p;while(e<end&&*e!='\n')e++;if(++m->lines>A7_MENU_MAP_LINES_MAX)return 0;
   uint32_t low,high;if(!hex(&p,e,&low)||p==e||*p++!='-'||!hex(&p,e,&high)||low>=high||low<previous)return 0;
   previous=high;if(p==e||*p!=' ')return 0;space(&p,e);
@@ -47,7 +48,12 @@ int a7_menu_parse_maps(const char *b,uint32_t n,struct a7_menu_maps *m){
   if(admitted){if(m->count==A7_MENU_MAP_RANGES_MAX)return 0;m->ranges[m->count++]=(struct a7_menu_range){low,high,private_rw};}
   p=e+1;
  }
- return m->count!=0;
+ *last=previous;return 1;
+}
+int a7_menu_parse_maps(const char *b,uint32_t n,struct a7_menu_maps *m){
+ if(!m)return 0;
+ uint32_t previous=0;m->count=0;m->lines=0;
+ return a7_menu_append_maps(b,n,m,&previous)&&m->count!=0;
 }
 int a7_menu_maps_contains(const struct a7_menu_maps*m,uint32_t a,uint32_t n){
  if(!m||!n||m->count>A7_MENU_MAP_RANGES_MAX||a>UINT32_MAX-n)return 0;

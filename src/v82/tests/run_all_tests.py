@@ -65,6 +65,11 @@ def main() -> int:
             env["UBSAN_OPTIONS"] = "halt_on_error=1"
 
         suites = [
+            ("test_map_stream", [UI_DIR / "map_reader.c", UI_DIR / "menu_maps.c", TESTS_DIR / "test_map_stream.c"]),
+            ("test_lut_worker", [TESTS_DIR / "test_lut_worker.c"]),
+            ("test_lut_fork", [TESTS_DIR / "test_lut_fork.c"]),
+            ("test_lut_setting", [TESTS_DIR / "test_lut_setting.c"]),
+            ("test_lut_menu", [UI_DIR / "lut_blind.c", TESTS_DIR / "test_lut_menu.c"]),
             ("test_audio_transaction", [UI_DIR / "audio_transaction.c", TESTS_DIR / "test_audio_transaction.c"]),
             ("test_audio_menu", [UI_DIR / "audio_transaction.c", TESTS_DIR / "test_audio_menu.c"]),
             (
@@ -89,7 +94,7 @@ def main() -> int:
 
         for name, srcs in suites:
             exe = tmp_dir / name
-            run_cmd([*cflags, f"-I{UI_DIR}", *[str(s) for s in srcs], "-o", str(exe)])
+            run_cmd([*cflags, *(["-DA7_LUT_MENU"] if name == "test_lut_menu" else []), f"-I{UI_DIR}", *[str(s) for s in srcs], "-o", str(exe)])
             print(f"  [PASS] {name}:", run_cmd([str(exe)], env=env))
 
     print("\nAll offline Python & C11 UI tests passed (zero firmware blobs required).")

@@ -4,27 +4,26 @@
 #include "lut_blind.h"
 
 int main(void) {
-    const uint32_t *z = lut_menu_table(0), *w = lut_menu_table(1), *c = lut_menu_table(2);
-    const uint32_t *ar = lut_menu_table(3), *f3 = lut_menu_table(4), *k2 = lut_menu_table(5);
+    const uint32_t *z = lut_menu_table(0), *w = lut_menu_table(1), *v = lut_menu_table(3);
     for (unsigned i = 0; i < LB_WORDS; i++) assert(z[i] == 0);
-    /* 1=柯达Portra, 2=富士Provia, 4=富士3513, 5=柯达2383：均来自实测 .cube 纯色度转换（ΔY=0 零横纹） */
-    const uint32_t *films[4] = { w, c, f3, k2 };
-    for (unsigned f = 0; f < 4; f++) {
-        assert(films[f] != z && lut_custom_valid(films[f], 405));
-        unsigned nz = 0;
+    /* 1=柯达Portra, 2=富士Provia, 3=富士Velvia, 4=富士3513, 5=柯达2383：颜色 + 约七成反差 */
+    for (unsigned f = 1; f <= 5; f++) {
+        const uint32_t *t = lut_menu_table(f);
+        assert(t != z && lut_custom_valid(t, 405));
+        unsigned light = 0, colour = 0;
         for (unsigned i = 0; i < LB_WORDS; i++) {
-            assert((films[f][i] >> 16) == 0);   /* 纯色度 ΔY == 0 */
-            if (films[f][i] != 0) nz++;
+            light += (t[i] >> 16) != 0;
+            colour += (t[i] & 0x7f7fu) != 0;
+            for (unsigned s = 0; s <= 16; s += 8) assert(((t[i] >> s) & 0x7fu) != 0x40);   /* -64 在相机里会溢出成红线 */
         }
-        assert(nz > 100);
+        assert(light > 100 && colour > 100);
+        for (unsigned g = 1; g < f; g++) {
+            unsigned differ = 0;
+            for (unsigned i = 0; i < LB_WORDS; i++) differ += t[i] != lut_menu_table(g)[i];
+            assert(differ > 300);
+        }
     }
-    assert(w[48] != c[48] && f3[48] != k2[48] && w[48] != f3[48]);
-    assert(ar != z && lut_custom_valid(ar, 405));
-    uint32_t am = ar[37];   /* 中性灰 (Y=128, Cb=0, Cr=0) 的槽位 */
-    int a_dy = (int)(((am >> 16) & 0x3f) - ((am >> 16) & 0x40));
-    int a_dcb = (int)(((am >> 8) & 0x3f) - ((am >> 8) & 0x40));
-    int a_dcr = (int)((am & 0x3f) - (am & 0x40));
-    assert(a_dy < -30 && a_dcb < -30 && a_dcr > 40);   /* 星空暗红：压暗、去蓝、强红 */
+    for (unsigned s = 0; s <= 8; s += 8) assert((((v[37] >> s) + 4) & 0x7fu) <= 8);   /* 中性灰的槽位：Velvia 只加浓颜色，灰色不偏色 */
     assert(lut_menu_table(6) == z && lut_menu_table(99) == z);  /* unknown/custom option = neutral */
     static struct lut_blind p;
     lut_blind_adopt(&p, w);

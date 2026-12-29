@@ -65,3 +65,6 @@ archive/root_cleanup_2026-12-20/misc/-
 archive/root_cleanup_2026-12-20/misc/=460
 archive/root_cleanup_2026-12-20/misc/=475
 
+
+# 外部归档参考仓库与独立实验库（勿提交）
+archive/external_refs/

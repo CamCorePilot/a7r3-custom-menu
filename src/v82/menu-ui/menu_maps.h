@@ -8,6 +8,8 @@ struct a7_menu_range {uint32_t begin,end,writable;};
 struct a7_menu_maps {uint32_t count,lines;struct a7_menu_range ranges[A7_MENU_MAP_RANGES_MAX];};
 /* Reads no target memory and makes no syscalls. Every malformed/truncated map
  * input rejects the entire allowlist. Device mappings are never admitted. */
+/* Append whole lines only. The staging map may be published only after EOF. */
+int a7_menu_append_maps(const char *,uint32_t,struct a7_menu_maps *,uint32_t *previous);
 int a7_menu_parse_maps(const char *,uint32_t,struct a7_menu_maps *);
 int a7_menu_maps_contains(const struct a7_menu_maps *,uint32_t,uint32_t);
 #endif

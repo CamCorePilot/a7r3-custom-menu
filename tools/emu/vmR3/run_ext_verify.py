@@ -205,7 +205,6 @@ def main():
         pos = serial_len(ser)
         u.keys(args.tag, ("ret", "down", "down", "down", "ret"), 0.8)
         wait_serial(ser, r" scngo 00000003 ", 30, pos)
-        wait_serial(ser, r" lutmo 00000000 ", 30, pos)
         print(f"[{time.time()-t0:.1f}s] Scene preset (星空 -> 扫街) verified!", flush=True)
 
         # === 3) 焦点记忆（对焦 -> 手动辅助 -> 第 7 行 idx=129 焦点记忆） ===

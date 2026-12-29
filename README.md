@@ -135,7 +135,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
 | 功能 | 实测状态 | 怎么用（完整版见 [docs/USER_GUIDE.md](docs/USER_GUIDE.md)） |
 |---|---|---|
 | **暗室磨砂原生菜单** | ✅ 实机通过 | 7 栏页签，前拨轮切页；在 `快捷` 页**长按任意格子**可自定义替换常用功能 |
-| **7 档硬件 3D LUT** | ✅ 实机通过 | `原厂 / 柯达Portra / 富士Provia / 星空暗红 / 富士3513 / 柯达2383 / 自定义双槽`（**支持自行替换为任意 `.cube` LUT**）；4 套纯色度胶片取景与直出均生效且零横纹，`星空暗红` 仅取景护眼、成片留原色 |
+| **7 档硬件 3D LUT** | ✅ 实机试拍通过（Provia、3513 的新表只在模拟器里测过） | `原厂 / 柯达Portra / 富士Provia / 富士Velvia / 富士3513 / 柯达2383 / 自定义双槽`（**支持自行替换为任意 `.cube` LUT**）；五款都带颜色和约七成反差，取景与直出均生效，选着胶片录视频也正常。带反差的新表在最新源码里，`v1.1.0` 下载版仍是旧版 |
 | **闭环直驱景深合成** | ✅ 实机 11 张全齐 | 选挡位（双向 `2K+1` 或仅向远端）后对好起点按 **1 次快门**，自动步进连拍并闭环回中心，撞限位自动早停 |
 | **定时 B 门 + HDR 3 张** | ✅ 实机 ±0.08s | 切 **`M` 档 + `BULB`**，选 `单张 / 连续 / 星轨间隔 / HDR 3张（T/4 → T → 4T）`；第 2、3 张自动切 `MF` 锁焦防 AF-C 卡死，拍完自动恢复原 AF 模式 |
 | **焦点记忆 A/B** | ✅ 实机通过 | 一键记住当前镜头对焦刻度，随时闭环精确回位 |
@@ -160,7 +160,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
 
 <p align="center">
   <img src="docs/images/lut-swatches.png" alt="胶片LUT色卡对比" width="88%" />
-  <br /><sub><b>胶片 3D LUT 色卡模拟对比</b>（左：原图 · 右：A7R3 5×9×9 纯色度硬件 LUT，<code>ΔY = 0</code> 零横纹）</sub>
+  <br /><sub><b>胶片 3D LUT 色卡模拟对比</b>（左：原图 · 右：A7R3 5×9×9 硬件 LUT，颜色 + 约七成反差，按实机响应计算）</sub>
 </p>
 
 ---
@@ -170,14 +170,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
 ### 1. 自己转 `.cube` 胶片 LUT
 
 ```bash
-# 普通 Rec.709 风格 LUT（默认纯色度转换，无横纹）
+# 普通 Rec.709 风格 LUT（默认只转颜色；加 --luma 0.7 就连七成反差一起转，和内置胶片一样）
 python3 tools/lut/cube_to_bin.py your_film.cube --out custom.bin
 
 # Cineon Log 输入胶片 LUT（例如自行从本地 DaVinci Resolve 提取的 Kodak 2383）
 python3 tools/lut/cube_to_bin.py kodak_2383_d65_rec709.cube --cineon --out custom.bin
 ```
 
-> 硬件限制：A7R III CamCore `5×9×9` 单轴偏移上限为 `±63`（有符号 7-bit），不适合做纯黑白（高饱和物体会漏色），黑白请用原厂创意风格。
+> 旧版工具转出的 `custom.bin`，在相机上颜色只有原片的约三分之一，请用新版重转一次。
+>
+> 硬件限制：A7R III CamCore `5×9×9` 单轴偏移上限为 `±63` 格（有符号 7-bit），实测亮度每格 1 级、颜色每格约 1/3 级。特别浓的颜色改不到位，也不适合做纯黑白（高饱和物体会漏色），黑白请用原厂创意风格。
 
 ### 2. 添加自定义菜单项与二次开发
 
