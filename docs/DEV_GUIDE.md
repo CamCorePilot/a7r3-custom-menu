@@ -84,7 +84,7 @@ static unsigned my_menu_set(unsigned opt){
 
 - **严禁直接把未经过离线测试/仿真验证的 `.so` 刷入真机。**
 - 在 WSL QEMU 中跑菜单 UI / 按键 / 状态机回归（参考 `build/vmR3/run_ext_verify.py`）；
-- v1.0.1 只接受指定发布文件，自编译版本不支持直接部署。详见[安装安全说明](INSTALL_101.md)。
+- 装自己编译的版本：`scripts/install.ps1 -Install -SoPath 文件.so -ExpectedSha256 它的SHA-256`。旧版会先备份到电脑，新版启动不了会自动换回。详见[安装说明](INSTALL_101.md)。
 
 ---
 
@@ -94,5 +94,5 @@ static unsigned my_menu_set(unsigned opt){
 2. **AF-C + BLE 遥控快门防粘滞**：连续自动拍摄（如 HDR 第 2、3 张 / 星轨）务必先切 `MF`（`pm_set(17, 6)`），全部结束后再延迟恢复原对焦模式；否则在 AF-C 下可能触发原厂对焦锁存。
 3. **硬件 LUT 与横纹**：拍照途中改写颜色表会留下细红线（纯色度表）或水平白纹（带亮度的表）。所以由 `lr_set()` 改内存里的一条指令，让相机自己的 `CamCoreLutUpdate` 每次直接抄共享表，带亮度的表也走这条路。只有认不出固件代码时，才退回守护进程定时补写（纯色度 `2s`、带亮度 `3s`）。实测响应：亮度每格 1 级，`Cb/Cr` 每格约 1/3 级，`cube_to_bin.py` 已按此换算。
 4. **USB3 / WinUSB 稳定性**：不要在 Windows 后端初始化时对 A7R3 端点主动发 `WinUsb_ResetPipe` / `AUTO_CLEAR_STALL`，易触发 `Win32 error 433` 掉线；每次会话结束务必 `leave_service_mode=True` 退回 `PID_0BFF`。
-5. **Ext2 `/usr` 写入安全**：始终遵循 `/tmp_bt` → `cp *.new` → `sha1sum` → `sync` → `mv` → `sync` → `mount -o remount,ro /usr`，切勿原地 `cat >` 覆盖运行中的 `.so`。
+5. **Ext2 `/usr` 写入安全**：始终遵循 `/tmp_bt` → `cp *.new` → `sha1sum` → `sync` → `mv` → `sync` → `mount -o remount,ro /usr`，切勿原地 `cat >` 覆盖运行中的 `.so`。换掉正在用的文件之前先给它留一个硬链接，否则内核不肯把 `/usr` 改回只读，那块空间也收不回来。
 6. **标签长度限制**：原厂 `WidgetServer` 单个 `GEN_Label` 文本 ≤ 63 字节，超长会截断甚至破坏 UTF-8 多字节字符。

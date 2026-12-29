@@ -5,7 +5,9 @@ libObj_copy.so
 unpacked/
 extracted_pkg/
 dumps/
+backup/
 backups/
+bundle/
 build/
 review_20261216/
 tmp_tools/

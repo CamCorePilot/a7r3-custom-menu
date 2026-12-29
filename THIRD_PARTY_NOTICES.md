@@ -13,8 +13,10 @@
 | [`sony-a7r3-research`](https://github.com/sony-a7r3-research) contributors (`a7r3-native-ui` 等) | MIT | 机身原生 `View 0xFFC` 框架、菜单路由、`WidgetServer` 渲染与离线测试基线 | `src/v82/`、`src/v7-bulb14/`（已完整保留原 `LICENSE` 与 `DISCLAIMER.md`） |
 | [`a7r3-creative-look-lut`](https://github.com/sony-a7r3-research/a7r3-creative-look-lut) | MIT | CamCore LUT 的 405 点打包与解包 | `tools/lut/camcore_lut.py`（代码未改动，许可全文见 `src/v82/LICENSE`） |
 | [`a7r3-ram-extension-menu`](https://github.com/search?q=a7r3-ram-extension-menu)（`a7r3_bulb14_data.h`） | **GPL-3.0** | B 门 14 位 RAW 的 `av-cam` 96 字节补丁窗口位置与字节定义 | `src/v82/menu-ui/bulb14.{c,h}`、`src/v7-bulb14/menu-ui/bulb14.{c,h}` |
-| [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | MIT | Senser USB 服务模式认证与会话协议参考 | `tools/svc/`（上游本体目录未入库，安装时自克隆） |
-| [`masterflai/pmca-re-reloaded`](https://github.com/masterflai/pmca-re-reloaded) | 见上游 | Windows WinUSB 驱动绑定工具 `pmca-console.exe` | 安装时自官方 Releases 下载至 `tools/pmca-reloaded/` |
+| [`a7r3-boot-runtime`](https://github.com/sony-a7r3-research/a7r3-boot-runtime) | MIT | 生成带菜单入口的 `libIMDB.so`；启动协调器、退出桥、启动守卫 | `tools/build_imdb.py`（代码未改动）；发布包的 `bundle/` |
+| [`a7r3-custom-shutter`](https://github.com/sony-a7r3-research/a7r3-custom-shutter)、[`a7r3-full-touch`](https://github.com/sony-a7r3-research/a7r3-full-touch) | MIT | 拍摄、曝光监听、存储卡刷新和触控组件 | 发布包的 `bundle/` |
+| [`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE) | MIT | Senser USB 服务模式认证与会话协议 | 发布包的 `tools/Sony-PMCA-RE/`（代码未改动）；仓库里没有，从源码运行时自动下载 |
+| [`masterflai/pmca-re-reloaded`](https://github.com/masterflai/pmca-re-reloaded) | MIT | Windows WinUSB 驱动绑定工具 `pmca-console.exe` | 发布包的 `tools/pmca-reloaded/`（v1.18.2 原文件）；仓库里没有，从源码运行时自动下载 |
 | [`AlphaPrism-dev/prism-research`](https://github.com/AlphaPrism-dev/prism-research) | MIT | QEMU 仿真脚本依赖的外部环境仓库，及 PTP/IP 容器帧格式参考 | `tools/emu/`、`tools/ptp/`（上游本体目录未入库） |
 | [QEMU 11.1.3](https://gitlab.com/qemu-project/qemu) | **GPL-2.0-or-later** | A7R III 硬件仿真器补丁基线与新增 CXD90014/CXD90045 模型源码 | `tools/emu/qemu-patches/`（与仓库根 GPL-3.0 兼容） |
 | `alpha-fairy` | 见上游 | PTP/IP wire format 协议格式参考 | `tools/ptp/android/.../PtpIp.kt` |

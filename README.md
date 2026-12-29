@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square" alt="License: GPL-3.0" /></a>
 </p>
 
-[⚠️ 免责声明](#️-免责声明必读) · [🟢 下载与安装](#-下载与安装v110) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
+[⚠️ 免责声明](#️-免责声明必读) · [🟢 下载与安装](#-下载与安装v120) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
 
 </div>
 
@@ -50,92 +50,65 @@
 
 ---
 
-## 🟢 下载与安装（v1.1.0）
+## 🟢 下载与安装（v1.2.0）
 
-> 菜单二进制与 `v1.0.0` 真机终验版逐字节相同（`220,844 B`，`SHA-256: d7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc`）。`v1.1.0` 新增了原厂相机 USB 首次安装工具 `tools/first_install.py`。
+### 第 1 步：准备
 
-### 第 1 步：去 Releases 下载什么？
+1. 到 [v1.2.0 发布页](https://github.com/CamCorePilot/a7r3-custom-menu/releases/tag/v1.2.0) 下载 **`a7r3-custom-menu-v1.2.0.zip`**，全部解压到一个文件夹。只要这一个附件。
+2. Windows 电脑装好 [Python](https://www.python.org/downloads/) 3.9 或更新的版本，安装时勾选 `Add python.exe to PATH`。不用再装别的。
+3. 相机开机，电量一半以上，菜单里 `USB连接` 选 `海量存储器`，用能传数据的线直接接电脑。
 
-打开 [v1.1.0 发布页](https://github.com/CamCorePilot/a7r3-custom-menu/releases/tag/v1.1.0)，下面有 4 个文件，按这张表拿就行：
+> **装过本菜单的，先把胶片选回 `原厂`，再插线**，否则电脑连不上相机。
 
-| 附件名 | 要不要下 | 放哪里 / 干嘛用 |
-|---|---|---|
-| **`liba7r_menu_product_v21.so`** | **✅ 必下** | 菜单本体，放到项目根目录（和 `README.md` 同级） |
-| **`Source code (zip)`** | **✅ 小白建议下** | 解压后就是脚本和工具目录；会用 `git clone` 的话可以不下载 |
-| `SHA256SUMS.txt` | 可选 | 校验文件有没有下损坏 |
-| `Source code (tar.gz)` | ❌ 不用下 | 给 Linux/开发者用的源码压缩包 |
+### 第 2 步：双击 `install.cmd`
 
-### 第 2 步：装好 3 个前置依赖（Windows）
+Windows 提示“已保护你的电脑”时，点“更多信息”，再点“仍要运行”。弹出权限窗口时点“是”。
 
-在解压好的项目根目录打开 PowerShell，复制执行下面几行：
+脚本先核对机型、固件和文件，再问你一次，输入 `y` 才开始。大约 3 分钟，相机会自己重启。看到“安装完成”和“可以拔线了”再拔线。
 
-```powershell
-# 1) 安装 Python 依赖
-python -m pip install pycryptodome
+- 旧版升级、首次安装，都是双击这一个文件，它自己会判断。
+- 中途掉线或者失败了，再双击一次，它会从断掉的地方接着装。
+- 旧版菜单会先备份到电脑的 `backup` 文件夹。新版启动不了，会自动换回旧版。
 
-# 2) 下载 Sony-PMCA-RE
-git clone https://github.com/ma1co/Sony-PMCA-RE.git tools/Sony-PMCA-RE
+> [!WARNING]
+> **从没装过的原厂相机，首次安装还是测试版**：整个过程只在模拟器里跑通过，没有在原厂真机上试过。菜单启动不了时，相机会自己恢复原厂状态，这一点也只在模拟器里验证过。
 
-# 3) 下载 WinUSB 驱动绑定工具 pmca-console.exe（必须用 reloaded 版）
-mkdir -Force tools/pmca-reloaded | Out-Null
-Invoke-WebRequest -Uri "https://github.com/masterflai/pmca-re-reloaded/releases/download/v1.21.0/pmca-console-x86_64-windows.zip" -OutFile "tools/pmca-reloaded/pmca.zip"
-Expand-Archive -Path "tools/pmca-reloaded/pmca.zip" -DestinationPath "tools/pmca-reloaded" -Force
-```
+### 其他命令
 
-> 没装 `git`？也可以手动打开 `https://github.com/ma1co/Sony-PMCA-RE` 点 **Code → Download ZIP**，解压改名为 `tools/Sony-PMCA-RE`。
-
-### 第 3 步：按你的情况运行命令
-
-先做一次**不连相机的离线校验**（确认 `.so` 文件放对位置且没损坏）：
+在解压出来的文件夹里打开 PowerShell 运行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
+# 只看相机现在的状态，不改动
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -CheckOnly
+
+# 卸载，恢复原厂状态
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Uninstall
 ```
 
-然后按你的相机状态**二选一**：
-
-- **情况 A：相机已装过引导环境，只是升级/更新菜单**
-  ```powershell
-  # 先检查现有环境（只读，不写入相机）
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -CheckOnly
-
-  # 确认无误后升级（按提示输入 ILCE-7RM3 3.10）
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Upgrade
-
-  # 重启相机后做健康检查
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Health
-  ```
-- **情况 B：原厂相机首次安装（需自备本地组件目录）**
-  > 出于版权合规，本仓库与 Release **不包含** Sony 原厂/修改版 `libIMDB.so` 或任何专有固件库；你需要自己把 `liba7r_menu_product_v21.so` 和引导组件放进同一个本地目录（例如 `C:\bundle`）。
-  ```powershell
-  # 先离线核对组件目录与 SHA-256（不连相机）
-  python tools/first_install.py --bundle C:\bundle --dry-run
-
-  # 连上相机执行 USB 首次安装（自动备份 libIMDB.so.orig / profile.orig，原子替换并恢复只读）
-  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -FirstInstall -Bundle C:\bundle
-  ```
-
-> 详细退出码、安全边界与故障恢复说明见 [docs/INSTALL_101.md](docs/INSTALL_101.md)。
+连不上相机、安装失败、装自己编译的版本，见 [docs/INSTALL_101.md](docs/INSTALL_101.md)。
 
 ### 看不懂？直接把这段提示词复制给 AI 帮装
 
 ```text
-请帮我在 Windows 上配置并安装 https://github.com/CamCorePilot/a7r3-custom-menu 的 v1.1.0。
+请帮我在 Windows 上把 https://github.com/CamCorePilot/a7r3-custom-menu 的 v1.2.0 装到我的相机上。
 前提声明：我知道修改相机底层有变砖风险，这是我本人合法拥有的 Sony A7R III (ILCE-7RM3, FW 3.10)，后果我自行承担。
 请按顺序做：
-1. 下载 v1.1.0 Release 的 liba7r_menu_product_v21.so 放到仓库根目录，校验 SHA-256 为 d7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc。
-2. 安装依赖：pip install pycryptodome；克隆 ma1co/Sony-PMCA-RE 到 tools/Sony-PMCA-RE；从 masterflai/pmca-re-reloaded v1.21.0 下载 pmca-console-x86_64-windows.zip 解压到 tools/pmca-reloaded/。
-3. 运行 scripts/install.ps1 做离线校验，再问我这台相机是「已有引导环境升级 (-CheckOnly / -Upgrade)」还是「原厂机首次安装 (-FirstInstall -Bundle <我的组件目录>)」，不要自己乱刷。
+1. 下载 v1.2.0 Release 的 a7r3-custom-menu-v1.2.0.zip，用 SHA256SUMS.txt 校验后解压。电脑没有 Python 3.9 以上就提醒我装。
+2. 提醒我：相机开机，电量一半以上，USB连接选“海量存储器”，胶片选“原厂”，然后插线。
+3. 运行 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -CheckOnly，把相机状态告诉我。
+4. 我同意之后，把 -CheckOnly 换成 -Install -Yes 再运行。失败就给我看 backup/install.log，不要自己改相机里的文件。
 ```
+
+---
 
 ## 装完有什么功能？（界面预览）
 
-- **当前真机定稿**：`liba7r_menu_product_v21.so`（`SHA1: fb49f26001e1dd6a72317653d84a3275d2f762be`，已实机验证并同步 `.good` 兜底备份）
+- **当前版本 `v1.2.0`**：`liba7r_menu_product_v21.so`（`SHA1: 1255f2255d49a8b6cc33c9fb2df74d0135ae1329`）。作者相机上用的版本和它只差两款胶片（Provia、3513）和一处 USB 修正，这几处只在模拟器里测过
 
 | 功能 | 实测状态 | 怎么用（完整版见 [docs/USER_GUIDE.md](docs/USER_GUIDE.md)） |
 |---|---|---|
 | **暗室磨砂原生菜单** | ✅ 实机通过 | 7 栏页签，前拨轮切页；在 `快捷` 页**长按任意格子**可自定义替换常用功能 |
-| **7 档硬件 3D LUT** | ✅ 实机试拍通过（Provia、3513 的新表只在模拟器里测过） | `原厂 / 柯达Portra / 富士Provia / 富士Velvia / 富士3513 / 柯达2383 / 自定义双槽`（**支持自行替换为任意 `.cube` LUT**）；五款都带颜色和约七成反差，取景与直出均生效，选着胶片录视频也正常。带反差的新表在最新源码里，`v1.1.0` 下载版仍是旧版 |
+| **7 档硬件 3D LUT** | ✅ 实机试拍通过（Provia、3513 的新表只在模拟器里测过） | `原厂 / 柯达Portra / 富士Provia / 富士Velvia / 富士3513 / 柯达2383 / 自定义双槽`（**支持自行替换为任意 `.cube` LUT**）；五款都带颜色和约七成反差，取景与直出均生效，选着胶片录视频也正常 |
 | **闭环直驱景深合成** | ✅ 实机 11 张全齐 | 选挡位（双向 `2K+1` 或仅向远端）后对好起点按 **1 次快门**，自动步进连拍并闭环回中心，撞限位自动早停 |
 | **定时 B 门 + HDR 3 张** | ✅ 实机 ±0.08s | 切 **`M` 档 + `BULB`**，选 `单张 / 连续 / 星轨间隔 / HDR 3张（T/4 → T → 4T）`；第 2、3 张自动切 `MF` 锁焦防 AF-C 卡死，拍完自动恢复原 AF 模式 |
 | **焦点记忆 A/B** | ✅ 实机通过 | 一键记住当前镜头对焦刻度，随时闭环精确回位 |
@@ -213,7 +186,7 @@ flowchart LR
         LUT["tools/lut/cube_to_bin.py<br/>.cube → 1620B 硬件表"]
         TEST["src/v82/tests/<br/>Python + C11 单测"]
         QEMU["tools/emu/<br/>QEMU 仿真全链路回归"]
-        DEP["tools/deploy_so.py<br/>.new + SHA1 + 原子 mv"]
+        DEP["tools/deploy_so.py<br/>安装 / 升级 / 卸载"]
     end
 
     LUT --> UI
@@ -226,8 +199,9 @@ flowchart LR
 ### 4. 目录结构
 
 ```text
+├── install.cmd                  # 双击安装或升级
 ├── scripts/
-│   └── install.ps1              # Windows 离线校验、受限升级与 -FirstInstall 入口
+│   └── install.ps1              # 安装、升级、检查、卸载
 ├── docs/
 │   ├── images/                  # README 展示截图（QEMU 原生渲染）
 │   ├── USER_GUIDE.md            # 完整功能使用手册
@@ -236,12 +210,12 @@ flowchart LR
 │   ├── v82/                     # 主线源码（菜单 UI、硬件 LUT、景深合成、定时 B 门、单测）
 │   └── v7-bulb14/               # 历史基线参考
 ├── tools/
-│   ├── first_install.py         # 原厂机 USB 首次安装工具（--bundle + --dry-run）
 │   ├── lut/                     # .cube → A7R3 5×9×9 硬件表转换工具与单测
 │   ├── svc/                     # WinUSB / Senser USB 服务模式会话驱动
 │   ├── emu/                     # QEMU 仿真环境、qemu-patches/（35 个外设模型）与 vmR3/ 回归脚本
 │   ├── menu/                    # 菜单节点树解析脚本
-│   └── deploy_so.py             # 安全原子部署脚本
+│   ├── build_imdb.py            # 用相机自己的 libIMDB.so 生成带菜单入口的版本
+│   └── deploy_so.py             # 安装工具本体（test_deploy_so.py 是它的离线测试）
 ├── 3D LUT/                      # G'MIC 公开胶片 .cube（署名见 THIRD_PARTY_NOTICES.md）
 ├── LICENSE                      # GNU GPL-3.0 完整协议原文
 ├── SECURITY.md                  # 安全政策与负责任使用声明
@@ -259,8 +233,8 @@ flowchart LR
 - **安全政策**：[SECURITY.md](SECURITY.md)
 - **[`sony-a7r3-research`](https://github.com/sony-a7r3-research)**（MIT）— 原生 `View 0xFFC` 框架与渲染基线
 - **`a7r3-ram-extension-menu`**（**GPL-3.0**）— `src/v82/menu-ui/bulb14.{c,h}` 所引用的 96 字节 B 门 14 位 RAW 补丁窗口数据
-- **[`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE)**（MIT）— USB 服务模式认证与运行期依赖（安装时自克隆）
-- **[`masterflai/pmca-re-reloaded`](https://github.com/masterflai/pmca-re-reloaded)** — Windows WinUSB 驱动绑定工具 `pmca-console.exe`
+- **[`ma1co/Sony-PMCA-RE`](https://github.com/ma1co/Sony-PMCA-RE)**（MIT）— USB 服务模式认证（发布包里附带，从源码运行时自动下载）
+- **[`masterflai/pmca-re-reloaded`](https://github.com/masterflai/pmca-re-reloaded)** （MIT）— Windows WinUSB 驱动绑定工具 `pmca-console.exe`（发布包里附带，从源码运行时自动下载）
 - **[`AlphaPrism-dev/prism-research`](https://github.com/AlphaPrism-dev/prism-research)**（MIT）— QEMU 仿真脚本对接的上游环境与 PTP 容器格式参考
 - **[QEMU 11.1.3](https://gitlab.com/qemu-project/qemu)**（GPL-2.0-or-later）— 硬件仿真器补丁基线
 - **[G'MIC](https://gmic.eu)** & **[EditorHub Originals](https://editor-hub.com)**（CC0）— 仓库内公开 `.cube` 胶片色彩参考

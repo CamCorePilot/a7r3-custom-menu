@@ -8,6 +8,8 @@ static void lb_watch_child(long ppid,const uint32_t *neutral){
  uint32_t tab[LB_POINTS],interval=0,seq=0,tick=0,ending=0,deadline=0,held=0;
  struct lw_clock c={0};
  tsc(97,0,0,19);
+ /* The host's open device files, copied by fork, would keep the camera from changing its USB mode. */
+ for(long fd=3;fd<1024;fd++)tsc(6,fd,0,0);
  m[0]=lb_map(0,1);m[1]=lb_map(1,1);
  uint32_t now=lb_now_us();
  lw_wake(&c,now,LW_GET(&w->kicks));

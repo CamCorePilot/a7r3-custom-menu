@@ -2,7 +2,7 @@
 
   .venv/Scripts/python.exe tools/svc_direct.py [输出文件名]
 
-同时导出 open_direct_session() 供 deploy_so.py --direct 复用。
+deploy_so.py 用这里的 connect() 和 release()。
 """
 import pathlib
 import sys
@@ -29,6 +29,41 @@ def open_direct_session():
             time.sleep(3)
 
     return senser_session.Senser.from_msc()
+
+
+def connect(wait=300):
+    """Wait for the camera on USB and return a session with the terminal open."""
+    import senser_session as ss
+    end, error = time.time() + wait, "电脑上没有看到相机"
+    while time.time() < end:
+        if ss.present_instances(ss.VID_MSC, ss.PID_MSC) or ss.present_instances(ss.VID_SVC, ss.PID_SVC):
+            session = None
+            try:
+                session = open_direct_session()
+                session.term_on()
+                time.sleep(0.5)
+                return session
+            except Exception as e:  # noqa: BLE001
+                if session:
+                    session.close()
+                error = e
+                print("  没连上，再试一次：%s" % e, flush=True)
+                time.sleep(5)
+        else:
+            time.sleep(1)
+    raise RuntimeError("连不上相机（%s）。把相机关机再开机，胶片选“原厂”，重新插线再试" % error)
+
+
+def release():
+    """Give the camera back to Windows: with our driver it does not show up as a disk."""
+    import senser_session as ss
+    if not any(service == "WINUSB" for _, service in ss.instances(ss.VID_MSC, ss.PID_MSC)):
+        return
+    try:
+        ss.unbind()
+    except Exception as e:  # noqa: BLE001
+        print("  没能恢复 Windows 自带的 USB 驱动，电脑可能看不到相机的存储卡。可运行 "
+              "tools\\pmca-reloaded\\pmca-console.exe driver unbind -y（%s）" % e, flush=True)
 
 
 def main():

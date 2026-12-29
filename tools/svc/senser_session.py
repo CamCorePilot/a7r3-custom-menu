@@ -1,7 +1,12 @@
 """Senser session driver for the Sony A7R III service-mode terminal (WinUSB)."""
-import ctypes, os, re, subprocess, sys, tempfile, time, uuid, winreg
+import ctypes, hashlib, os, re, subprocess, sys, tempfile, time, types, uuid, winreg
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import winusb_backend
+try:
+    import Cryptodome.Hash.SHA256  # noqa: F401
+except ImportError:  # the only thing Sony-PMCA-RE needs from this package, and Python has it too
+    sys.modules["Cryptodome"] = types.ModuleType("Cryptodome")
+    sys.modules["Cryptodome.Hash"] = types.SimpleNamespace(SHA256=types.SimpleNamespace(new=hashlib.sha256))
 from pmca.usb.sony import SonySenserAuthDevice, SonySenserDevice, SonySenserCamera
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
