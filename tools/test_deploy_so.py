@@ -1,7 +1,8 @@
 """Offline test of deploy_so.py on a simulated camera. No USB, no device, no release files needed.
 
 The simulation has what the installer depends on: hard links, free space, the kernel's refusal to go read-only
-while a file without a name is in use, what gets loaded at start-up, and the guard that undoes a failed start.
+while a file without a name is in use, what gets loaded at start-up, the guard that undoes a failed start, and Sony's
+quick-start image: while it is valid, every start brings back the factory /usr, whatever is in the flash memory.
 """
 import contextlib
 import hashlib
@@ -41,7 +42,8 @@ class File:
 class Sim:
     """Camera and USB session in one. `cut` = the command after which the cable comes off."""
 
-    def __init__(self, stock=False, profile=GUARD, free=8000, installed=b''):
+    def __init__(self, stock=False, profile=GUARD, free=8000, installed=b'', image=None):
+        self.image, self.hidden = stock if image is None else image, None  # hidden: the real /usr behind the image
         self.names = {d.FIRMWARE[0]: File(b'firmware'), d.IMDB: File(STOCK)}
         if not stock:
             for name, where, _, _ in d.PARTS:
@@ -61,13 +63,15 @@ class Sim:
         return sum(len(f.data) for f in files)
 
     def boot(self):
-        self.boots, self.clock, self.writable, self.accepted = self.boots + 1, 0.0, False, False
-        self.names = {p: f for p, f in self.names.items() if not p.startswith('/tmp_bt/')}
+        self.boots, self.clock, self.writable, self.watched = self.boots + 1, 0.0, False, False
+        flash = self.hidden or {p: f for p, f in self.names.items() if p.startswith('/usr')}
+        self.names = {p: f for p, f in self.names.items() if not p.startswith(('/tmp_bt/', '/usr'))}
+        self.names.update({d.FIRMWARE[0]: File(b'firmware'), d.IMDB: File(STOCK)} if self.image else flash)
+        self.hidden = flash if self.image else None
         self.names['/proc/mounts'] = File(b'/usr')
         loader = self.names[d.IMDB]
         assert loader.data in (STOCK, EXTENDED), 'camera does not start'
         self.maps = {loader: d.IMDB}
-        self.watched = loader.data == EXTENDED and GUARD in self.names.get(d.PROFILE, File(b'')).data
         if loader.data == EXTENDED:
             self.names[d.RECORD] = File(b'record')
             assert all(w + n in self.names for n, w, m, _ in d.PARTS if m and n.endswith('.so')), 'a part is missing'
@@ -75,9 +79,16 @@ class Sim:
                 self.maps[self.names[d.TARGET]] = d.TARGET
                 if self.names[d.TARGET].data not in self.blank:
                     self.names[READY] = File(b'\0' * 48 + self.boot_id().encode())
-        if self.watched and self.names.get(d.JOURNAL, File(b'accepted')).data != b'accepted':
+        self.start_script()
+
+    def start_script(self):
+        """The camera runs /etc/profile when it starts and again for every connection. One guard runs at a time."""
+        if self.watched or self.names[d.IMDB].data != EXTENDED or GUARD not in self.names.get(d.PROFILE, File(b'')).data:
+            return
+        self.watched, self.accepted, self.since = True, False, self.clock
+        if self.names.get(d.JOURNAL, File(b'accepted')).data != b'accepted':
             self.roll_back()
-        elif self.watched:
+        else:
             self.names[d.JOURNAL] = File(b'started')
 
     def boot_id(self):
@@ -95,7 +106,7 @@ class Sim:
         if self.watched and not self.accepted:
             if d.TARGET in self.maps.values() and self.clock > 25:
                 self.accepted, self.names[d.JOURNAL] = True, File(b'accepted')
-            elif self.clock > 60:
+            elif self.clock - self.since > 60:
                 self.roll_back()
 
     def unlink(self, path):
@@ -106,6 +117,7 @@ class Sim:
     # --- session
     def connect(self):
         self.wait(35 if self.clock < 35 else 1)
+        self.start_script()
         self.online = True
         return self
 
@@ -139,6 +151,8 @@ class Sim:
         self.count += 1
         self.wait(0.1)
         self.check()
+        if line == 'echo 1 > /sys/power/image_drop; sync; reboot':
+            self.image, line = False, 'sync; reboot'
         if line == 'sync; reboot':
             self.boot()
             self.online = False
@@ -155,7 +169,9 @@ class Sim:
     def shell(self, cmd, half):
         """Output of a command, None when it fails. `half`: the cable comes off while a file is being copied."""
         def on_usr(*paths):
-            assert self.writable or not any(p.startswith('/usr') for p in paths), 'read-only: ' + cmd
+            if any(p.startswith('/usr') for p in paths):
+                assert self.writable, 'read-only: ' + cmd
+                assert not self.hidden, 'the memory still has the old /usr: ' + cmd
         w = cmd.split()
         if m := re.fullmatch(r'if (.*) 2>/dev/null; then echo yes; else echo no; fi', cmd):
             return 'no' if self.shell(m[1], half) is None else 'yes'
@@ -165,6 +181,10 @@ class Sim:
             return '/proc/150/maps' if m[1] in self.maps.values() else ''
         if m := re.fullmatch(r'busybox grep -q (\S+) (\S+)', cmd):
             return '' if m[2] in self.names and m[1].encode() in self.names[m[2]].data else None
+        if cmd == d.IMAGE:
+            return '' if self.image else None
+        if w[:2] == ['test', '-e']:
+            return '' if w[2] in self.names else None
         if m := re.fullmatch(r'ls (\S+) (\S+) 2>/dev/null; true', cmd):
             return '\n'.join(p for p in m.groups() if p in self.names)
         if cmd == 'cat /proc/uptime':
@@ -284,14 +304,16 @@ class Test(unittest.TestCase):
                         if power:
                             self.sim.boot()
                             self.sim.wait(100)
-                        for _ in range(2):  # an unplugged camera with a deleted file in use needs a restart first
+                        for _ in range(3):
                             try:
                                 self.do(action)
                                 break
                             except RuntimeError as error:
-                                self.assertIn('remount,ro', str(error))
-                                self.sim.boot()
-                                self.sim.wait(100)
+                                if 'remount,ro' in str(error):  # a deleted file is in use: needs a restart first
+                                    self.sim.boot()
+                                    self.sim.wait(100)
+                                else:  # unplugged before the restart, the next connection starts the guard too early
+                                    self.assertIn('启动守卫已把相机恢复成原厂状态', str(error))
                         done()
         self.assertGreater(done_cuts, 2 * steps)
 
@@ -352,10 +374,21 @@ class Test(unittest.TestCase):
     def test_first_install_and_uninstall(self):
         self.sim = Sim(stock=True)
         self.do('install')
-        self.assertEqual(self.sim.boots, 2)
+        self.assertEqual(self.sim.boots, 3)  # the first one without the quick-start image
         self.installed(menu('new'))
         self.do('uninstall')
         self.stock()
+
+    def test_attempt_hidden_by_the_image(self):
+        for hidden, action, done in (
+            (menu('new'), 'install', lambda: self.installed(menu('new'))),
+            (menu('bad', starts=False), 'install', lambda: self.installed(menu('new'))),
+            (menu('new'), 'uninstall', self.stock),
+        ):
+            self.sim = Sim(image=True, installed=hidden)
+            self.assertNotIn(d.TARGET, self.sim.names)
+            self.do(action)
+            done()
 
     def test_unplugged_upgrade(self):
         self.every_step(lambda: Sim(), 'install', lambda: self.installed(menu('new')))
@@ -381,6 +414,7 @@ class Test(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, '没有改动任何东西'):
                 self.do('install')
             self.assertFalse([c for c in self.sim.log if 'remount,rw' in c])
+            self.assertEqual((self.sim.boots, self.sim.image), (1, True))
 
     def run_main(self, *words):
         with patch.object(d.sys, 'argv', ['deploy_so.py', *words]), patch.object(d.svc_direct, 'release') as release:

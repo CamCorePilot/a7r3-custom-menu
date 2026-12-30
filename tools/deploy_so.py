@@ -24,7 +24,7 @@ LOG = BACKUP / 'install.log'
 MENU = 'liba7r_menu_product_v21.so'
 RELEASES = {  # SHA-1 (all the camera can compute): version, SHA-256
     'fb49f26001e1dd6a72317653d84a3275d2f762be': ('v1.0.0 - v1.1.0', 'd7e8a377213d85e1488156ec4a396372e654ac55a9b7c6dfd9c379ed3ae606dc'),
-    '1255f2255d49a8b6cc33c9fb2df74d0135ae1329': ('v1.2.0', '92143695eb72fe8a6867c13fe4b0def2afd205484ff606ebd2b99777fb922f58'),
+    '1255f2255d49a8b6cc33c9fb2df74d0135ae1329': ('v1.2.0 - v1.2.1', '92143695eb72fe8a6867c13fe4b0def2afd205484ff606ebd2b99777fb922f58'),
 }
 TARGET = '/usr/lib/' + MENU
 GOOD, OLD = TARGET + '.good', TARGET + '.old'
@@ -36,6 +36,7 @@ MODEL = 0x003e0005  # setting with the model name; all files in /usr are the sam
 FIRMWARE = ('/usr/lib/viewUnified2.so', 'cae770945c333793cd773d0a017eac7c9871bf1f')  # 3.10
 PROFILE = '/etc/profile'  # runs before Sony's software; starts the guard
 JOURNAL, RECORD = '/tmp/a7r3-startup-full-v14', '/tmp/a7r-a7b3c5d9e1f2040618283a4c5e6f7081-entry.bin'  # /tmp is kept over restarts
+IMAGE = 'busybox dd if=/dev/nflasha5 bs=4 count=1 2>/dev/null | busybox grep -q WBI1'  # is Sony's quick-start image valid?
 GUARD_WAIT = 75  # s after power on; without a menu after 60 the guard restores Sony's file and restarts
 PARTS = (  # name, folder on the camera, mode (/etc is FAT and has none), SHA-256. They check each other: never mix builds.
     ('liba7r_startup_full_v14.so', '/usr/lib/', '0555', '9f1fd6d9cad2e85e77ec9b6316f4f016cf736cd1e706feecf22d7ac4a3574261'),
@@ -174,20 +175,20 @@ class Camera:
 
     def settle(self):
         """Wait for the guard's verdict on this start. It takes an earlier restart for a crash."""
-        while self.guarded():
+        while self.guarded() and self.yes('test -e ' + JOURNAL):  # no folder yet: it has not run in this start
             wait = GUARD_WAIT - self.uptime()
             if wait <= 0:
                 break
-            self.close()  # the guard may restart the camera meanwhile
+            self.close()  # the guard may restart the camera meanwhile; a new connection starts it if it is not running
             time.sleep(wait)
             self.session = svc_direct.connect()
 
-    def restart(self):
+    def restart(self, first=''):
         self.settle()
         before = self.boot()
         say('正在重启相机，不要拔线…')
         try:
-            self.session.run('sync; reboot', timeout=6, force=True)
+            self.session.run(first + 'sync; reboot', timeout=6, force=True)
         except Exception:  # the connection breaks here
             pass
         for _ in range(6):
@@ -197,6 +198,14 @@ class Camera:
             if self.boot() != before:
                 return
         raise RuntimeError('相机没有重启')
+
+    def drop_image(self):
+        """Sony starts the camera from a memory image that has the factory /usr in it: nothing installed would ever show up."""
+        if self.yes(IMAGE):
+            say('先停用索尼的快速开机映像，不然重启后又会变回原样')
+            self.restart('echo 1 > /sys/power/image_drop; ')  # before the first write: until then the old /usr is still in memory
+            require(not self.yes(IMAGE), '快速开机映像停用不了，菜单没有装上')
+            self.settle()
 
     def started(self):
         """Is the menu loaded, and does the start record carry this start's id? Without the record it stays blank."""
@@ -211,11 +220,13 @@ class Camera:
         require(self.state() == 'installed', '菜单没有启动，启动守卫已把相机恢复成原厂状态')
         return self.started()
 
-    def first_install(self, so, bundle):
+    def check_parts(self, bundle):
         require(bundle.is_dir(), '这台相机还没装过，首次安装需要组件文件夹：%s。没有改动任何东西' % bundle)
         for name, _, _, digest in PARTS:
             check_file(bundle / name, {digest})
         require(self.digest(PROFILE) in (None, sha1(bundle / 'profile')), '相机里已有别的启动脚本 /etc/profile。没有改动任何东西')
+
+    def first_install(self, so, bundle):
         stock = self.save(IMDB)
         with tempfile.TemporaryDirectory() as folder, self.writable():
             extended = Path(folder) / 'libIMDB.so'  # made from this camera's own file; Sony's is never shipped
@@ -267,6 +278,9 @@ class Camera:
     def install(self, so, bundle):
         started = True
         if self.state() == 'stock':
+            self.check_parts(bundle)
+        self.drop_image()
+        if self.state() == 'stock':  # not if the image was hiding an earlier attempt
             self.first_install(so, bundle)
         else:
             old = self.save(TARGET) if self.digest(TARGET) not in (None, sha1(so)) else None
@@ -278,6 +292,7 @@ class Camera:
         require(started, '新版没有启动，已换回旧版')
 
     def uninstall(self):
+        self.drop_image()
         if self.state() == 'installed':
             copies = (STANDBY, '/usr/lib/libIMDB.a7r-factory.so', IMDB + '.orig')  # the last two: older setups
             source = next((path for path in copies if self.digest(path) == STOCK), None)
@@ -325,7 +340,7 @@ def main():
             '已装 %s，菜单%s' % (version(have), '正在运行' if camera.started() else '没有运行' if camera.uptime() > 60 else '还在启动')), flush=True)
         if args.action == 'check':
             return 0
-        if not args.yes and input('接下来约 3 分钟，相机会自动重启，不要拔线。电量在一半以上就输入 y 开始：').strip().lower() != 'y':
+        if not args.yes and input('接下来约 3 到 5 分钟，相机会自动重启，不要拔线。电量在一半以上就输入 y 开始：').strip().lower() != 'y':
             print('已取消，没有改动任何东西。')
             return 2
         if args.action == 'install':

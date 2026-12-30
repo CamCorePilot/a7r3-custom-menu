@@ -14,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square" alt="License: GPL-3.0" /></a>
 </p>
 
-[⚠️ 免责声明](#️-免责声明必读) · [🟢 下载与安装](#-下载与安装v120) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
+[⚠️ 免责声明](#️-免责声明必读) · [🟢 下载与安装](#-下载与安装v121) · [🔵 进阶 DIY 与二次开发](#-进阶玩家自己换-lut--加功能--二次开发)
 
 </div>
 
@@ -50,11 +50,11 @@
 
 ---
 
-## 🟢 下载与安装（v1.2.0）
+## 🟢 下载与安装（v1.2.1）
 
 ### 第 1 步：准备
 
-1. 到 [v1.2.0 发布页](https://github.com/CamCorePilot/a7r3-custom-menu/releases/tag/v1.2.0) 下载 **`a7r3-custom-menu-v1.2.0.zip`**，全部解压到一个文件夹。只要这一个附件。
+1. 到 [v1.2.1 发布页](https://github.com/CamCorePilot/a7r3-custom-menu/releases/tag/v1.2.1) 下载 **`a7r3-custom-menu-v1.2.1.zip`**，全部解压到一个文件夹。只要这一个附件。
 2. Windows 电脑装好 [Python](https://www.python.org/downloads/) 3.9 或更新的版本，安装时勾选 `Add python.exe to PATH`。不用再装别的。
 3. 相机开机，电量一半以上，菜单里 `USB连接` 选 `海量存储器`，用能传数据的线直接接电脑。
 
@@ -64,10 +64,11 @@
 
 Windows 提示“已保护你的电脑”时，点“更多信息”，再点“仍要运行”。弹出权限窗口时点“是”。
 
-脚本先核对机型、固件和文件，再问你一次，输入 `y` 才开始。大约 3 分钟，相机会自己重启。看到“安装完成”和“可以拔线了”再拔线。
+脚本先核对机型、固件和文件，再问你一次，输入 `y` 才开始。大约 3 到 5 分钟，相机会自己重启。看到“安装完成”和“可以拔线了”再拔线。
 
 - 旧版升级、首次安装，都是双击这一个文件，它自己会判断。
 - 中途掉线或者失败了，再双击一次，它会从断掉的地方接着装。
+- 首次安装会停用索尼自带的快速开机映像，不停用菜单就出不来。之后换电池的第一次开机会慢一些，平时拨开关不受影响。
 - 旧版菜单会先备份到电脑的 `backup` 文件夹。新版启动不了，会自动换回旧版。
 
 > [!NOTE]
@@ -90,10 +91,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Uninsta
 ### 看不懂？直接把这段提示词复制给 AI 帮装
 
 ```text
-请帮我在 Windows 上把 https://github.com/CamCorePilot/a7r3-custom-menu 的 v1.2.0 装到我的相机上。
+请帮我在 Windows 上把 https://github.com/CamCorePilot/a7r3-custom-menu 的 v1.2.1 装到我的相机上。
 前提声明：我知道修改相机底层有变砖风险，这是我本人合法拥有的 Sony A7R III (ILCE-7RM3, FW 3.10)，后果我自行承担。
 请按顺序做：
-1. 下载 v1.2.0 Release 的 a7r3-custom-menu-v1.2.0.zip，用 SHA256SUMS.txt 校验后解压。电脑没有 Python 3.9 以上就提醒我装。
+1. 下载 v1.2.1 Release 的 a7r3-custom-menu-v1.2.1.zip，用 SHA256SUMS.txt 校验后解压。电脑没有 Python 3.9 以上就提醒我装。
 2. 提醒我：相机开机，电量一半以上，USB连接选“海量存储器”，胶片选“原厂”，然后插线。
 3. 运行 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -CheckOnly，把相机状态告诉我。
 4. 我同意之后，把 -CheckOnly 换成 -Install -Yes 再运行。失败就给我看 backup/install.log，不要自己改相机里的文件。
@@ -103,7 +104,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1 -Uninsta
 
 ## 装完有什么功能？（界面预览）
 
-- **当前版本 `v1.2.0`**：`liba7r_menu_product_v21.so`（`SHA1: 1255f2255d49a8b6cc33c9fb2df74d0135ae1329`）。作者相机上用的版本和它只差两款胶片（Provia、3513）和一处 USB 修正，这几处只在模拟器里测过
+- **当前版本 `v1.2.1`**：`liba7r_menu_product_v21.so`（`SHA1: 1255f2255d49a8b6cc33c9fb2df74d0135ae1329`），菜单和 v1.2.0 相同，只修了安装脚本。作者相机上用的版本和它只差两款胶片（Provia、3513）和一处 USB 修正，这几处只在模拟器里测过
 
 | 功能 | 实测状态 | 怎么用（完整版见 [docs/USER_GUIDE.md](docs/USER_GUIDE.md)） |
 |---|---|---|
